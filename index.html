@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/WB_IMG_4988.jpg">
+<link rel="preload" as="image" href="img/WB_IMG_3879.jpg">
 <style>
 :root{
   --paper:#fffcf8;--ink:#2b2728;--night:#121212;--pad:15px;
@@ -198,11 +198,12 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
    2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
-var HERO_IDX = 15; // które zdjęcie (od 0) jest w głównym kadrze (Tower Bridge)
+var HERO_SRC = "img/WB_IMG_3879.jpg"; // zdjęcie w głównym kadrze (Etna, wędrowiec na zboczu)
 var SERIES = {
   "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
   "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
   "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
+  "Etna": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."},
 };
 var PHOTOS = [
   {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/WB_MG_37181.jpg"},
@@ -220,6 +221,11 @@ var PHOTOS = [
   {s:"Londyn", t:"Ogrodzenie nad rzeką", src:"img/WB_IMG_5027.jpg"},
   {s:"Londyn", t:"Shard między budynkami", src:"img/WB_IMG_5011.jpg"},
   {s:"Londyn", t:"Karmienie ptaków", src:"img/WB_IMG_5233.jpg"},
+  {s:"Etna", t:"Wędrowiec na zboczu", src:"img/WB_IMG_3879.jpg"},
+  {s:"Etna", t:"Na krawędzi krateru", src:"img/WB_IMG_3889%20(1).jpg"},
+  {s:"Etna", t:"We mgle", src:"img/WB_IMG_3961.jpg"},
+  {s:"Etna", t:"Droga pod chmurą", src:"img/WB_IMG_3975.jpg"},
+  {s:"Etna", t:"Stary wyciąg", src:"img/WB_IMG_4010.jpg"},
 ];
 
 var $ = function(id){return document.getElementById(id)};
@@ -266,7 +272,7 @@ grid.addEventListener("mouseover",function(e){
 grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 
 /* hero + preloader handoff */
-var hero=$("hero"),heroImg=$("heroImg"),hp=PHOTOS[HERO_IDX]||PHOTOS[0];
+var hero=$("hero"),heroImg=$("heroImg"),hp=PHOTOS.filter(function(p){return p.src===HERO_SRC})[0]||PHOTOS[0];
 heroImg.alt=hp.t+" – "+hp.s;
 var started=Date.now();
 function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,1300-(Date.now()-started)))}
