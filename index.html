@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/img_0543.jpg">
+<link rel="preload" as="image" href="img/WB_IMG_4988.jpg">
 <style>
 :root{
   --paper:#fffcf8;--ink:#2b2728;--night:#121212;--pad:15px;
@@ -172,7 +172,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     <p class="label up">Kontakt</p>
     <div class="body">
       <p class="big">.</p>
-      <p class="links"><a href="mailto:twoj@email.pl">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" rel="noopener">Instagram</a></p>
+      <p class="links"><a href="mailto:smax023@gmail.com">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" rel="noopener">Instagram</a></p>
     </div>
   </section>
 </main>
@@ -194,11 +194,11 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <script>
 /* ============================================================
    JAK DODAĆ SWOJE ZDJĘCIA
-   1. Wrzuć pliki JPG do folderu "img".
+   1. Wrzuć pliki JPG do folderu "img" (lub podfolderu, np. "img/katania").
    2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
-var HERO_IDX = 14; // które zdjęcie (od 0) jest w głównym kadrze
+var HERO_IDX = 15; // które zdjęcie (od 0) jest w głównym kadrze (Tower Bridge)
 var SERIES = {
   "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
   "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
@@ -206,10 +206,11 @@ var SERIES = {
   "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
 };
 var PHOTOS = [
-  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/katania-parasole.jpg"},
-  {s:"Katania",  t:"Rybak i miecznik", src:"img/katania-rybak.jpg"},
-  {s:"Katania",  t:"Dachy targu", src:"img/katania-dachy-targu.jpg"},
-  {s:"Katania",  t:"Ręka w oknie", src:"img/katania-reka-w-oknie.jpg"},
+  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/katania/_MG_3718.jpg"},
+  {s:"Katania",  t:"Rybak i miecznik", src:"img/katania/_MG_3719.jpg"},
+  {s:"Katania",  t:"Dachy targu", src:"img/katania/_MG_3721.jpg"},
+  {s:"Katania",  t:"Ręka w oknie", src:"img/katania/_MG_3734.jpg"},
+  {s:"Katania",  t:"Kot za kratą", src:"img/katania/IMG_3691.jpg"},
   {s:"Taormina", t:"Dym nad miastem", src:"img/sycylia-4361.jpg"},
   {s:"Sycylia", t:"Przy bramie", src:"img/sycylia-4468.jpg"},
   {s:"Taormina", t:"Linia wybrzeża", src:"img/sycylia-4677.jpg"},
@@ -218,7 +219,7 @@ var PHOTOS = [
   {s:"Sycylia", t:"Widok przez łuk", src:"img/sycylia-4802.jpg"},
   {s:"Sycylia", t:"Na skałach", src:"img/sycylia-4821.jpg"},
   {s:"Taormina", t:"Wśród drzew", src:"img/sycylia-4878.jpg"},
-  {s:"Sycylia", t:"Ławka nad morzem", src:"img/sycylia-4948.jpg"},
+  {s:"Sycylia", t:"Ławka nad morzem", src:"img/sycylia/IMG_4948.jpg"},
   {s:"Sycylia", t:"Spojrzenie na zatokę", src:"img/sycylia-4956.jpg"},
   {s:"Londyn", t:"Tower Bridge", src:"img/WB_IMG_4988.jpg"},
   {s:"Londyn", t:"Shard między budynkami", src:"img/WB_IMG_5011.jpg"},
