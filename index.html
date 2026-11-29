@@ -206,11 +206,11 @@ var SERIES = {
   "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
 };
 var PHOTOS = [
-  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/katania/_MG_3718.jpg"},
-  {s:"Katania",  t:"Rybak i miecznik", src:"img/katania/_MG_3719.jpg"},
-  {s:"Katania",  t:"Dachy targu", src:"img/katania/_MG_3721.jpg"},
-  {s:"Katania",  t:"Ręka w oknie", src:"img/katania/_MG_3734.jpg"},
-  {s:"Katania",  t:"Kot za kratą", src:"img/katania/IMG_3691.jpg"},
+  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/katania/WB__MG_3718%20(3).jpg"},
+  {s:"Katania",  t:"Rybak i miecznik", src:"img/katania/WB__MG_3719%20(1).jpg"},
+  {s:"Katania",  t:"Dachy targu", src:"img/katania/WB__MG_3721%20(1).jpg"},
+  {s:"Katania",  t:"Ręka w oknie", src:"img/katania/WB__MG_3734%20(1).jpg"},
+  {s:"Katania",  t:"Kot za kratą", src:"img/katania/WB_IMG_3691.jpg"},
   {s:"Taormina", t:"Dym nad miastem", src:"img/sycylia-4361.jpg"},
   {s:"Sycylia", t:"Przy bramie", src:"img/sycylia-4468.jpg"},
   {s:"Taormina", t:"Linia wybrzeża", src:"img/sycylia-4677.jpg"},
@@ -219,7 +219,7 @@ var PHOTOS = [
   {s:"Sycylia", t:"Widok przez łuk", src:"img/sycylia-4802.jpg"},
   {s:"Sycylia", t:"Na skałach", src:"img/sycylia-4821.jpg"},
   {s:"Taormina", t:"Wśród drzew", src:"img/sycylia-4878.jpg"},
-  {s:"Sycylia", t:"Ławka nad morzem", src:"img/sycylia/IMG_4948.jpg"},
+  {s:"Sycylia", t:"Ławka nad morzem", src:"img/sycylia/WB_IMG_4948.jpg"},
   {s:"Sycylia", t:"Spojrzenie na zatokę", src:"img/sycylia-4956.jpg"},
   {s:"Londyn", t:"Tower Bridge", src:"img/WB_IMG_4988.jpg"},
   {s:"Londyn", t:"Shard między budynkami", src:"img/WB_IMG_5011.jpg"},
@@ -246,7 +246,7 @@ order.forEach(function(name){PHOTOS.forEach(function(p,i){if(p.s===name)seq.push
 
 /* preloader strip */
 var pre=$("pre");
-seq.forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage="url("+PHOTOS[i].src+")";s.style.animationDelay=(k*90)+"ms";pre.appendChild(s)});
+seq.forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*90)+"ms";pre.appendChild(s)});
 
 /* build grid */
 order.forEach(function(name,si){
