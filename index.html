@@ -198,7 +198,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
    2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
-var HERO_SRC = "img/WB_IMG_3879.jpg"; // zdjęcie w głównym kadrze (Etna, wędrowiec na zboczu)
+var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
 var SERIES = {
   "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
   "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
@@ -280,11 +280,11 @@ grid.addEventListener("mouseover",function(e){
 grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 
 /* hero + preloader handoff */
-var hero=$("hero"),heroImg=$("heroImg"),hp=PHOTOS.filter(function(p){return p.src===HERO_SRC})[0]||PHOTOS[0];
-heroImg.alt=hp.t+" – "+hp.s;
+var hero=$("hero"),heroImg=$("heroImg");
+heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,1300-(Date.now()-started)))}
-heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=hp.src;
+heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
 setTimeout(reveal,4000);
 
 /* masthead colour: white over hero, dark on paper */
