@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/WB_IMG_3879.jpg">
 <style>
 :root{
   --paper:#fffcf8;--ink:#2b2728;--night:#121212;--pad:15px;
@@ -78,6 +77,16 @@ img{display:block;max-width:100%}
   .thumb{cursor:zoom-in}
 }
 
+/* ---------- landscape divider ---------- */
+.landscape-wrap{grid-column:1 / -1;padding:34px 0 10px;transition:opacity .3s ease}
+.grid.hov .landscape-wrap{opacity:.25}
+.landscape-btn{display:flex;flex-direction:column;width:100%;text-align:left;cursor:zoom-in}
+.landscape-box{width:100%;aspect-ratio:16/9;max-height:76vh;background:rgba(0,0,0,.07);overflow:hidden;position:relative}
+.landscape-box img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease,transform .8s var(--ease)}
+.landscape-box img.ok{opacity:1}
+.landscape-btn:hover .landscape-box img{transform:scale(1.02)}
+.landscape-meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+
 /* ---------- text sections ---------- */
 .block{display:grid;grid-template-columns:repeat(6,1fr);column-gap:1px;padding:100px var(--pad) 0}
 .block .label{grid-column:1}
@@ -107,16 +116,52 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 /* ---------- mobile ---------- */
 @media (max-width:760px){
+  :root{--pad:14px}
+  .mast{padding:16px var(--pad)}
   .mast nav{display:none}
-  .menu-btn{display:block}
-  .grid{grid-template-columns:repeat(2,1fr);row-gap:20px;column-gap:8px}
-  .info{grid-column:1 / -1;padding:30px 0 0}
-  .info .desc{margin-top:12px;max-width:30rem}
+  .menu-btn{display:block;padding:8px 4px;margin:-8px -4px}
+  .overlay{padding:16px var(--pad)}
+  .overlay nav{font-size:20px;line-height:1.5;padding-top:44px}
+  .overlay button{padding:8px 4px;margin:-8px -4px}
+
+  .hero-cap{right:var(--pad);bottom:22px;max-width:none;gap:14px}
+  .spacer{height:24px}
+
+  .grid{grid-template-columns:repeat(2,1fr);row-gap:16px;column-gap:10px}
+  .info{grid-column:1 / -1;padding:24px 0 4px;border-top:1px solid rgba(43,39,40,.12)}
+  .info:first-child{border-top:none;padding-top:8px}
+  .info .sm{margin:6px 0}
+  .info .desc{margin-top:10px;max-width:30rem;opacity:.82}
+
   .thumb .img{transform:none}
-  .thumb .sm{opacity:1}
-  .block{grid-template-columns:1fr;row-gap:20px;padding-top:80px}
+  .thumb .sm{opacity:.7;margin-bottom:6px}
+  /* Ostatnie (5.) zdjęcie w nieparzystej serii rozciąga się na całą szerokość na telefonie */
+  .thumb:has(+ .landscape-wrap),
+  .thumb:has(+ .info),
+  .thumb:last-child{grid-column:1 / -1}
+  .thumb:has(+ .landscape-wrap) .img,
+  .thumb:has(+ .info) .img,
+  .thumb:last-child .img{aspect-ratio:4/5}
+
+  /* Separator poziomy na całą szerokość ekranu (full-bleed) na telefonie */
+  .landscape-wrap{
+    margin:18px calc(var(--pad) * -1) 6px;
+    padding:0;
+  }
+  .landscape-box{aspect-ratio:16/10;max-height:52vh}
+  .landscape-meta{padding:0 var(--pad);margin-top:8px}
+
+  .block{grid-template-columns:1fr;row-gap:16px;padding-top:64px}
   .block .label,.block .body{grid-column:1}
-  footer{padding-top:80px}
+  .gear{gap:.45em 1.5em}
+  .links a{padding:6px 0}
+
+  .lb .bar{padding:14px var(--pad)}
+  .lb .ctrl button{padding:10px 6px}
+  .lb .stage{padding:0 8px 8px}
+  .lb .foot{padding:0 var(--pad) 18px;flex-wrap:wrap;gap:6px}
+
+  footer{padding-top:64px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -172,7 +217,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     <p class="label up">Kontakt</p>
     <div class="body">
       <p class="big">.</p>
-      <p class="links"><a href="mailto:smax023@gmail.com">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" rel="noopener">Instagram</a></p>
+      <p class="links"><a href="mailto:smax023@gmail.com">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" target="_blank" rel="noopener">Instagram</a></p>
     </div>
   </section>
 </main>
@@ -193,84 +238,115 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 <script>
 /* ============================================================
-   JAK DODAĆ SWOJE ZDJĘCIA
-   1. Wrzuć pliki JPG do folderu "img" (lub podfolderu, np. "img/katania").
-   2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
-   3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
+   WIZUALIZACJA UKŁADU PORTFOLIO:
+   - Sekcja 1: NAJLEPSZE fotografie na starcie
+   - Separator poziomy 16:9
+   - Sekcja 2: LONDYN (układ ze zrzutu ekranu)
+   - Separator poziomy 16:9
+   - Kolejne serie (Katania, Paryż, Etna)
    ============================================================ */
-var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
-var SERIES = {
-  "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
-  "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
-  "Sardynia i Genua": {kind:"Fotografia uliczna", desc:"Genueńskie zaułki, prom na morzu i plaże Sardynii. Ostre słońce, mocne kolory i ludzie w drodze."},
-  "Lizbona": {kind:"Fotografia uliczna", desc:"Tramwaj 28, strome schody Alfamy i różowe ściany. Ciepłe światło i codzienne sceny miasta."},
-  "Paryż": {kind:"Fotografia uliczna", desc:"Montmartre, ogrody Tuileries i mosty nad Sekwaną. Letnie światło, filmowe ziarno i ludzie w ruchu."},
-  "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
-  "Etna": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."},
-  "Grecja": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."},
+var HERO_SRC = "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1920&q=85";
 
-};
-var PHOTOS = [
-  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/IMG_3718.jpg"},
-  {s:"Katania",  t:"Rybak i miecznik", src:"img/IMG_3719.jpg"},
-  {s:"Katania",  t:"Dachy targu", src:"img/WB_MG_37211.jpg"},
-  {s:"Katania", t:"Przy bramie", src:"img/sycylia-4468.jpg"},
-  {s:"Katania",  t:"Kot za kratą", src:"img/WB_IMG_3691.jpg"},
-  {s:"Sycylia", t:"Spojrzenie na zatokę", src:"img/sycylia-4956.jpg"},
-  {s:"Sycylia", t:"Miasto nad wodą", src:"img/sycylia-4786.jpg"},
-  {s:"Sycylia", t:"Widok przez łuk", src:"img/sycylia-4802.jpg"},
-  {s:"Sycylia", t:"Wśród drzew", src:"img/sycylia-4878.jpg"},
-  {s:"Sycylia", t:"Test", src:"img/sycylia-4361.jpg"},
-  {s:"Sardynia i Genua", t:"Uliczka w Genui", src:"img/SardyniaGenova-0217.jpg"},
-  {s:"Sardynia i Genua", t:"Ojciec i syn na nabrzeżu", src:"img/SardyniaGenova-0287.jpg"},
-  {s:"Sardynia i Genua", t:"Na rufie promu", src:"img/SardyniaGenova-1972.jpg"},
-  {s:"Sardynia i Genua", t:"Romański portal", src:"img/SardyniaGenova-1980.jpg"},
-  {s:"Sardynia i Genua", t:"Dziewczynka na plaży", src:"img/SardyniaGenova-2048.jpg"},
-  {s:"Lizbona", t:"Wnętrze tramwaju", src:"img/IMGG_0980.jpg"},
-  {s:"Lizbona", t:"Kolejka na przystanku", src:"img/IMG_1017.jpg"},
-  {s:"Lizbona", t:"Pies w oknie", src:"img/IMG_1040.jpg"},
-  {s:"Lizbona", t:"Schody ruchome", src:"img/IMG_1048.jpg"},
-  {s:"Lizbona", t:"Tuk-tuk", src:"img/IMG_1169.jpg"},
-  {s:"Paryż", t:"Księża w Tuileries", src:"img/Paryz-4228.jpg"},
-  {s:"Paryż", t:"Malarz na Montmartre", src:"img/Paryz-4071.jpg"},
-  {s:"Paryż", t:"Przed wieżą", src:"img/Paryz-4253.jpg"},
-  {s:"Paryż", t:"Motocykl z wózkiem", src:"img/Paryz-4368.jpg"},
-  {s:"Paryż", t:"Na moście", src:"img/Paryz-4453.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7295.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7379.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7435.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7500.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7511.jpg"},
-  {s:"Londyn", t:"Przechodzień", src:"img/WB_IMG_5135.jpg"},
-  {s:"Londyn", t:"Czerwony autobus", src:"img/WB_IMG_5176.jpg"},
-  {s:"Londyn", t:"Ogrodzenie nad rzeką", src:"img/WB_IMG_5027.jpg"},
-  {s:"Londyn", t:"Shard między budynkami", src:"img/WB_IMG_5011.jpg"},
-  {s:"Londyn", t:"Karmienie ptaków", src:"img/WB_IMG_5233.jpg"},
-  {s:"Etna", t:"Wędrowiec na zboczu", src:"img/WB_IMG_3879.jpg"},
-  {s:"Etna", t:"Na krawędzi krateru", src:"img/WB_IMG_3889%20(1).jpg"},
-  {s:"Etna", t:"We mgle", src:"img/WB_IMG_3961.jpg"},
-  {s:"Etna", t:"Droga pod chmurą", src:"img/WB_IMG_3975.jpg"},
-  {s:"Etna", t:"Stary wyciąg", src:"img/WB_IMG_4010.jpg"},
-
+/* Najlepsze fotografie wyświetlane na samym początku sekcji Prace */
+var BEST_PHOTOS = [
+  {s:"Najlepsze", t:"Wędrowiec na zboczu Etny", src:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"},
+  {s:"Najlepsze", t:"Cień na sycylijskiej ścianie", src:"https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80"},
+  {s:"Najlepsze", t:"Malarz na Montmartre", src:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"},
+  {s:"Najlepsze", t:"Tramwaj w Alfamie", src:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80"},
+  {s:"Najlepsze", t:"Samotny przechodzień", src:"https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&w=900&q=80"}
 ];
+
+/* Zdjęcia w formacie poziomym rozdzielające kolejne sekcje */
+var LANDSCAPE_BREAKS = {
+  0: {
+    src: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1800&q=85",
+    title: "Tamiza o zmierzchu — kadr poziomy I",
+    series: "Przejście / Londyn"
+  },
+  1: {
+    src: "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=1800&q=85",
+    title: "Południowe światło nad zatoką — kadr poziomy II",
+    series: "Przejście / Katania"
+  },
+  2: {
+    src: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1800&q=85",
+    title: "Mosty nad Sekwaną — kadr poziomy III",
+    series: "Przejście / Paryż & Etna"
+  }
+};
+
+var SERIES = {
+  "Najlepsze": {kind:"Wybór autorski", desc:"Najmocniejsze kadry z podróży i ulic — ostre światło, ruch i decydujący moment."},
+  "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
+  "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
+  "Paryż": {kind:"Fotografia uliczna", desc:"Montmartre, ogrody Tuileries i mosty nad Sekwaną. Letnie światło, filmowe ziarno i ludzie w ruchu."},
+  "Etna": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."}
+};
+
+var RAW_PHOTOS = [
+  {s:"Londyn", t:"Przechodzień", src:"https://images.unsplash.com/photo-1520986606214-8b456906c813?auto=format&fit=crop&w=900&q=80"},
+  {s:"Londyn", t:"Czerwony autobus", src:"https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=900&q=80"},
+  {s:"Londyn", t:"Ogrodzenie nad rzeką", src:"https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=80"},
+  {s:"Londyn", t:"Shard między budynkami", src:"https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=900&q=80"},
+  {s:"Londyn", t:"Karmienie ptaków", src:"https://images.unsplash.com/photo-1505761671935-60b3a7427bad?auto=format&fit=crop&w=900&q=80"},
+
+  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"https://images.unsplash.com/photo-1523365280197-f1783db9fe62?auto=format&fit=crop&w=900&q=80"},
+  {s:"Katania",  t:"Rybak i miecznik", src:"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"},
+  {s:"Katania",  t:"Dachy targu", src:"https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=900&q=80"},
+  {s:"Katania",  t:"Przy bramie", src:"https://images.unsplash.com/photo-1528114039593-4366cc08227d?auto=format&fit=crop&w=900&q=80"},
+  {s:"Katania",  t:"Kot za kratą", src:"https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=80"},
+
+  {s:"Paryż", t:"Księża w Tuileries", src:"https://images.unsplash.com/photo-1509439581779-6298f75bf6e5?auto=format&fit=crop&w=900&q=80"},
+  {s:"Paryż", t:"Malarz na Montmartre", src:"https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=80"},
+  {s:"Paryż", t:"Przed wieżą", src:"https://images.unsplash.com/photo-1543349689-9a4d426bee8e?auto=format&fit=crop&w=900&q=80"},
+  {s:"Paryż", t:"Motocykl z wózkiem", src:"https://images.unsplash.com/photo-1503917988258-f87a78e3c995?auto=format&fit=crop&w=900&q=80"},
+  {s:"Paryż", t:"Na moście", src:"https://images.unsplash.com/photo-1431274172761-fca41d930114?auto=format&fit=crop&w=900&q=80"},
+
+  {s:"Etna", t:"Wędrowiec na zboczu", src:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80"},
+  {s:"Etna", t:"Na krawędzi krateru", src:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"},
+  {s:"Etna", t:"We mgle", src:"https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=80"},
+  {s:"Etna", t:"Droga pod chmurą", src:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"},
+  {s:"Etna", t:"Stary wyciąg", src:"https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"}
+];
+
+/* Połączenie: Najlepsze na starcie + wszystkie serie + obrazy poziome do podglądu w lightboxie */
+var LANDSCAPE_ITEMS = Object.keys(LANDSCAPE_BREAKS).map(function(k){
+  var b = LANDSCAPE_BREAKS[k];
+  return {s: b.series, t: b.title, src: b.src, isDivider: true};
+});
+
+var PHOTOS = BEST_PHOTOS.concat(RAW_PHOTOS).concat(LANDSCAPE_ITEMS);
 
 var $ = function(id){return document.getElementById(id)};
 var grid=$("grid"), lb=$("lb"), stage=$("stage"), cur=0, lastFocus=null;
 
-/* group photos by series, give each a number like 1.3 */
+/* Grupowanie serii (bez separatorów poziomych jako osobnych wierszy siatki) */
 var order=[];
-PHOTOS.forEach(function(p){if(order.indexOf(p.s)<0)order.push(p.s)});
-PHOTOS.forEach(function(p){var n=order.indexOf(p.s)+1;p.n=n;p.k=PHOTOS.filter(function(q){return q.s===p.s}).indexOf(p)+1;p.num=n+"."+p.k});
+PHOTOS.forEach(function(p){if(!p.isDivider && order.indexOf(p.s)<0)order.push(p.s)});
+PHOTOS.forEach(function(p){
+  if(p.isDivider){ p.num="—"; return; }
+  var n=order.indexOf(p.s)+1;
+  p.n=n;
+  p.k=PHOTOS.filter(function(q){return !q.isDivider && q.s===p.s}).indexOf(p)+1;
+  p.num=n+"."+p.k;
+});
+
 var seq=[];
-order.forEach(function(name){PHOTOS.forEach(function(p,i){if(p.s===name)seq.push(i)})});
+order.forEach(function(name){PHOTOS.forEach(function(p,i){if(!p.isDivider && p.s===name)seq.push(i)})});
+PHOTOS.forEach(function(p,i){if(p.isDivider)seq.push(i)});
 
 /* preloader strip */
 var pre=$("pre");
-seq.forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*90)+"ms";pre.appendChild(s)});
+seq.slice(0,5).forEach(function(i,k){
+  var s=document.createElement("span");
+  s.style.backgroundImage='url("'+PHOTOS[i].src+'")';
+  s.style.animationDelay=(k*80)+"ms";
+  pre.appendChild(s);
+});
 
-/* build grid */
+/* Budowanie siatki: Najlepsze -> Zdjęcie poziome -> Londyn -> Zdjęcie poziome -> Kolejne serie */
 order.forEach(function(name,si){
-  var items=PHOTOS.filter(function(p){return p.s===name}), meta=SERIES[name]||{};
+  var items=PHOTOS.filter(function(p){return !p.isDivider && p.s===name}), meta=SERIES[name]||{};
   var info=document.createElement("a");info.className="cell info";info.href="#";info.dataset.s=name;
   info.innerHTML='<p class="sm"></p><p class="up"></p><p></p><p class="desc balance"></p>';
   var ps=info.children;
@@ -278,6 +354,7 @@ order.forEach(function(name,si){
   ps[1].textContent=name;ps[2].textContent=meta.kind||"Fotografia";ps[3].textContent=meta.desc||"";
   info.addEventListener("click",function(e){e.preventDefault();open(PHOTOS.indexOf(items[0]))});
   grid.appendChild(info);
+
   items.forEach(function(p){
     var idx=PHOTOS.indexOf(p),b=document.createElement("button");
     b.className="cell thumb";b.dataset.s=name;b.setAttribute("aria-label",p.t+" – "+p.s);
@@ -287,6 +364,26 @@ order.forEach(function(name,si){
     b.addEventListener("click",function(){open(idx)});
     grid.appendChild(b);
   });
+
+  if(LANDSCAPE_BREAKS[si]){
+    var brk=LANDSCAPE_BREAKS[si];
+    var wrap=document.createElement("div");
+    wrap.className="landscape-wrap";
+    var btn=document.createElement("button");
+    btn.className="landscape-btn";
+    btn.setAttribute("aria-label",brk.title+" – "+brk.series);
+    btn.innerHTML='<span class="landscape-box"><img alt="" loading="lazy" decoding="async"></span><span class="landscape-meta sm"><span class="up">'+brk.title+'</span><span class="dim">'+brk.series+'</span></span>';
+    var lImg=btn.querySelector("img");
+    lImg.onload=function(){lImg.classList.add("ok")};
+    lImg.src=brk.src;
+    lImg.alt=brk.title;
+    var matchIdx=PHOTOS.findIndex(function(x){return x.src===brk.src && x.isDivider});
+    btn.addEventListener("click",function(){
+      if(matchIdx>=0)open(matchIdx);
+    });
+    wrap.appendChild(btn);
+    grid.appendChild(wrap);
+  }
 });
 
 /* hover: highlight one series, fade the rest */
@@ -301,9 +398,9 @@ grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 var hero=$("hero"),heroImg=$("heroImg");
 heroImg.alt="Max.Sikorski";
 var started=Date.now();
-function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,1300-(Date.now()-started)))}
+function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,950-(Date.now()-started)))}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
-setTimeout(reveal,4000);
+setTimeout(reveal,2500);
 
 /* masthead colour: white over hero, dark on paper */
 var mast=$("mast");
@@ -329,9 +426,12 @@ function show(){
   var l=document.createElement("span"),r=document.createElement("span");l.className="zone l";r.className="zone r";
   l.onclick=function(){step(-1)};r.onclick=function(){step(1)};
   stage.replaceChildren(i,l,r);
-  $("lbNum").textContent=p.num+" / "+PHOTOS.length;$("lbTitle").textContent=p.t;$("lbSeries").textContent=p.s;
+  var numLabel = p.num === "—" ? "Kadr poziomy" : p.num;
+  $("lbNum").textContent = numLabel + " / " + PHOTOS.length;
+  $("lbTitle").textContent = p.t;
+  $("lbSeries").textContent = p.s;
 }
-function open(idx){lastFocus=document.activeElement;cur=seq.indexOf(idx);show();lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("close").focus()}
+function open(idx){lastFocus=document.activeElement;cur=seq.indexOf(idx);if(cur<0)cur=0;show();lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("close").focus()}
 function close(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
 function step(d){cur=(cur+d+seq.length)%seq.length;show()}
 $("close").onclick=close;$("prev").onclick=function(){step(-1)};$("next").onclick=function(){step(1)};
