@@ -67,9 +67,9 @@ img{display:block;max-width:100%}
 .info{grid-column:1;padding-right:11px;display:flex;flex-direction:column}
 .info .sm{margin:10px 0}
 .info .desc{margin-top:40px}
-.thumb{display:flex;flex-direction:column;text-align:left}
+.thumb{display:flex;flex-direction:column;text-align:left;position:relative;left:var(--dx,0);margin-top:var(--dy,0)}
 .thumb .sm{margin-bottom:10px;opacity:0;transition:opacity .3s ease}
-.thumb .img{aspect-ratio:3/4;width:100%;background:rgba(0,0,0,.07);overflow:hidden;position:relative;transform:scale(.8);transform-origin:top;transition:transform .35s var(--ease)}
+.thumb .img{aspect-ratio:3/4;width:100%;background:rgba(0,0,0,.07);overflow:hidden;position:relative;transform:scale(var(--sc,.8));transform-origin:top;transition:transform .35s var(--ease)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.06);opacity:0;transition:opacity .6s ease}
 .thumb img.ok{opacity:1}
 @media (hover:hover){
@@ -127,6 +127,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   .info{grid-column:1 / -1;padding:30px 0 0}
   .info .desc{margin-top:12px;max-width:30rem}
   .thumb .img{transform:none}
+  .thumb{left:0;margin-top:calc(var(--dy,0)*.4)}
   .thumb .sm{opacity:1}
   .block{grid-template-columns:1fr;row-gap:20px;padding-top:80px}
   .block .label,.block .body{grid-column:1}
@@ -225,6 +226,11 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
 var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
+/* LOSOWOŚĆ UKŁADU W "PRACE": każde zdjęcie dostaje lekko inne przesunięcie w pionie, w poziomie i inną wielkość.
+   SEED = liczba   -> układ jest za każdym razem taki sam (zmień liczbę, żeby dostać inny układ)
+   SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
+   JITTER = 0 wyłącza efekt, 1 = normalnie, 1.5 = mocniejszy rozrzut */
+var SEED = 2026, JITTER = 1;
 var SERIES = {
   "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
   "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
@@ -285,7 +291,25 @@ var PHOTOS = [
    B&W: wrzuć zdjęcia do folderu img/bw/ i dopisz je poniżej, np. {t:"Tytuł", src:"img/bw/nazwa.jpg"}
    Plakaty: wrzuć pliki z folderu "Plakat Strona" do img/plakaty/ (nazwy muszą być identyczne, wielkość liter też). */
 var BW = [
-  // {t:"Tytuł zdjęcia", src:"img/bw/nazwa.jpg"},
+  {src:"img/bw/_MG_0980.jpg"},
+  {src:"img/bw/_MG_3714.jpg"},
+  {src:"img/bw/IMG_0965.jpg"},
+  {src:"img/bw/IMG_1017.jpg"},
+  {src:"img/bw/IMG_1048.jpg"},
+  {src:"img/bw/IMG_1086.jpg"},
+  {src:"img/bw/IMG_1094.jpg"},
+  {src:"img/bw/IMG_1121.jpg"},
+  {src:"img/bw/IMG_1169.jpg"},
+  {src:"img/bw/IMG_1194.jpg"},
+  {src:"img/bw/IMG_1232.jpg"},
+  {src:"img/bw/IMG_3149.jpg"},
+  {src:"img/bw/IMG_3190.jpg"},
+  {src:"img/bw/IMG_3228.jpg"},
+  {src:"img/bw/IMG_3291.jpg"},
+  {src:"img/bw/IMG_3879.jpg"},
+  {src:"img/bw/IMG_3889.jpg"},
+  {src:"img/bw/IMG_3961.jpg"},
+  // kolejne: {t:"Tytuł", src:"img/bw/nazwa.jpg"},
 ];
 var POSTERS_DIR = "img/plakaty/";
 var POSTERS = [
@@ -297,6 +321,8 @@ var POSTERS = [
 ];
 
 var $ = function(id){return document.getElementById(id)};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rnd=mulberry32(SEED===null?Date.now():SEED);
 var grid=$("grid"), lb=$("lb"), stage=$("stage"), cur=0, lastFocus=null, list=[], curView=null;
 
 /* group photos by series, give each a number like 1.3 */
@@ -323,7 +349,11 @@ order.forEach(function(name,si){
   grid.appendChild(info);
   items.forEach(function(p){
     var idx=PHOTOS.indexOf(p),b=document.createElement("button");
-    b.className="cell thumb";b.dataset.s=name;b.setAttribute("aria-label",p.t+" – "+p.s);
+    b.className="cell thumb";b.dataset.s=name;
+    b.style.setProperty("--dy",Math.round(rnd()*70*JITTER)+"px");
+    b.style.setProperty("--dx",Math.round((rnd()-.5)*16*JITTER)+"px");
+    b.style.setProperty("--sc",(.8+(rnd()-.5)*.26*JITTER).toFixed(3));
+    b.setAttribute("aria-label",p.t+" – "+p.s);
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="lazy" decoding="async"></span>';
     b.firstChild.textContent=p.num;
     var im=b.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=p.src;im.alt=p.t;
