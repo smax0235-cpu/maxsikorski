@@ -230,7 +230,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
 var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
-/* LOSOWOŚĆ UKŁADU W "PRACE": każde zdjęcie dostaje lekko inne przesunięcie w pionie i w poziomie (wielkość zdjęć jest taka sama).
+/* LOSOWOŚĆ UKŁADU na podstronach B&W i Plakaty (strona główna "Prace" jest równo w rzędach):
    SEED = liczba   -> układ jest za każdym razem taki sam (zmień liczbę, żeby dostać inny układ)
    SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
    JITTER = 0 wyłącza efekt, 1 = normalnie, 1.5 = mocniejszy rozrzut */
@@ -294,7 +294,8 @@ var PHOTOS = [
 /* ---------- PODSTRONY: B&W i PLAKATY ----------
    Wpisuj zwykłe nazwy plików (ze spacjami i polskimi znakami) – kod sam je zakoduje.
    B&W: wrzuć zdjęcia do folderu img/ i dopisz je poniżej, np. {t:"Tytuł", src:"img/nazwa.jpg"}
-   Plakaty: wrzuć pliki z folderu "Plakat Strona" do img/plakaty/ (nazwy muszą być identyczne, wielkość liter też). */
+   Plakaty: pliki WB_*.jpg wrzucaj prosto do img/ (nazwy muszą być identyczne, wielkość liter też).
+   Zdjęcia na obu podstronach są pokazywane w pełnych proporcjach pliku, bez przycinania. */
 var BW = [
   {src:"img/_MG_0980.jpg"},
   {src:"img/_MG_3714.jpg"},
@@ -316,13 +317,31 @@ var BW = [
   {src:"img/IMG_3961.jpg"},
   // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
 ];
-var POSTERS_DIR = "img/plakaty/";
+var POSTERS_DIR = "img/";
 var POSTERS = [
-  "1 najlepszy.png","2 najlepszy.png","5.png","CHŁODNA GŁOWA A3.png","cząstki kobiety v3.png","konik v2 22.png",
-  "madonna metalowa v2 na ig.png","motyl druk A3.png","na ig 2 plakat.png","na ig the bear.png","na ig twarz i dziecko.png",
-  "no words.png","pleasure A3.png","pokot finał na ig.png","polish jazz cmyk.png","ROWERZYSTA.png",
-  "saltburn edycja 2.png","solitude.png","SPORTewewewewe.png","umrzeć z miłości na ig A3.png","wersja 1.png",
-  "wersja do sprzedazy.png","zaopiekuj się mną A3.png","ziemia obiecana tekstura.png"
+  "WB_1 najlepszy.jpg",
+  "WB_2 najlepszy.jpg",
+  "WB_5.jpg",
+  "WB_CHŁODNA GŁOWA A3.jpg",
+  "WB_cząstki kobiety v3.jpg",
+  "WB_konik v2 22.jpg",
+  "WB_madonna metalowa v2 na ig.jpg",
+  "WB_motyl druk A3.jpg",
+  "WB_na ig 2 plakat.jpg",
+  "WB_na ig the bear.jpg",
+  "WB_na ig twarz i dziecko.jpg",
+  "WB_no words.jpg",
+  "WB_pleasure A3.jpg",
+  "WB_pokot finał na ig.jpg",
+  "WB_polish jazz cmyk.jpg",
+  "WB_ROWERZYSTA.jpg",
+  "WB_saltburn edycja 2.jpg",
+  "WB_solitude.jpg",
+  "WB_SPORTewewewewe.jpg",
+  "WB_wersja 1.jpg",
+  "WB_wersja do sprzedazy.jpg",
+  "WB_zaopiekuj się mna A3.jpg",
+  "WB_ziemia obiecana tekstura.jpg"
 ];
 
 var $ = function(id){return document.getElementById(id)};
@@ -355,8 +374,6 @@ order.forEach(function(name,si){
   items.forEach(function(p){
     var idx=PHOTOS.indexOf(p),b=document.createElement("button");
     b.className="cell thumb";b.dataset.s=name;
-    b.style.setProperty("--dy",Math.round(rnd()*70*JITTER)+"px");
-    b.style.setProperty("--dx",Math.round((rnd()-.5)*16*JITTER)+"px");
     b.setAttribute("aria-label",p.t+" – "+p.s);
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="lazy" decoding="async"></span>';
     b.firstChild.textContent=p.num;
@@ -402,15 +419,15 @@ function buildFlat(el,items,label,ar,fit,bg,scatter){
       b.style.setProperty("--dx",Math.round((rnd()-.5)*20*JITTER)+"px");
     }
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
-    im.onload=function(){im.classList.add("ok")};
+    im.onload=function(){if(im.naturalWidth&&im.naturalHeight)b.style.setProperty("--ar",im.naturalWidth+"/"+im.naturalHeight);im.classList.add("ok")};
     im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);if(SHOW_MISSING){im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"}else b.remove()};
     im.src=p.src;b.appendChild(im);
     b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
     el.appendChild(b);
   });
 }
-buildFlat($("flatBw"),BW,"B&W","3/4","cover","rgba(0,0,0,.07)",true);
-buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","transparent");
+buildFlat($("flatBw"),BW,"B&W","3/4","contain","rgba(0,0,0,.07)",true);
+buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",true);
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
