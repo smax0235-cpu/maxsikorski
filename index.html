@@ -103,11 +103,11 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat .item img.ok{opacity:1}
 @media (hover:hover){.flat .item:hover img{transform:scale(1.03)}}
 .flat .miss{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:10px;line-height:1.3;opacity:.55;word-break:break-all;cursor:default}
-.flat.scatter{grid-template-columns:repeat(6,1fr);gap:64px 32px;padding-bottom:30px}
+.flat.scatter{grid-template-columns:repeat(5,1fr);gap:56px 28px;padding-bottom:30px}
 .flat.scatter .item{left:var(--dx,0);margin-top:var(--dy,0);transform:scale(var(--sc,1));transition:transform .45s var(--ease)}
 @media (hover:hover){.flat.scatter .item:hover{transform:scale(calc(var(--sc,1)*1.07));z-index:2}}
 .flat-empty{opacity:.5;grid-column:1 / -1}
-@media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(4,1fr);gap:48px 24px}}
+@media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(3,1fr);gap:44px 22px}}
 @media (max-width:760px){.flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
 
 /* ---------- lightbox ---------- */
@@ -230,7 +230,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
 var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
-/* LOSOWOŚĆ UKŁADU W "PRACE": każde zdjęcie dostaje lekko inne przesunięcie w pionie, w poziomie i inną wielkość.
+/* LOSOWOŚĆ UKŁADU W "PRACE": każde zdjęcie dostaje lekko inne przesunięcie w pionie i w poziomie (wielkość zdjęć jest taka sama).
    SEED = liczba   -> układ jest za każdym razem taki sam (zmień liczbę, żeby dostać inny układ)
    SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
    JITTER = 0 wyłącza efekt, 1 = normalnie, 1.5 = mocniejszy rozrzut */
@@ -357,7 +357,6 @@ order.forEach(function(name,si){
     b.className="cell thumb";b.dataset.s=name;
     b.style.setProperty("--dy",Math.round(rnd()*70*JITTER)+"px");
     b.style.setProperty("--dx",Math.round((rnd()-.5)*16*JITTER)+"px");
-    b.style.setProperty("--sc",(.8+(rnd()-.5)*.26*JITTER).toFixed(3));
     b.setAttribute("aria-label",p.t+" – "+p.s);
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="lazy" decoding="async"></span>';
     b.firstChild.textContent=p.num;
@@ -397,7 +396,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter){
   arr.forEach(function(p,k){
     var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+(k+1)+" z "+arr.length);
     if(scatter){ /* losowa wielkość: małe / średnie / duże + lekkie przesunięcia */
-      var t=rnd(),sc=(t<.35?.6:t<.7?.8:.98)+(rnd()-.5)*.08*JITTER;
+      var t=rnd(),sc=(t<.35?.76:t<.7?.88:1)+(rnd()-.5)*.06*JITTER;
       b.style.setProperty("--sc",sc.toFixed(3));
       b.style.setProperty("--dy",Math.round(rnd()*50*JITTER)+"px");
       b.style.setProperty("--dx",Math.round((rnd()-.5)*20*JITTER)+"px");
