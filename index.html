@@ -85,6 +85,10 @@ img{display:block;max-width:100%}
 .block .label{grid-column:1}
 .block .body{grid-column:3 / span 3;display:flex;flex-direction:column;gap:1.4em;max-width:36rem}
 .block .big{font-size:clamp(18px,2.1vw,26px);line-height:1.25;text-wrap:balance}
+.about .portrait{grid-column:2;grid-row:1;align-self:start;margin:0;padding-right:clamp(16px,2.2vw,36px)}
+.about .portrait span{display:block;position:relative;width:100%;aspect-ratio:var(--ar,3/4);background:rgba(0,0,0,.07);overflow:hidden}
+.about .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.about .body{grid-row:1;align-self:stretch;justify-content:space-between}
 .gear{display:grid;grid-template-columns:auto 1fr;gap:.3em 2.5em;margin:0}
 .gear dt{opacity:.5}
 .gear dd{margin:0}
@@ -135,7 +139,13 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   .thumb .sm{opacity:1}
   .block{grid-template-columns:1fr;row-gap:20px;padding-top:80px}
   .block .label,.block .body{grid-column:1}
+  .about .portrait{grid-column:1;grid-row:auto;max-width:260px;padding-right:0}
+  .about .body{grid-row:auto;gap:2em}
   footer{padding-top:80px}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .about .portrait{grid-column:2 / span 2}
+  .about .body{grid-column:4 / span 3}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -187,10 +197,11 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     <div class="flat" id="flatPlakaty"></div>
   </section>
 
-  <section class="block" id="o-mnie">
+  <section class="block about" id="o-mnie">
     <p class="label up">O mnie</p>
+    <figure class="portrait"><span><img src="img/IMG_8525.jpg" alt="Max Sikorski" loading="lazy" decoding="async" onload="this.parentNode.style.setProperty('--ar',this.naturalWidth+'/'+this.naturalHeight)"></span></figure>
     <div class="body">
-      <p class="big">Street Photographer.</p>
+      <p class="big">Na co dzień pracuję w branży finansowej, ale poza pracą interesuję się fotografią i sztuką cyfrową. Fotografuję ulicę, światło i ludzi w drodze, a z grafiki robię plakaty.</p>
       <dl class="gear">
         <dt>Aparat</dt><dd>Canon EOS 6D</dd>
         <dt>Obiektywy</dt><dd>RF 50 mm f/1.8, EF 17–40 mm f/4L</dd>
