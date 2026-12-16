@@ -116,16 +116,17 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
 .clip video{display:block;width:100%;height:100%;object-fit:contain}
 .start-wrap{padding:70px var(--pad) 0}
-.start-photos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:80px}
-.start-photos button{display:block;cursor:zoom-in;flex:0 0 auto;max-width:100%}
-.start-photos img{display:block;height:clamp(220px,46vh,480px);width:auto;max-width:100%;opacity:0;transition:opacity .6s ease}
+.start-text{width:min(100%,calc(86vh*16/9));margin:26px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
+.start-text span{display:block}
+.start-photos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px;margin-top:80px}
+.start-photos button{display:block;cursor:zoom-in;min-width:0;flex:var(--r,1) 1 calc(var(--r,1)*34vh)}
+.start-photos img{display:block;width:100%;height:auto;opacity:0;transition:opacity .6s ease}
 .start-photos img.ok{opacity:1}
-.start-text{margin-top:100px;width:100%;font-size:clamp(16px,1.6vw,21px);line-height:1.6;text-wrap:pretty}
 .flat-empty{opacity:.5;grid-column:1 / -1}
 @media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(3,1fr);gap:44px 22px}}
 @media (max-width:760px){.start-wrap{padding-top:56px}
   #startClip .clip{width:calc(100% + 2*var(--pad));margin:0 calc(var(--pad)*-1);aspect-ratio:auto;height:72vh;height:72svh;min-height:380px}
-  #startClip .clip video{object-fit:cover;object-position:50% 50%}.start-photos{flex-direction:column;align-items:stretch;gap:14px;margin-top:40px}.start-photos button{width:100%}.start-photos img{height:auto;width:100%}.start-text{margin-top:56px}
+  #startClip .clip video{object-fit:cover;object-position:50% 50%}.start-photos{flex-direction:column;align-items:stretch;gap:14px;margin-top:44px}.start-photos button{flex:none;width:100%}.start-text{width:100%;margin:20px 0 0}
   .flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
 
 /* ---------- lightbox ---------- */
@@ -187,8 +188,8 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <main id="top">
   <section class="start-wrap" id="view-start" tabindex="-1" aria-label="Start" hidden>
     <div id="startClip"></div>
+    <p class="start-text"><span>Lubię w fotografii spokój i brak przeszkadzania.</span> <span>Lubię to, że potrafi pokazać pewien rodzaj samotności: jedną postać, ciszę i przestrzeń wokół niej.</span></p>
     <div class="start-photos" id="startPhotos"></div>
-    <p class="start-text">Lubię w fotografii spokój i brak przeszkadzania. Lubię to, że potrafi pokazać pewien rodzaj samotności: jedną postać, ciszę i przestrzeń wokół niej.</p>
   </section>
 
   <div id="view-home" tabindex="-1" hidden>
@@ -356,7 +357,9 @@ var VIDEO_START = {src:"img/Editor[25].mp4", poster:"img/Editor_25_.jpg"};
 var START_PHOTOS = [
   {src:"img/IMG_0965.jpg"},
   {src:"img/IMG_1048.jpg"},
-  {src:"img/IMG_3879.jpg"}
+  {src:"img/IMG_3879.jpg"},
+  {src:"img/IMG_1017.jpg"},
+  {src:"img/IMG_1169.jpg"}
 ];
 var POSTERS_DIR = "img/";
 var POSTERS = [
@@ -500,7 +503,7 @@ addClip($("startClip"),VIDEO_START);
   arr.forEach(function(p,k){
     var b=document.createElement("button");b.setAttribute("aria-label","Zdjęcie "+(k+1)+" z "+arr.length);
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
-    im.onload=function(){im.classList.add("ok")};
+    im.onload=function(){if(im.naturalWidth&&im.naturalHeight)b.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(4));im.classList.add("ok")};
     im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);b.remove()};
     im.src=p.src;b.appendChild(im);
     b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
