@@ -355,7 +355,8 @@ var BW = [
    after = po którym zdjęciu ma się pojawić (5 = po pierwszym rzędzie). Ustaw VIDEO_BW = null, żeby go wyłączyć. */
 var VIDEO_BW = null; // film przeniesiony na stronę Start; wpisz tu {src:..., poster:..., after:5}, żeby wrócił do B&W
 var VIDEO_START = {src:"img/Editor[25].mp4", poster:"img/Editor_25_.jpg"};
-/* Zdjęcia pod filmem na stronie Start (pełne proporcje, bez przycinania) */
+/* Zdjęcia pod filmem na stronie Start (pełne proporcje, bez przycinania).
+   Chcesz wersję minimalistyczną (tylko film i tekst)? Zostaw tu pustą tablicę: var START_PHOTOS = []; */
 var START_PHOTOS = [
   {src:"img/IMG_0965.jpg"},
   {src:"img/IMG_1048.jpg"},
@@ -502,6 +503,7 @@ addClip($("flatBw"),VIDEO_BW);
 addClip($("startClip"),VIDEO_START);
 (function(){
   var box=$("startPhotos");
+  if(!START_PHOTOS.length){box.hidden=true;return} /* puste START_PHOTOS = Start tylko z filmem i tekstem */
   var arr=START_PHOTOS.map(function(p,k){return {t:"",src:encodeURI(p.src),alt:p.alt||"Fotografia czarno-biała",s:"B&W",num:String(k+1)}});
   arr.forEach(function(p,k){
     var b=document.createElement("button");b.setAttribute("aria-label","Zdjęcie "+(k+1)+" z "+arr.length);
