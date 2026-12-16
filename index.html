@@ -111,13 +111,20 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat.scatter{grid-template-columns:repeat(5,1fr);gap:56px 28px;padding-bottom:30px}
 .flat.scatter .item{left:var(--dx,0);margin-top:var(--dy,0);transform:scale(var(--sc,1));transition:transform .45s var(--ease)}
 @media (hover:hover){.flat.scatter .item:hover{transform:scale(calc(var(--sc,1)*1.07));z-index:2}}
-.flat .clip{grid-column:1 / -1;margin:0 auto;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;background:rgba(0,0,0,.07);overflow:hidden}
-.flat .clip{position:relative}
-.flat .clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
-.flat .clip video{display:block;width:100%;height:100%;object-fit:contain}
+.clip{grid-column:1 / -1;margin:0 auto;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;background:rgba(0,0,0,.07);overflow:hidden}
+.clip{position:relative}
+.clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
+.clip video{display:block;width:100%;height:100%;object-fit:contain}
+.start-wrap{padding:70px var(--pad) 0}
+.start-photos{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:80px}
+.start-photos button{display:block;cursor:zoom-in;flex:0 0 auto;max-width:100%}
+.start-photos img{display:block;height:clamp(220px,46vh,480px);width:auto;max-width:100%;opacity:0;transition:opacity .6s ease}
+.start-photos img.ok{opacity:1}
+.start-text{margin-top:100px;width:100%;font-size:clamp(16px,1.6vw,21px);line-height:1.6;text-wrap:pretty}
 .flat-empty{opacity:.5;grid-column:1 / -1}
 @media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(3,1fr);gap:44px 22px}}
-@media (max-width:760px){.flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
+@media (max-width:760px){.start-wrap{padding-top:64px}.start-photos{flex-direction:column;align-items:stretch;gap:14px;margin-top:40px}.start-photos button{width:100%}.start-photos img{height:auto;width:100%}.start-text{margin-top:56px}
+  .flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:110;background:var(--paper);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
@@ -165,18 +172,24 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <header class="mast" id="mast">
   <a href="#top">Max</a>
   <nav aria-label="Główna nawigacja">
-    <a href="#prace">Prace</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#plakaty">Plakaty</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
+    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#prace">Prace</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#plakaty">Plakaty</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#top">Start</a>, <a href="#prace">Prace</a>, <a href="#bw">B&amp;W</a>, <a href="#plakaty">Plakaty</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#prace">Prace</a>, <a href="#bw">B&amp;W</a>, <a href="#plakaty">Plakaty</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
 <main id="top">
-  <div id="view-home" tabindex="-1">
+  <section class="start-wrap" id="view-start" tabindex="-1" aria-label="Start" hidden>
+    <div id="startClip"></div>
+    <div class="start-photos" id="startPhotos"></div>
+    <p class="start-text">Lubię w fotografii spokój i brak przeszkadzania. Lubię to, że potrafi pokazać pewien rodzaj samotności: jedną postać, ciszę i przestrzeń wokół niej.</p>
+  </section>
+
+  <div id="view-home" tabindex="-1" hidden>
   <section class="hero" id="hero">
     <img id="heroImg" alt="">
     <a class="hero-cap" href="#prace">
@@ -335,7 +348,14 @@ var BW = [
 ];
 /* Film w B&W: pas na całą szerokość, rusza sam (bez dźwięku, w pętli) gdy użytkownik do niego dojedzie.
    after = po którym zdjęciu ma się pojawić (5 = po pierwszym rzędzie). Ustaw VIDEO_BW = null, żeby go wyłączyć. */
-var VIDEO_BW = {src:"img/Editor[25].mp4", poster:"img/Editor_25_.jpg", after:5};
+var VIDEO_BW = null; // film przeniesiony na stronę Start; wpisz tu {src:..., poster:..., after:5}, żeby wrócił do B&W
+var VIDEO_START = {src:"img/Editor[25].mp4", poster:"img/Editor_25_.jpg"};
+/* Zdjęcia pod filmem na stronie Start (pełne proporcje, bez przycinania) */
+var START_PHOTOS = [
+  {src:"img/IMG_0965.jpg"},
+  {src:"img/IMG_1048.jpg"},
+  {src:"img/IMG_3879.jpg"}
+];
 var POSTERS_DIR = "img/";
 var POSTERS = [
   "WB_1 najlepszy.jpg",
@@ -471,29 +491,43 @@ function addClip(el,cfg){
   }
 }
 addClip($("flatBw"),VIDEO_BW);
+addClip($("startClip"),VIDEO_START);
+(function(){
+  var box=$("startPhotos");
+  var arr=START_PHOTOS.map(function(p,k){return {t:"",src:encodeURI(p.src),alt:p.alt||"Fotografia czarno-biała",s:"B&W",num:String(k+1)}});
+  arr.forEach(function(p,k){
+    var b=document.createElement("button");b.setAttribute("aria-label","Zdjęcie "+(k+1)+" z "+arr.length);
+    var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
+    im.onload=function(){im.classList.add("ok")};
+    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);b.remove()};
+    im.src=p.src;b.appendChild(im);
+    b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
+    box.appendChild(b);
+  });
+})();
 buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",true);
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
 function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")===href;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
-watch("prace","#prace");watch("view-bw","#bw");watch("view-plakaty","#plakaty");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
+watch("view-start","#start");watch("prace","#prace");watch("view-bw","#bw");watch("view-plakaty","#plakaty");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
 
-var views={home:$("view-home"),bw:$("view-bw"),plakaty:$("view-plakaty")};
-var titles={home:"Max.Sikorski",bw:"B&W – Max.Sikorski",plakaty:"Plakaty – Max.Sikorski"};
+var views={start:$("view-start"),home:$("view-home"),bw:$("view-bw"),plakaty:$("view-plakaty")};
+var titles={start:"Max.Sikorski",home:"Prace – Max.Sikorski",bw:"B&W – Max.Sikorski",plakaty:"Plakaty – Max.Sikorski"};
 function route(){
   var h=location.hash.slice(1),v;
   if(h==="bw"||h==="plakaty")v=h;
+  else if(h==="prace")v="home";
   else if((h==="o-mnie"||h==="kontakt")&&curView)v=curView;
-  else v="home";
+  else v="start";
   if(v===curView)return;
   var first=curView===null;
   Object.keys(views).forEach(function(k){views[k].hidden=(k!==v)});
   curView=v;document.title=titles[v];tone();
   setOn(v==="home"?"#prace":"#"+v);
   if(!first){
-    if(v==="home"&&h==="prace")$("prace").scrollIntoView();
-    else if(h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
+    if(h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
     views[v].focus({preventScroll:true});
   }
 }
