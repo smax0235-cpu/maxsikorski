@@ -111,6 +111,8 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat.scatter{grid-template-columns:repeat(5,1fr);gap:56px 28px;padding-bottom:30px}
 .flat.scatter .item{left:var(--dx,0);margin-top:var(--dy,0);transform:scale(var(--sc,1));transition:transform .45s var(--ease)}
 @media (hover:hover){.flat.scatter .item:hover{transform:scale(calc(var(--sc,1)*1.07));z-index:2}}
+.flat .clip{grid-column:1 / -1;margin:0 auto;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;background:rgba(0,0,0,.07);overflow:hidden}
+.flat .clip video{display:block;width:100%;height:100%;object-fit:contain}
 .flat-empty{opacity:.5;grid-column:1 / -1}
 @media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(3,1fr);gap:44px 22px}}
 @media (max-width:760px){.flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
@@ -329,6 +331,9 @@ var BW = [
   {src:"img/IMG_3961.jpg"},
   // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
 ];
+/* Film w B&W: pas na całą szerokość, rusza sam (bez dźwięku, w pętli) gdy użytkownik do niego dojedzie.
+   after = po którym zdjęciu ma się pojawić (5 = po pierwszym rzędzie). Ustaw VIDEO_BW = null, żeby go wyłączyć. */
+var VIDEO_BW = {src:"img/Editor_25_.mp4", poster:"img/Editor_25_.jpg", after:5};
 var POSTERS_DIR = "img/";
 var POSTERS = [
   "WB_1 najlepszy.jpg",
@@ -439,6 +444,28 @@ function buildFlat(el,items,label,ar,fit,bg,scatter){
   });
 }
 buildFlat($("flatBw"),BW,"B&W","3/4","contain","rgba(0,0,0,.07)",true);
+function addClip(el,cfg){
+  if(!cfg)return;
+  var f=document.createElement("figure");f.className="clip";
+  var v=document.createElement("video");
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload="metadata";
+  v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("aria-label","Nagranie wideo");
+  v.poster=encodeURI(cfg.poster);v.src=encodeURI(cfg.src);
+  var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(calm)v.controls=true; /* przy wyłączonych animacjach: bez autoodtwarzania, z przyciskiem play */
+  f.appendChild(v);
+  var kids=el.querySelectorAll(".item");
+  el.insertBefore(f,kids[cfg.after]||null);
+  if(!calm&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(e.isIntersecting){var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){})}
+        else v.pause&&v.pause();
+      });
+    },{threshold:.35}).observe(f);
+  }
+}
+addClip($("flatBw"),VIDEO_BW);
 buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",true);
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
