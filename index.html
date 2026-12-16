@@ -86,9 +86,10 @@ img{display:block;max-width:100%}
 .block .body{grid-column:3 / span 3;display:flex;flex-direction:column;gap:1.4em;max-width:36rem}
 .block .big{font-size:clamp(18px,2.1vw,26px);line-height:1.25;text-wrap:balance}
 .about .portrait{grid-column:2;grid-row:1;align-self:start;margin:0;padding-right:clamp(16px,2.2vw,36px)}
-.about .portrait span{display:block;position:relative;width:100%;aspect-ratio:var(--ar,3/4);background:rgba(0,0,0,.07);overflow:hidden}
+.about .portrait span{max-width:230px;display:block;position:relative;width:100%;aspect-ratio:var(--ar,3/4);background:rgba(0,0,0,.07);overflow:hidden}
 .about .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.about .body{grid-row:1;align-self:stretch;justify-content:space-between}
+.about .body{grid-row:1;align-self:stretch;justify-content:flex-start;gap:1.1em}
+.about .big{font-size:clamp(15px,1.45vw,19px);line-height:1.45;text-wrap:pretty}
 .gear{display:grid;grid-template-columns:auto 1fr;gap:.3em 2.5em;margin:0}
 .gear dt{opacity:.5}
 .gear dd{margin:0}
