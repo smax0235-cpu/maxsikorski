@@ -22,6 +22,8 @@ a{color:inherit;text-decoration:none}
 button{all:unset;cursor:pointer}
 :focus-visible{outline:1px solid currentColor;outline-offset:3px}
 img{display:block;max-width:100%}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
 .up{text-transform:uppercase}
 .sm{font-size:10px;letter-spacing:.02em}
 .dim{opacity:.5}
@@ -92,6 +94,18 @@ img{display:block;max-width:100%}
 
 footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(--pad)}
 
+/* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
+.flat-wrap{padding:70px var(--pad) 0}
+.flat-title{margin-bottom:20px}
+.flat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:start}
+.flat .item{display:block;width:100%;aspect-ratio:var(--ar,3/4);background:var(--bg,rgba(0,0,0,.07));overflow:hidden;cursor:zoom-in}
+.flat .item img{width:100%;height:100%;object-fit:var(--fit,cover);opacity:0;transition:opacity .6s ease,transform .5s var(--ease)}
+.flat .item img.ok{opacity:1}
+@media (hover:hover){.flat .item:hover img{transform:scale(1.03)}}
+.flat-empty{opacity:.5;grid-column:1 / -1}
+@media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat-wrap{padding-top:64px}}
+
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:110;background:var(--paper);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
 .lb.open{opacity:1;pointer-events:auto}
@@ -131,17 +145,18 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <header class="mast" id="mast">
   <a href="#top">Max</a>
   <nav aria-label="Główna nawigacja">
-    <a href="#prace">Prace</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
+    <a href="#prace">Prace</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#plakaty">Plakaty</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#top">Start</a>, <a href="#prace">Prace</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#top">Start</a>, <a href="#prace">Prace</a>, <a href="#bw">B&amp;W</a>, <a href="#plakaty">Plakaty</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
 <main id="top">
+  <div id="view-home" tabindex="-1">
   <section class="hero" id="hero">
     <img id="heroImg" alt="">
     <a class="hero-cap" href="#prace">
@@ -154,6 +169,17 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
   <section id="prace" aria-label="Prace">
     <div class="grid" id="grid"></div>
+  </section>
+  </div>
+
+  <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
+    <p class="flat-title sm up">B&amp;W</p>
+    <div class="flat" id="flatBw"></div>
+  </section>
+
+  <section class="flat-wrap" id="view-plakaty" tabindex="-1" aria-label="Plakaty" hidden>
+    <p class="flat-title sm up">Plakaty</p>
+    <div class="flat" id="flatPlakaty"></div>
   </section>
 
   <section class="block" id="o-mnie">
@@ -179,7 +205,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 <footer>
   <span>© <span id="yr"></span> Max</span>
-  <a href="#top" class="dim">Do góry ↑</a>
+  <a href="#top" class="dim" id="toTop">Do góry ↑</a>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" aria-hidden="true">
@@ -254,8 +280,24 @@ var PHOTOS = [
 
 ];
 
+/* ---------- PODSTRONY: B&W i PLAKATY ----------
+   Wpisuj zwykłe nazwy plików (ze spacjami i polskimi znakami) – kod sam je zakoduje.
+   B&W: wrzuć zdjęcia do folderu img/bw/ i dopisz je poniżej, np. {t:"Tytuł", src:"img/bw/nazwa.jpg"}
+   Plakaty: wrzuć pliki z folderu "Plakat Strona" do img/plakaty/ (nazwy muszą być identyczne, wielkość liter też). */
+var BW = [
+  // {t:"Tytuł zdjęcia", src:"img/bw/nazwa.jpg"},
+];
+var POSTERS_DIR = "img/plakaty/";
+var POSTERS = [
+  "1 najlepszy.png","2 najlepszy.png","5.png","CHŁODNA GŁOWA A3.png","cząstki kobiety v3.png","konik v2 22.png",
+  "madonna metalowa v2 na ig.png","motyl druk A3.png","na ig 2 plakat.png","na ig the bear.png","na ig twarz i dziecko.png",
+  "no words.png","pleasure A3.png","pokot finał na ig.png","polish jazz cmyk.png","ROWERZYSTA.png",
+  "saltburn edycja 2.png","solitude.png","SPORTewewewewe.png","umrzeć z miłości na ig A3.png","wersja 1.png",
+  "wersja do sprzedazy.png","zaopiekuj się mną A3.png","ziemia obiecana tekstura.png"
+];
+
 var $ = function(id){return document.getElementById(id)};
-var grid=$("grid"), lb=$("lb"), stage=$("stage"), cur=0, lastFocus=null;
+var grid=$("grid"), lb=$("lb"), stage=$("stage"), cur=0, lastFocus=null, list=[], curView=null;
 
 /* group photos by series, give each a number like 1.3 */
 var order=[];
@@ -263,6 +305,7 @@ PHOTOS.forEach(function(p){if(order.indexOf(p.s)<0)order.push(p.s)});
 PHOTOS.forEach(function(p){var n=order.indexOf(p.s)+1;p.n=n;p.k=PHOTOS.filter(function(q){return q.s===p.s}).indexOf(p)+1;p.num=n+"."+p.k});
 var seq=[];
 order.forEach(function(name){PHOTOS.forEach(function(p,i){if(p.s===name)seq.push(i)})});
+var homeList=seq.map(function(i){return PHOTOS[i]});
 
 /* preloader strip */
 var pre=$("pre");
@@ -276,7 +319,7 @@ order.forEach(function(name,si){
   var ps=info.children;
   ps[0].textContent=items.length>1?(si+1)+".1—"+(si+1)+"."+items.length:(si+1)+".1";
   ps[1].textContent=name;ps[2].textContent=meta.kind||"Fotografia";ps[3].textContent=meta.desc||"";
-  info.addEventListener("click",function(e){e.preventDefault();open(PHOTOS.indexOf(items[0]))});
+  info.addEventListener("click",function(e){e.preventDefault();open(homeList,homeList.indexOf(items[0]))});
   grid.appendChild(info);
   items.forEach(function(p){
     var idx=PHOTOS.indexOf(p),b=document.createElement("button");
@@ -284,7 +327,7 @@ order.forEach(function(name,si){
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="lazy" decoding="async"></span>';
     b.firstChild.textContent=p.num;
     var im=b.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=p.src;im.alt=p.t;
-    b.addEventListener("click",function(){open(idx)});
+    b.addEventListener("click",function(){open(homeList,homeList.indexOf(p))});
     grid.appendChild(b);
   });
 });
@@ -307,14 +350,53 @@ setTimeout(reveal,4000);
 
 /* masthead colour: white over hero, dark on paper */
 var mast=$("mast");
-function tone(){mast.classList.toggle("dark",hero.getBoundingClientRect().bottom<40)}
+function tone(){mast.classList.toggle("dark",curView!=="home"||hero.getBoundingClientRect().bottom<40)}
 addEventListener("scroll",tone,{passive:true});tone();
 
-/* active nav link */
+/* podstrony budowane z jednej listy (bez podziału na serie) */
+function buildFlat(el,items,label,ar,fit,bg){
+  el.style.setProperty("--ar",ar);el.style.setProperty("--fit",fit);el.style.setProperty("--bg",bg);
+  var arr=items.map(function(p,k){return {t:p.t||"",src:encodeURI(p.src),alt:p.alt||p.t||label,s:label,num:String(k+1)}});
+  if(!arr.length){el.innerHTML='<p class="flat-empty">Zdjęcia wkrótce.</p>';return}
+  arr.forEach(function(p,k){
+    var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+(k+1)+" z "+arr.length);
+    var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
+    im.onload=function(){im.classList.add("ok")};
+    im.onerror=function(){p.bad=true;b.remove();console.warn("Brak pliku: "+p.src)};
+    im.src=p.src;b.appendChild(im);
+    b.addEventListener("click",function(){open(arr,arr.indexOf(p))});
+    el.appendChild(b);
+  });
+}
+buildFlat($("flatBw"),BW,"B&W","3/4","cover","rgba(0,0,0,.07)");
+buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","transparent");
+
+/* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
-["prace","o-mnie","kontakt"].forEach(function(id){
-  new IntersectionObserver(function(en){if(en[0].isIntersecting)navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+id)})},{rootMargin:"-45% 0px -50% 0px"}).observe($(id));
-});
+function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")===href;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
+function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
+watch("prace","#prace");watch("view-bw","#bw");watch("view-plakaty","#plakaty");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
+
+var views={home:$("view-home"),bw:$("view-bw"),plakaty:$("view-plakaty")};
+var titles={home:"Max.Sikorski",bw:"B&W – Max.Sikorski",plakaty:"Plakaty – Max.Sikorski"};
+function route(){
+  var h=location.hash.slice(1),v;
+  if(h==="bw"||h==="plakaty")v=h;
+  else if((h==="o-mnie"||h==="kontakt")&&curView)v=curView;
+  else v="home";
+  if(v===curView)return;
+  var first=curView===null;
+  Object.keys(views).forEach(function(k){views[k].hidden=(k!==v)});
+  curView=v;document.title=titles[v];tone();
+  setOn(v==="home"?"#prace":"#"+v);
+  if(!first){
+    if(v==="home"&&h==="prace")$("prace").scrollIntoView();
+    else if(h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
+    views[v].focus({preventScroll:true});
+  }
+}
+addEventListener("hashchange",route);route();
+$("toTop").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
 
 /* mobile menu */
 var ov=$("overlay");
@@ -324,16 +406,16 @@ ov.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function
 
 /* lightbox */
 function show(){
-  var p=PHOTOS[seq[cur]],i=document.createElement("img");
-  i.src=p.src;i.alt=p.t+" – "+p.s;
+  var p=list[cur],i=document.createElement("img");
+  i.src=p.src;i.alt=p.alt||(p.t+" – "+p.s);
   var l=document.createElement("span"),r=document.createElement("span");l.className="zone l";r.className="zone r";
   l.onclick=function(){step(-1)};r.onclick=function(){step(1)};
   stage.replaceChildren(i,l,r);
-  $("lbNum").textContent=p.num+" / "+PHOTOS.length;$("lbTitle").textContent=p.t;$("lbSeries").textContent=p.s;
+  $("lbNum").textContent=p.num+" / "+list.length;$("lbTitle").textContent=p.t||"";$("lbSeries").textContent=p.s;
 }
-function open(idx){lastFocus=document.activeElement;cur=seq.indexOf(idx);show();lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("close").focus()}
+function open(arr,idx){lastFocus=document.activeElement;list=arr;cur=idx;show();lb.classList.add("open");lb.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("close").focus()}
 function close(){lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
-function step(d){cur=(cur+d+seq.length)%seq.length;show()}
+function step(d){var n=list.length,k=0;do{cur=(cur+d+n)%n;k++}while(list[cur].bad&&k<n);show()}
 $("close").onclick=close;$("prev").onclick=function(){step(-1)};$("next").onclick=function(){step(1)};
 var tx=null;
 stage.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
