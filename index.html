@@ -80,6 +80,24 @@ img{display:block;max-width:100%}
   .thumb{cursor:zoom-in}
 }
 
+/* ---------- Color: indeks serii + widok serii ---------- */
+.index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 24px;padding:var(--pad)}
+.series-card{display:block;text-align:left}
+.series-card .img{display:block;aspect-ratio:3/4;background:rgba(0,0,0,.07);overflow:hidden}
+.series-card img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease,transform .5s var(--ease)}
+.series-card img.ok{opacity:1}
+@media (hover:hover){.series-card:hover img{transform:scale(1.03)}}
+.series-card .meta{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+.series-card .desc{opacity:.65;max-width:26rem}
+.series-head{padding:90px var(--pad) 10px;display:flex;flex-direction:column;gap:10px}
+.series-head .back{opacity:.5;transition:opacity .3s}
+.series-head .back:hover{opacity:1}
+.series-head h1{font-size:clamp(22px,3vw,36px);font-weight:400;margin:10px 0 0;text-transform:uppercase}
+.series-head .desc{max-width:36rem;opacity:.75}
+#seriesGrid .thumb .sm{opacity:1}
+@media (max-width:1100px){.index-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.index-grid{grid-template-columns:1fr;gap:40px}}
+
 /* ---------- text sections ---------- */
 .block{display:grid;grid-template-columns:230px 1fr;column-gap:clamp(24px,3vw,48px);row-gap:28px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:100px 0 0}
 .block .label{grid-column:1 / -1}
@@ -241,8 +259,20 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   <div class="spacer"></div>
 
   <section id="color" aria-label="Color">
-    <div class="grid" id="grid"></div>
+    <div class="grid index-grid" id="grid"></div>
   </section>
+  </div>
+
+  <div id="view-series" tabindex="-1" hidden>
+    <div class="series-head">
+      <a class="back" href="#color">← Color</a>
+      <h1 id="seriesTitle"></h1>
+      <p class="sm up" id="seriesKind"></p>
+      <p class="desc" id="seriesDesc"></p>
+    </div>
+    <section aria-label="Series">
+      <div class="grid" id="seriesGrid"></div>
+    </section>
   </div>
 
   <section class="flat-wrap" id="view-plakaty" tabindex="-1" aria-label="Plakaty" hidden aria-hidden="true">
@@ -300,14 +330,14 @@ var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie
 var SEED = 2026, JITTER = 1;
 var SHOW_MISSING = false; // false = wersja publiczna: brakujące pliki są ukrywane przed odwiedzającymi; true = tryb sprawdzania, pokazuje ścieżki brakujących plików
 var SERIES = {
-  "Catania":  {kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
-  "Sicily": {kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
-  "Sardinia and Genoa": {kind:"Street photography", desc:"Genoese alleys, a ferry at sea and Sardinian beaches. Hard sun, strong colour and people on the move."},
-  "Lisbon": {kind:"Street photography", desc:"Tram 28, the steep stairs of Alfama and pink walls. Warm light and everyday scenes of the city."},
-  "Paris": {kind:"Street photography", desc:"Montmartre, the Tuileries gardens and bridges over the Seine. Summer light, film grain and people in motion."},
-  "London": {kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
-  "Etna": {kind:"Travel photography", desc:"Black volcanic ground, fog and smoke over the crater. People who almost disappear at this scale."},
-  "Greece": {kind:"Travel photography", desc:"Horses, boats and wrecks by the water. The Greek coast in bright southern light, without the postcard rush."},
+  "Catania":  {cover:"img/IMG_3719.jpg", kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
+  "Sicily": {cover:"img/sycylia-4802.jpg", kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
+  "Sardinia and Genoa": {cover:"img/SardyniaGenova-2048.jpg", kind:"Street photography", desc:"Genoese alleys, a ferry at sea and Sardinian beaches. Hard sun, strong colour and people on the move."},
+  "Lisbon": {cover:"img/IMG_1040.jpg", kind:"Street photography", desc:"Tram 28, the steep stairs of Alfama and pink walls. Warm light and everyday scenes of the city."},
+  "Paris": {cover:"img/Paryz-4228.jpg", kind:"Street photography", desc:"Montmartre, the Tuileries gardens and bridges over the Seine. Summer light, film grain and people in motion."},
+  "London": {cover:"img/WB_IMG_5233.jpg", kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
+  "Etna": {cover:"img/WB_IMG_3879.jpg", kind:"Travel photography", desc:"Black volcanic ground, fog and smoke over the crater. People who almost disappear at this scale."},
+  "Greece": {cover:"img/Grecja-7295.jpg", kind:"Travel photography", desc:"Horses, boats and wrecks by the water. The Greek coast in bright southern light, without the postcard rush."},
 
 };
 var PHOTOS = [
@@ -444,32 +474,56 @@ PHOTOS.forEach(function(p){var n=order.indexOf(p.s)+1;p.n=n;p.k=PHOTOS.filter(fu
 var seq=[];
 order.forEach(function(name){PHOTOS.forEach(function(p,i){if(p.s===name)seq.push(i)})});
 var homeList=seq.map(function(i){return PHOTOS[i]});
+function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+var seriesBySlug={};order.forEach(function(name){seriesBySlug[slug(name)]=name});
 
 /* preloader strip */
 var pre=$("pre");
 seq.slice(0,5).forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*60)+"ms";pre.appendChild(s)});
 
-/* build grid */
+/* Color: indeks serii — jedna okładka na miasto/kraj, klik otwiera widok serii */
 order.forEach(function(name,si){
   var items=PHOTOS.filter(function(p){return p.s===name}), meta=SERIES[name]||{};
-  var info=document.createElement("a");info.className="cell info";info.href="#";info.dataset.s=name;
-  info.innerHTML='<p class="sm"></p><p class="up"></p><p></p><p class="desc balance"></p>';
-  var ps=info.children;
-  ps[0].textContent=items.length>1?(si+1)+".1—"+(si+1)+"."+items.length:(si+1)+".1";
-  ps[1].textContent=name;ps[2].textContent=meta.kind||"Photography";ps[3].textContent=meta.desc||"";
-  info.addEventListener("click",function(e){e.preventDefault();open(homeList,homeList.indexOf(items[0]))});
-  grid.appendChild(info);
+  var cover=items.filter(function(p){return p.src===meta.cover})[0]||items[0];
+  var a=document.createElement("a");
+  a.className="series-card";a.href="#color/"+slug(name);
+  a.setAttribute("aria-label",name+" — "+items.length+" photos");
+  a.innerHTML='<span class="img"><img alt="" loading="lazy" decoding="async"></span>'
+    +'<span class="meta"><span class="sm"></span><span class="up"></span><span></span><span class="desc"></span></span>';
+  var im=a.querySelector("img");
+  im.onload=function(){im.classList.add("ok")};im.src=cover.src;im.alt=cover.t+" – "+name;
+  var metaEls=a.querySelectorAll(".meta > span");
+  metaEls[0].textContent=(si+1)+".1—"+(si+1)+"."+items.length;
+  metaEls[1].textContent=name;
+  metaEls[2].textContent=(meta.kind||"Photography")+" · "+items.length+" photos";
+  metaEls[3].textContent=meta.desc||"";
+  grid.appendChild(a);
+});
+
+/* widok jednej serii: nagłówek + wszystkie zdjęcia, lightbox tylko w obrębie serii */
+function buildSeries(name){
+  var items=PHOTOS.filter(function(p){return p.s===name}), meta=SERIES[name]||{};
+  $("seriesTitle").textContent=name;
+  $("seriesKind").textContent=meta.kind||"Photography";
+  $("seriesDesc").textContent=meta.desc||"";
+  var g=$("seriesGrid");g.innerHTML="";
+  var info=document.createElement("div");info.className="cell info";
+  info.innerHTML='<p class="sm"></p><p class="up"></p><p></p>';
+  info.children[0].textContent=items[0].num+"—"+items[items.length-1].num;
+  info.children[1].textContent=name;
+  info.children[2].textContent=items.length+" photos";
+  g.appendChild(info);
   items.forEach(function(p){
-    var idx=PHOTOS.indexOf(p),b=document.createElement("button");
+    var b=document.createElement("button");
     b.className="cell thumb";b.dataset.s=name;
     b.setAttribute("aria-label",p.t+" – "+p.s);
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="lazy" decoding="async"></span>';
     b.firstChild.textContent=p.num;
     var im=b.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=p.src;im.alt=p.t;
-    b.addEventListener("click",function(){open(homeList,homeList.indexOf(p))});
-    grid.appendChild(b);
+    b.addEventListener("click",function(){open(items,items.indexOf(p))});
+    g.appendChild(b);
   });
-});
+}
 
 /* hover: highlight one series, fade the rest */
 grid.addEventListener("mouseover",function(e){
@@ -499,7 +553,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
   if(!arr.length){el.innerHTML='<p class="flat-empty">Photos coming soon.</p>';return}
   arr.forEach(function(p,k){
     var fig=document.createElement("figure");fig.className="cell";
-    var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+p.num+" z "+arr.length);
+    var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+p.num+" of "+arr.length);
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
     im.onload=function(){
       /* poziome zdjęcie zajmuje szerokość dwóch pionowych, chyba że ma crop:"pion" */
@@ -564,24 +618,26 @@ function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")=
 function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
 watch("view-start","#start");watch("view-bw","#bw");watch("color","#color");watch("about","#about");watch("contact","#contact");
 
-var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")]};
-var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski"};
+var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")],series:[$("view-series")]};
+var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski",series:"Color – Max.Sikorski"};
 function route(){
-  var h=location.hash.slice(1),v;
-  if(h==="bw")v="bw";
+  var h=location.hash.slice(1),v,seriesName=null;
+  if(h.indexOf("color/")===0&&seriesBySlug[h.slice(6)]){v="series";seriesName=seriesBySlug[h.slice(6)]}
+  else if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
   else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView)v=curView;
   else v="start"; /* w tym dawne #plakaty: sekcja wyłączona, wraca na Start */
   var same=(v===curView);
   var first=curView===null;
-  [$("view-start"),$("view-bw"),$("view-home")].forEach(function(el){el.hidden=true});
+  if(v==="series")buildSeries(seriesName);
+  [$("view-start"),$("view-bw"),$("view-home"),$("view-series")].forEach(function(el){el.hidden=true});
   views[v].forEach(function(el){el.hidden=false});
-  curView=v;document.title=titles[v];tone();
-  setOn(v==="home"?"#color":"#"+v);
+  curView=v;document.title=(v==="series"?seriesName+" – Color – Max.Sikorski":titles[v]);tone();
+  setOn(v==="home"||v==="series"?"#color":"#"+v);
   if(!first&&!same){
     if(h!=="about"&&h!=="contact"&&h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
     views[v][0].focus({preventScroll:true});
-  }else if(!first&&same&&(h==="start"||h==="bw"||h==="color")){
+  }else if(!first&&same&&(h==="start"||h==="bw"||h==="color"||h.indexOf("color/")===0)){
     window.scrollTo({top:0,behavior:"smooth"});
   }
 }
