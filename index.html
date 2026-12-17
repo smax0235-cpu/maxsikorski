@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Max.Sikorski</title>
-<meta name="description" content="More then meets the eye.">
+<meta name="description" content="Max Sikorski — fotografia uliczna, światło i ludzie w drodze. B&W, kolor i sesje okolicznościowe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -81,14 +81,14 @@ img{display:block;max-width:100%}
 }
 
 /* ---------- text sections ---------- */
-.block{display:grid;grid-template-columns:repeat(6,1fr);column-gap:1px;padding:100px var(--pad) 0}
-.block .label{grid-column:1}
-.block .body{grid-column:3 / span 3;display:flex;flex-direction:column;gap:1.4em;max-width:36rem}
+.block{display:grid;grid-template-columns:230px 1fr;column-gap:clamp(24px,3vw,48px);row-gap:28px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:100px 0 0}
+.block .label{grid-column:1 / -1}
+.block .body{grid-column:2;display:flex;flex-direction:column;gap:1.4em;max-width:36rem}
 .block .big{font-size:clamp(18px,2.1vw,26px);line-height:1.25;text-wrap:balance}
-.about .portrait{grid-column:2;grid-row:1;align-self:start;margin:0;padding-right:clamp(16px,2.2vw,36px)}
+.about .portrait{grid-column:1;grid-row:2;align-self:start;margin:0}
 .about .portrait span{max-width:230px;display:block;position:relative;width:100%;aspect-ratio:var(--ar,3/4);background:rgba(0,0,0,.07);overflow:hidden}
 .about .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.about .body{grid-row:1;align-self:stretch;justify-content:flex-start;gap:1.1em}
+.about .body{grid-row:2;align-self:start;justify-content:flex-start;gap:1.1em}
 .about .big{font-size:clamp(15px,1.45vw,19px);line-height:1.45;text-wrap:pretty}
 .gear{display:grid;grid-template-columns:auto 1fr;gap:.3em 2.5em;margin:0}
 .gear dt{opacity:.5}
@@ -97,20 +97,25 @@ img{display:block;max-width:100%}
 .links a{opacity:.5;transition:opacity .3s}
 .links a:hover{opacity:1}
 
+#kontakt .body{grid-column:1 / -1}
 footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(--pad)}
 
 /* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
 .flat-wrap{padding:70px var(--pad) 0}
 .flat-title{margin-bottom:20px}
-.flat{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:start}
-.flat .item{position:relative;display:block;width:100%;aspect-ratio:var(--ar,3/4);background:var(--bg,rgba(0,0,0,.07));overflow:hidden;cursor:zoom-in}
+/* Siatka w równych liniach: pionowe zdjęcie = 1 jednostka, poziome = 2 jednostki.
+   Każde zdjęcie w rzędzie zaczyna się na tej samej górnej linii i kończy na tej samej dolnej. */
+.flat{display:grid;grid-template-columns:repeat(6,1fr);gap:26px 10px;align-items:start;grid-auto-flow:dense}
+.flat .cell{margin:0;min-width:0}
+.flat .cell.wide{grid-column:span 2}
+.flat .cell figcaption{margin-top:8px}
+.flat .item{position:relative;display:block;width:100%;aspect-ratio:3/4;background:var(--bg,rgba(0,0,0,.07));overflow:hidden;cursor:zoom-in}
+.flat .cell.wide .item{aspect-ratio:3/2}
 .flat .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);opacity:0;transition:opacity .6s ease,transform .5s var(--ease)}
 .flat .item img.ok{opacity:1}
 @media (hover:hover){.flat .item:hover img{transform:scale(1.03)}}
 .flat .miss{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:10px;line-height:1.3;opacity:.55;word-break:break-all;cursor:default}
-.flat.scatter{grid-template-columns:repeat(5,1fr);gap:56px 28px;padding-bottom:30px}
-.flat.scatter .item{left:var(--dx,0);margin-top:var(--dy,0);transform:scale(var(--sc,1));transition:transform .45s var(--ease)}
-@media (hover:hover){.flat.scatter .item:hover{transform:scale(calc(var(--sc,1)*1.07));z-index:2}}
+.flat.scatter{padding-bottom:30px}
 .clip{grid-column:1 / -1;margin:0 auto;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;background:rgba(0,0,0,.07);overflow:hidden}
 .clip{position:relative}
 .clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
@@ -124,12 +129,13 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .start-photos figcaption{margin-top:10px}
 .start-photos img{display:block;width:100%;height:auto;opacity:0;transition:opacity .6s ease}
 .start-photos img.ok{opacity:1}
+.start-photos .miss{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:rgba(0,0,0,.07);padding:8px;text-align:center;font-size:10px;line-height:1.3;opacity:.55;word-break:break-all}
 .flat-empty{opacity:.5;grid-column:1 / -1}
-@media (max-width:1100px){.flat{grid-template-columns:repeat(3,1fr)}.flat.scatter{grid-template-columns:repeat(3,1fr);gap:44px 22px}}
+@media (max-width:1100px){.flat{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:760px){.start-wrap{padding-top:56px}
   #startClip .clip{width:calc(100% + 2*var(--pad));margin:0 calc(var(--pad)*-1);aspect-ratio:auto;height:72vh;height:72svh;min-height:380px}
   #startClip .clip video{object-fit:cover;object-position:50% 50%}.start-photos{flex-direction:column;gap:30px;width:100%;margin-top:56px}.start-photos figure{flex:none;width:100%}.start-text{width:100%;margin:20px 0 0}
-  .flat{grid-template-columns:repeat(2,1fr);gap:6px}.flat.scatter{grid-template-columns:repeat(2,1fr);gap:30px 14px}.flat.scatter .item{left:0;margin-top:calc(var(--dy,0)*.4)}.flat-wrap{padding-top:64px}}
+  .flat{grid-template-columns:repeat(2,1fr);gap:20px 8px}.flat-wrap{padding-top:64px}}
 
 /* ---------- lightbox ---------- */
 .lb{position:fixed;inset:0;z-index:110;background:var(--paper);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
@@ -156,13 +162,12 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   .thumb .sm{opacity:1}
   .block{grid-template-columns:1fr;row-gap:20px;padding-top:80px}
   .block .label,.block .body{grid-column:1}
-  .about .portrait{grid-column:1;grid-row:auto;max-width:260px;padding-right:0}
+  .about .portrait{grid-column:1;grid-row:auto;max-width:260px}
   .about .body{grid-row:auto;gap:2em}
   footer{padding-top:80px}
 }
 @media (min-width:761px) and (max-width:1100px){
-  .about .portrait{grid-column:2 / span 2}
-  .about .body{grid-column:4 / span 3}
+  .block{grid-template-columns:200px 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -177,13 +182,13 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <header class="mast" id="mast">
   <a href="#top">Max</a>
   <nav aria-label="Główna nawigacja">
-    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#prace">Prace</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#plakaty">Plakaty</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
+    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#prace">Prace</a>, <a href="#bw">B&amp;W</a>, <a href="#plakaty">Plakaty</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
@@ -194,28 +199,28 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     <div class="start-photos" id="startPhotos"></div>
   </section>
 
+  <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
+    <p class="flat-title sm up">B&amp;W</p>
+    <div class="flat" id="flatBw"></div>
+  </section>
+
   <div id="view-home" tabindex="-1" hidden>
   <section class="hero" id="hero">
     <img id="heroImg" alt="">
-    <a class="hero-cap" href="#prace">
-      <p class="balance">More then meets the eye.</p>
+    <a class="hero-cap" href="#color">
+      <p class="balance">More than meets the eye.</p>
       <span class="plus" aria-hidden="true"></span>
     </a>
   </section>
 
   <div class="spacer"></div>
 
-  <section id="prace" aria-label="Prace">
+  <section id="color" aria-label="Color">
     <div class="grid" id="grid"></div>
   </section>
   </div>
 
-  <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
-    <p class="flat-title sm up">B&amp;W</p>
-    <div class="flat" id="flatBw"></div>
-  </section>
-
-  <section class="flat-wrap" id="view-plakaty" tabindex="-1" aria-label="Plakaty" hidden>
+  <section class="flat-wrap" id="view-plakaty" tabindex="-1" aria-label="Plakaty" hidden aria-hidden="true">
     <p class="flat-title sm up">Plakaty</p>
     <div class="flat" id="flatPlakaty"></div>
   </section>
@@ -236,7 +241,6 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   <section class="block" id="kontakt">
     <p class="label up">Kontakt</p>
     <div class="body">
-      <p class="big">.</p>
       <p class="links"><a href="mailto:smax023@gmail.com">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" rel="noopener">Instagram</a></p>
     </div>
   </section>
@@ -452,27 +456,26 @@ addEventListener("scroll",tone,{passive:true});tone();
 
 /* podstrony budowane z jednej listy (bez podziału na serie) */
 function buildFlat(el,items,label,ar,fit,bg,scatter){
-  if(scatter)el.classList.add("scatter");
-  el.style.setProperty("--ar",ar);el.style.setProperty("--fit",fit);el.style.setProperty("--bg",bg);
-  var arr=items.map(function(p,k){return {t:p.t||"",src:encodeURI(p.src),alt:p.alt||p.t||label,s:label,num:String(k+1)}});
+  el.style.setProperty("--fit",fit);el.style.setProperty("--bg",bg);
+  var arr=items.map(function(p,k){return {t:p.t||"",src:encodeURI(p.src),alt:p.alt||p.t||label,s:label,num:"1."+(k+1)}});
   if(!arr.length){el.innerHTML='<p class="flat-empty">Zdjęcia wkrótce.</p>';return}
   arr.forEach(function(p,k){
-    var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+(k+1)+" z "+arr.length);
-    if(scatter){ /* losowa wielkość: małe / średnie / duże + lekkie przesunięcia */
-      var t=rnd(),sc=(t<.35?.76:t<.7?.88:1)+(rnd()-.5)*.06*JITTER;
-      b.style.setProperty("--sc",sc.toFixed(3));
-      b.style.setProperty("--dy",Math.round(rnd()*50*JITTER)+"px");
-      b.style.setProperty("--dx",Math.round((rnd()-.5)*20*JITTER)+"px");
-    }
+    var fig=document.createElement("figure");fig.className="cell";
+    var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+p.num+" z "+arr.length);
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
-    im.onload=function(){if(im.naturalWidth&&im.naturalHeight)b.style.setProperty("--ar",im.naturalWidth+"/"+im.naturalHeight);im.classList.add("ok")};
-    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);if(SHOW_MISSING){im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"}else b.remove()};
+    im.onload=function(){
+      /* poziome zdjęcie zajmuje szerokość dwóch pionowych, wysokość rzędu bez zmian */
+      if(im.naturalWidth>im.naturalHeight*1.05)fig.classList.add("wide");
+      im.classList.add("ok");
+    };
+    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);if(SHOW_MISSING){im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"}else fig.remove()};
     im.src=p.src;b.appendChild(im);
     b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
-    el.appendChild(b);
+    var cap=document.createElement("figcaption");cap.className="sm";cap.textContent=p.num;
+    fig.appendChild(b);fig.appendChild(cap);el.appendChild(fig);
   });
 }
-buildFlat($("flatBw"),BW,"B&W","3/4","contain","rgba(0,0,0,.07)",true);
+buildFlat($("flatBw"),BW,"B&W","3/4","cover","rgba(0,0,0,.07)",false);
 function addClip(el,cfg){
   if(!cfg)return;
   var f=document.createElement("figure");f.className="clip";
@@ -510,37 +513,42 @@ addClip($("startClip"),VIDEO_START);
     var b=document.createElement("button");b.setAttribute("aria-label","Zdjęcie 1."+(k+1));
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
     im.onload=function(){if(im.naturalWidth&&im.naturalHeight)fig.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(4));im.classList.add("ok")};
-    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);fig.remove()};
+    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);fig.style.setProperty("--r","0.75");im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"};
     im.src=p.src;b.appendChild(im);
     b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
     var cap=document.createElement("figcaption");cap.className="sm";cap.textContent="1."+(k+1);
     fig.appendChild(b);fig.appendChild(cap);box.appendChild(fig);
   });
 })();
-buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",true);
+/* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
+   Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
+buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",false); */
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
 function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")===href;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
-watch("view-start","#start");watch("prace","#prace");watch("view-bw","#bw");watch("view-plakaty","#plakaty");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
+watch("view-start","#start");watch("view-bw","#bw");watch("color","#color");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
 
-var views={start:$("view-start"),home:$("view-home"),bw:$("view-bw"),plakaty:$("view-plakaty")};
-var titles={start:"Max.Sikorski",home:"Prace – Max.Sikorski",bw:"B&W – Max.Sikorski",plakaty:"Plakaty – Max.Sikorski"};
+var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")]};
+var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski"};
 function route(){
   var h=location.hash.slice(1),v;
-  if(h==="bw"||h==="plakaty")v=h;
-  else if(h==="prace")v="home";
+  if(h==="bw")v="bw";
+  else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
   else if((h==="o-mnie"||h==="kontakt")&&curView)v=curView;
-  else v="start";
-  if(v===curView)return;
+  else v="start"; /* w tym dawne #plakaty: sekcja wyłączona, wraca na Start */
+  var same=(v===curView);
   var first=curView===null;
-  Object.keys(views).forEach(function(k){views[k].hidden=(k!==v)});
+  [$("view-start"),$("view-bw"),$("view-home")].forEach(function(el){el.hidden=true});
+  views[v].forEach(function(el){el.hidden=false});
   curView=v;document.title=titles[v];tone();
-  setOn(v==="home"?"#prace":"#"+v);
-  if(!first){
+  setOn(v==="home"?"#color":"#"+v);
+  if(!first&&!same){
     if(h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
-    views[v].focus({preventScroll:true});
+    views[v][0].focus({preventScroll:true});
+  }else if(!first&&same&&(h==="start"||h==="bw"||h==="color")){
+    window.scrollTo({top:0,behavior:"smooth"});
   }
 }
 addEventListener("hashchange",route);route();
