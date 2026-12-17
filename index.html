@@ -51,8 +51,8 @@ img{display:block;max-width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:70px var(--pad) 0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center}
-.hero video{position:relative;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;height:auto;object-fit:cover;object-position:50% 50%;background:rgba(0,0,0,.07);opacity:0;transition:opacity .8s var(--ease)}
-.hero.ready video{opacity:1}
+.hero img{position:relative;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;height:auto;object-fit:cover;object-position:50% 50%;background:rgba(0,0,0,.07);opacity:0;transition:opacity .8s var(--ease)}
+.hero.ready img{opacity:1}
 .hero.ready img{opacity:.92;transform:none}
 
 .hero-cap{width:min(100%,calc(86vh*16/9));margin-top:18px;display:flex;flex-direction:column;gap:14px}
@@ -82,7 +82,7 @@ img{display:block;max-width:100%}
 }
 
 /* ---------- Color: indeks serii + widok serii ---------- */
-.index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 24px;padding:var(--pad)}
+.index-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 24px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:60px 0}
 .series-card{display:block;text-align:left}
 .series-card .img{display:block;aspect-ratio:3/4;background:rgba(0,0,0,.07);overflow:hidden}
 .series-card img{object-position:var(--pos,50% 50%)}
@@ -91,11 +91,12 @@ img{display:block;max-width:100%}
 @media (hover:hover){.series-card:hover img{transform:scale(1.03)}}
 .series-card .meta{margin-top:12px;display:flex;flex-direction:column;gap:4px}
 .series-card .desc{opacity:.65;max-width:26rem}
-.series-head{padding:90px var(--pad) 10px;display:flex;flex-direction:column;gap:10px}
+.series-head{width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:90px 0 10px;display:flex;flex-direction:column;gap:10px}
 .series-head .back{opacity:.5;transition:opacity .3s}
 .series-head .back:hover{opacity:1}
 .series-head h1{font-size:clamp(22px,3vw,36px);font-weight:400;margin:10px 0 0;text-transform:uppercase}
 .series-head .desc{max-width:36rem;opacity:.75}
+#seriesGrid{width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:var(--pad) 0}
 #seriesGrid .thumb .sm{opacity:1}
 #seriesGrid .thumb .img{aspect-ratio:3/4;transform:none}
 #seriesGrid .thumb img{object-fit:cover;transform:none}
@@ -253,10 +254,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
   <div id="view-home" tabindex="-1" hidden>
   <section class="hero" id="hero">
-    <video id="heroVideo" muted loop autoplay playsinline preload="auto" poster="img/IMG_1605.jpg" aria-label="Greece from above">
-      <source src="img/GrecjaWideo.mp4" type="video/mp4">
-    </video>
-    <img id="heroImg" alt="" hidden>
+    <img id="heroImg" alt="Yellow ship in a harbour">
     <a class="hero-cap" href="#color">
       <p class="balance">More than meets the eye.</p>
       <span class="plus" aria-hidden="true"></span>
@@ -338,7 +336,7 @@ var SEED = 2026, JITTER = 1;
 var SHOW_MISSING = false; // false = wersja publiczna: brakujące pliki są ukrywane przed odwiedzającymi; true = tryb sprawdzania, pokazuje ścieżki brakujących plików
 var SERIES = {
   "Catania":  {cover:"img/IMG_3719.jpg", coverPos:"50% 35%", kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
-  "Sicily": {cover:"img/sycylia-4802.jpg", coverPos:"50% 45%", kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
+  "Sicily": {cover:"img/sycylia-4956.jpg", coverPos:"50% 55%", kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
   "Sardinia and Genoa": {cover:"img/SardyniaGenova-2048.jpg", coverPos:"50% 60%", kind:"Street photography", desc:"Genoese alleys, a ferry at sea and Sardinian beaches. Hard sun, strong colour and people on the move."},
   "Lisbon": {cover:"img/IMG_1040.jpg", kind:"Street photography", desc:"Tram 28, the steep stairs of Alfama and pink walls. Warm light and everyday scenes of the city."},
   "Paris": {cover:"img/Paryz-4228.jpg", kind:"Street photography", desc:"Montmartre, the Tuileries gardens and bridges over the Seine. Summer light, film grain and people in motion."},
@@ -547,18 +545,6 @@ heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,450-(Date.now()-started)))}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
-var heroVideo=$("heroVideo");
-if(heroVideo){
-  heroVideo.addEventListener("canplay",reveal);
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){
-      en.forEach(function(e){
-        if(e.isIntersecting){var pr=heroVideo.play&&heroVideo.play();if(pr&&pr.catch)pr.catch(function(){})}
-        else if(heroVideo.pause)heroVideo.pause();
-      });
-    },{threshold:.25}).observe(hero);
-  }
-}
 setTimeout(reveal,4000);
 
 /* masthead colour: white over hero, dark on paper */
