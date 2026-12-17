@@ -30,13 +30,13 @@ img{display:block;max-width:100%}
 .balance{text-wrap:balance}
 
 /* ---------- preloader ---------- */
-.pre{position:fixed;inset:0;z-index:120;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:1px;transition:opacity .7s var(--ease),visibility .7s}
+.pre{position:fixed;inset:0;z-index:120;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:1px;transition:opacity .35s var(--ease),visibility .7s}
 .pre span{width:min(16vw,140px);aspect-ratio:3/4;background:center/cover no-repeat rgba(0,0,0,.08);opacity:0;transform:translateY(8px);animation:rise .6s var(--ease) forwards}
 .pre.done{opacity:0;visibility:hidden}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- masthead ---------- */
-.mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:var(--ink);background:linear-gradient(to bottom,rgba(255,252,248,.92),rgba(255,252,248,.72) 72%,rgba(255,252,248,0));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:var(--ink);background:var(--paper);pointer-events:none}
 .mast.dark{color:var(--ink)}
 .mast a,.mast button{pointer-events:auto}
 .mast nav{display:flex;gap:.1em}
@@ -144,7 +144,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
 .clip video{display:block;width:100%;height:100%;object-fit:contain}
 .start-wrap{padding:70px var(--pad) 0}
-.start-photos{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:56px;align-items:start;width:min(100%,calc(86vh*16/9));margin:72px auto 0;padding-bottom:40px}
+.start-photos{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:36px;align-items:start;width:min(100%,calc(86vh*16/9));margin:56px auto 0;padding-bottom:40px}
 .start-photos figure{margin:0;min-width:0}
 /* rząd 1: dwa zdjęcia na tym samym poziomie + pole tekstowe obok;
    rząd 2: na skos — pole tekstowe po lewej, dwa zdjęcia przesunięte w prawo */
@@ -164,8 +164,9 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat-empty{opacity:.5;grid-column:1 / -1}
 .bw-section{margin-top:80px}
 #startSections{padding-bottom:40px}
-#startSections .start-photos{margin-top:90px}
-.start-text{width:min(100%,calc(86vh*16/9));margin:72px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
+#startSections .start-photos{margin-top:56px}
+.start-name{width:min(100%,calc(86vh*16/9));margin:28px auto 0;font-size:clamp(15px,1.4vw,19px);font-weight:400;letter-spacing:.02em}
+.start-text{width:min(100%,calc(86vh*16/9));margin:18px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
 .start-photos.diag-alt figure:nth-of-type(1){grid-column:5 / span 4}
 .start-photos.diag-alt figure:nth-of-type(2){grid-column:9 / span 4}
 .start-photos.diag-alt .start-note{grid-column:1 / span 4}
@@ -243,6 +244,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <main id="top">
   <section class="start-wrap" id="view-start" tabindex="-1" aria-label="Start" hidden>
     <div id="startClip"></div>
+    <h1 class="start-name">Max Sikorski — street photography</h1>
     <p class="start-text">I photograph people who disappear from the crowd for a moment. I am drawn to the silence between gestures, light on walls, and a solitude that is not sad — it is free. I do not stage scenes. I wait for the city to arrange itself into a frame.</p>
     <div id="startSections"></div>
   </section>
@@ -642,7 +644,7 @@ function route(){
   if(h.indexOf("color/")===0&&seriesBySlug[h.slice(6)]){v="series";seriesName=seriesBySlug[h.slice(6)]}
   else if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
-  else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView)v=curView;
+  else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView&&curView!=="series")v=curView;
   else v="start"; /* w tym dawne #plakaty: sekcja wyłączona, wraca na Start */
   var same=(v===curView);
   var first=curView===null;
