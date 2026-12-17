@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Max.Sikorski</title>
-<meta name="description" content="Max Sikorski — fotografia uliczna, światło i ludzie w drodze. B&W, kolor i sesje okolicznościowe.">
+<meta name="description" content="Max Sikorski — street photography, light and people on the move. Portraits, street and mountains in black and white, travels in colour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
@@ -36,12 +36,12 @@ img{display:block;max-width:100%}
 @keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- masthead ---------- */
-.mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:#fff;transition:color .5s ease;pointer-events:none}
+.mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:var(--ink);background:linear-gradient(to bottom,rgba(255,252,248,.92),rgba(255,252,248,.72) 72%,rgba(255,252,248,0));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
 .mast.dark{color:var(--ink)}
 .mast a,.mast button{pointer-events:auto}
 .mast nav{display:flex;gap:.1em}
 .mast nav a,.mast nav span{transition:opacity .3s}
-.mast nav a{opacity:.5}
+.mast nav a{opacity:.68}
 .mast nav a:hover,.mast nav a.on{opacity:1}
 .menu-btn{display:none}
 
@@ -51,7 +51,7 @@ img{display:block;max-width:100%}
 
 /* ---------- hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;background:var(--night);overflow:hidden;color:#fff}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform:scale(1.04);transition:opacity 1.4s var(--ease),transform 2.4s var(--ease)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transform:scale(1.04);transition:opacity .8s var(--ease),transform 1.6s var(--ease)}
 .hero.ready img{opacity:.92;transform:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45),transparent 40%)}
 .hero-cap{position:absolute;left:var(--pad);bottom:var(--pad);z-index:1;max-width:26rem;display:flex;flex-direction:column;gap:20px}
@@ -70,13 +70,13 @@ img{display:block;max-width:100%}
 .thumb{display:flex;flex-direction:column;text-align:left;position:relative;left:var(--dx,0);margin-top:var(--dy,0)}
 .thumb .sm{margin-bottom:10px;opacity:0;transition:opacity .3s ease}
 .thumb .img{aspect-ratio:3/4;width:100%;background:rgba(0,0,0,.07);overflow:hidden;position:relative;transform:scale(var(--sc,.8));transform-origin:top;transition:transform .35s var(--ease)}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.06);opacity:0;transition:opacity .6s ease}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.06);opacity:0;transition:opacity .25s ease}
 .thumb img.ok{opacity:1}
 @media (hover:hover){
   .grid.hov .cell:not(.hl){opacity:.2}
   .grid.hov .hl .sm{opacity:1}
   .thumb:hover{position:relative;z-index:2}
-  .thumb:hover .img{transform:scale(1.2)}
+  .thumb:hover .img{transform:scale(1.05)}
   .thumb{cursor:zoom-in}
 }
 
@@ -94,10 +94,10 @@ img{display:block;max-width:100%}
 .gear dt{opacity:.5}
 .gear dd{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:.1em}
-.links a{opacity:.5;transition:opacity .3s}
+.links a{opacity:.82;transition:opacity .3s}
 .links a:hover{opacity:1}
 
-#kontakt .body{grid-column:1 / -1}
+#contact .body{grid-column:1 / -1}
 footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(--pad)}
 
 /* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
@@ -111,7 +111,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat .cell figcaption{margin-top:8px}
 .flat .item{position:relative;display:block;width:100%;aspect-ratio:3/4;background:var(--bg,rgba(0,0,0,.07));overflow:hidden;cursor:zoom-in}
 .flat .cell.wide .item{aspect-ratio:3/2}
-.flat .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);opacity:0;transition:opacity .6s ease,transform .5s var(--ease)}
+.flat .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);opacity:0;transition:opacity .25s ease,transform .5s var(--ease)}
 .flat .item img.ok{opacity:1}
 @media (hover:hover){.flat .item:hover img{transform:scale(1.03)}}
 .flat .miss{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:10px;line-height:1.3;opacity:.55;word-break:break-all;cursor:default}
@@ -121,20 +121,45 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .clip .miss{position:absolute;inset:auto 0 0 0;padding:10px;text-align:center;font-size:11px;opacity:.7;background:rgba(255,255,255,.7);word-break:break-all}
 .clip video{display:block;width:100%;height:100%;object-fit:contain}
 .start-wrap{padding:70px var(--pad) 0}
-.start-text{width:min(100%,calc(86vh*16/9));margin:72px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
-.start-text span{display:block}
-.start-photos{display:flex;align-items:flex-start;gap:24px;width:min(100%,calc(86vh*16/9));margin:90px auto 0;padding-bottom:40px}
-.start-photos figure{margin:0;min-width:0;flex:var(--r,1) 1 0}
+.start-photos{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:56px;align-items:start;width:min(100%,calc(86vh*16/9));margin:72px auto 0;padding-bottom:40px}
+.start-photos figure{margin:0;min-width:0}
+/* rząd 1: dwa zdjęcia na tym samym poziomie + pole tekstowe obok;
+   rząd 2: na skos — pole tekstowe po lewej, dwa zdjęcia przesunięte w prawo */
+.start-photos figure:nth-of-type(1){grid-column:1 / span 4;grid-row:1}
+.start-photos figure:nth-of-type(2){grid-column:5 / span 4;grid-row:1}
+.start-photos figure:nth-of-type(3){grid-column:5 / span 4;grid-row:2}
+.start-photos figure:nth-of-type(4){grid-column:9 / span 4;grid-row:2}
+.start-note{font-size:clamp(14px,1.2vw,17px);line-height:1.55;max-width:22rem}
+.start-note .note-desc{display:block;margin-top:14px}
+.start-note.note-1{grid-column:9 / span 4;grid-row:1;align-self:start}
+.start-note.note-2{grid-column:1 / span 4;grid-row:2;align-self:start}
 .start-photos button{display:block;width:100%;cursor:zoom-in}
 .start-photos figcaption{margin-top:10px}
-.start-photos img{display:block;width:100%;height:auto;opacity:0;transition:opacity .6s ease}
+.start-photos img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;opacity:0;transition:opacity .25s ease}
 .start-photos img.ok{opacity:1}
 .start-photos .miss{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;background:rgba(0,0,0,.07);padding:8px;text-align:center;font-size:10px;line-height:1.3;opacity:.55;word-break:break-all}
 .flat-empty{opacity:.5;grid-column:1 / -1}
+.bw-section{margin-top:80px}
+#startSections{padding-bottom:40px}
+#startSections .start-photos{margin-top:90px}
+.start-text{width:min(100%,calc(86vh*16/9));margin:72px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
+.start-photos.diag-alt figure:nth-of-type(1){grid-column:5 / span 4}
+.start-photos.diag-alt figure:nth-of-type(2){grid-column:9 / span 4}
+.start-photos.diag-alt .start-note{grid-column:1 / span 4}
+#startSections .cell figcaption{margin-top:10px}
+.bw-section .flat-title{margin-bottom:20px}
 @media (max-width:1100px){.flat{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:760px){.start-wrap{padding-top:56px}
   #startClip .clip{width:calc(100% + 2*var(--pad));margin:0 calc(var(--pad)*-1);aspect-ratio:auto;height:72vh;height:72svh;min-height:380px}
-  #startClip .clip video{object-fit:cover;object-position:50% 50%}.start-photos{flex-direction:column;gap:30px;width:100%;margin-top:56px}.start-photos figure{flex:none;width:100%}.start-text{width:100%;margin:20px 0 0}
+  #startClip .clip video{object-fit:cover;object-position:50% 50%}.start-photos{grid-template-columns:1fr;row-gap:30px;width:100%;margin-top:48px}
+  .start-photos figure:nth-of-type(1){grid-column:1;grid-row:1}
+  .start-photos figure:nth-of-type(2){grid-column:1;grid-row:2;margin-top:0}
+  .start-note.note-1{grid-column:1;grid-row:3}
+  .start-photos figure:nth-of-type(3){grid-column:1;grid-row:4;margin-top:0}
+  .start-photos figure:nth-of-type(4){grid-column:1;grid-row:5;margin-top:0}
+  .start-note.note-2{grid-column:1;grid-row:6}
+  .start-photos.diag-alt figure:nth-of-type(1),.start-photos.diag-alt figure:nth-of-type(2),.start-photos.diag-alt .start-note{grid-column:1}
+  .start-photos .start-note.note-1{grid-column:1;grid-row:3}
   .flat{grid-template-columns:repeat(2,1fr);gap:20px 8px}.flat-wrap{padding-top:64px}}
 
 /* ---------- lightbox ---------- */
@@ -181,22 +206,22 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 <header class="mast" id="mast">
   <a href="#top">Max</a>
-  <nav aria-label="Główna nawigacja">
-    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#o-mnie">O mnie</a><span>,</span>&nbsp;<a href="#kontakt">Kontakt</a>
+  <nav aria-label="Main navigation">
+    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#about">About</a><span>,</span>&nbsp;<a href="#contact">Contact</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#o-mnie">O mnie</a>, <a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#about">About</a>, <a href="#contact">Contact</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
 <main id="top">
   <section class="start-wrap" id="view-start" tabindex="-1" aria-label="Start" hidden>
     <div id="startClip"></div>
-    <p class="start-text"><span>Lubię w fotografii spokój i brak przeszkadzania.</span> <span>Lubię to, że potrafi pokazać pewien rodzaj samotności: jedną postać, ciszę i przestrzeń wokół niej.</span></p>
-    <div class="start-photos" id="startPhotos"></div>
+    <p class="start-text">I photograph people who disappear from the crowd for a moment. I am drawn to the silence between gestures, light on walls, and a solitude that is not sad — it is free. I do not stage scenes. I wait for the city to arrange itself into a frame.</p>
+    <div id="startSections"></div>
   </section>
 
   <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
@@ -225,21 +250,21 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     <div class="flat" id="flatPlakaty"></div>
   </section>
 
-  <section class="block about" id="o-mnie">
-    <p class="label up">O mnie</p>
+  <section class="block about" id="about">
+    <p class="label up">About</p>
     <figure class="portrait"><span><img src="img/IMG_8525.jpg" alt="Max Sikorski" loading="lazy" decoding="async" onload="this.parentNode.style.setProperty('--ar',this.naturalWidth+'/'+this.naturalHeight)"></span></figure>
     <div class="body">
-      <p class="big">Na co dzień pracuję w branży finansowej, ale poza pracą interesuję się fotografią i sztuką cyfrową. Fotografuję ulicę, światło i ludzi w drodze, a z grafiki robię plakaty.</p>
+      <p class="big">By day I work in finance; outside work I am drawn to photography and digital art. I photograph streets, light and people on the move, and turn graphics into posters.</p>
       <dl class="gear">
-        <dt>Aparat</dt><dd>Canon EOS 6D</dd>
-        <dt>Obiektywy</dt><dd>RF 50 mm f/1.8, EF 17–40 mm f/4L</dd>
-        <dt>Obróbka</dt><dd>Adobe Lightroom</dd>
+        <dt>Camera</dt><dd>Canon EOS 6D</dd>
+        <dt>Lenses</dt><dd>RF 50 mm f/1.8, EF 17–40 mm f/4L</dd>
+        <dt>Editing</dt><dd>Adobe Lightroom</dd>
       </dl>
     </div>
   </section>
 
-  <section class="block" id="kontakt">
-    <p class="label up">Kontakt</p>
+  <section class="block" id="contact">
+    <p class="label up">Contact</p>
     <div class="body">
       <p class="links"><a href="mailto:smax023@gmail.com">smax023@gmail.com</a><span>,</span>&nbsp;<a href="https://www.instagram.com/max_sikorski/" rel="noopener">Instagram</a></p>
     </div>
@@ -248,13 +273,13 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 <footer>
   <span>© <span id="yr"></span> Max</span>
-  <a href="#top" class="dim" id="toTop">Do góry ↑</a>
+  <a href="#top" class="dim" id="toTop">Back to top ↑</a>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Podgląd zdjęcia" aria-hidden="true">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo preview" aria-hidden="true">
   <div class="bar">
     <span id="lbNum"></span>
-    <div class="ctrl"><button id="prev">Wstecz</button><span>,</span>&nbsp;<button id="next">Dalej</button><span>,</span>&nbsp;<button id="close">Zamknij</button></div>
+    <div class="ctrl"><button id="prev">Back</button><span>,</span>&nbsp;<button id="next">Next</button><span>,</span>&nbsp;<button id="close">Close</button></div>
   </div>
   <div class="stage" id="stage"></div>
   <div class="foot"><span class="up" id="lbTitle"></span><span class="dim" id="lbSeries"></span></div>
@@ -273,59 +298,59 @@ var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie
    SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
    JITTER = 0 wyłącza efekt, 1 = normalnie, 1.5 = mocniejszy rozrzut */
 var SEED = 2026, JITTER = 1;
-var SHOW_MISSING = true; // true = brakujące zdjęcie pokazuje w ramce ścieżkę pliku (do sprawdzania), false = brakujące są ukrywane
+var SHOW_MISSING = false; // false = wersja publiczna: brakujące pliki są ukrywane przed odwiedzającymi; true = tryb sprawdzania, pokazuje ścieżki brakujących plików
 var SERIES = {
-  "Katania":  {kind:"Fotografia uliczna", desc:"Targ rybny, parasole i dachy. Sycylijskie miasto w ostrym południowym świetle."},
-  "Sycylia": {kind:"Fotografia podróżnicza", desc:"Ulice, wybrzeże i codzienne chwile na wyspie."},
-  "Sardynia i Genua": {kind:"Fotografia uliczna", desc:"Genueńskie zaułki, prom na morzu i plaże Sardynii. Ostre słońce, mocne kolory i ludzie w drodze."},
-  "Lizbona": {kind:"Fotografia uliczna", desc:"Tramwaj 28, strome schody Alfamy i różowe ściany. Ciepłe światło i codzienne sceny miasta."},
-  "Paryż": {kind:"Fotografia uliczna", desc:"Montmartre, ogrody Tuileries i mosty nad Sekwaną. Letnie światło, filmowe ziarno i ludzie w ruchu."},
-  "Londyn": {kind:"Fotografia uliczna", desc:"Tower Bridge, czerwone autobusy i tłumy na ulicach. Londyn w kolorze, od rzeki po metro."},
-  "Etna": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."},
-  "Grecja": {kind:"Fotografia podróżnicza", desc:"Czarny wulkaniczny grunt, mgła i dym nad kraterem. Ludzie, którzy w tej skali prawie znikają."},
+  "Catania":  {kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
+  "Sicily": {kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
+  "Sardinia and Genoa": {kind:"Street photography", desc:"Genoese alleys, a ferry at sea and Sardinian beaches. Hard sun, strong colour and people on the move."},
+  "Lisbon": {kind:"Street photography", desc:"Tram 28, the steep stairs of Alfama and pink walls. Warm light and everyday scenes of the city."},
+  "Paris": {kind:"Street photography", desc:"Montmartre, the Tuileries gardens and bridges over the Seine. Summer light, film grain and people in motion."},
+  "London": {kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
+  "Etna": {kind:"Travel photography", desc:"Black volcanic ground, fog and smoke over the crater. People who almost disappear at this scale."},
+  "Greece": {kind:"Travel photography", desc:"Horses, boats and wrecks by the water. The Greek coast in bright southern light, without the postcard rush."},
 
 };
 var PHOTOS = [
-  {s:"Katania",  t:"Pod czerwonymi parasolami", src:"img/IMG_3718.jpg"},
-  {s:"Katania",  t:"Rybak i miecznik", src:"img/IMG_3719.jpg"},
-  {s:"Katania",  t:"Dachy targu", src:"img/WB_MG_37211.jpg"},
-  {s:"Katania", t:"Przy bramie", src:"img/sycylia-4468.jpg"},
-  {s:"Katania",  t:"Kot za kratą", src:"img/WB_IMG_3691.jpg"},
-  {s:"Sycylia", t:"Spojrzenie na zatokę", src:"img/sycylia-4956.jpg"},
-  {s:"Sycylia", t:"Miasto nad wodą", src:"img/sycylia-4786.jpg"},
-  {s:"Sycylia", t:"Widok przez łuk", src:"img/sycylia-4802.jpg"},
-  {s:"Sycylia", t:"Wśród drzew", src:"img/sycylia-4878.jpg"},
-  {s:"Sycylia", t:"Test", src:"img/sycylia-4361.jpg"},
-  {s:"Sardynia i Genua", t:"Uliczka w Genui", src:"img/SardyniaGenova-0217.jpg"},
-  {s:"Sardynia i Genua", t:"Ojciec i syn na nabrzeżu", src:"img/SardyniaGenova-0287.jpg"},
-  {s:"Sardynia i Genua", t:"Na rufie promu", src:"img/SardyniaGenova-1972.jpg"},
-  {s:"Sardynia i Genua", t:"Romański portal", src:"img/SardyniaGenova-1980.jpg"},
-  {s:"Sardynia i Genua", t:"Dziewczynka na plaży", src:"img/SardyniaGenova-2048.jpg"},
-  {s:"Lizbona", t:"Wnętrze tramwaju", src:"img/IMGG_0980.jpg"},
-  {s:"Lizbona", t:"Kolejka na przystanku", src:"img/IMG_1017.jpg"},
-  {s:"Lizbona", t:"Pies w oknie", src:"img/IMG_1040.jpg"},
-  {s:"Lizbona", t:"Schody ruchome", src:"img/IMG_1048.jpg"},
-  {s:"Lizbona", t:"Tuk-tuk", src:"img/IMG_1169.jpg"},
-  {s:"Paryż", t:"Księża w Tuileries", src:"img/Paryz-4228.jpg"},
-  {s:"Paryż", t:"Malarz na Montmartre", src:"img/Paryz-4071.jpg"},
-  {s:"Paryż", t:"Przed wieżą", src:"img/Paryz-4253.jpg"},
-  {s:"Paryż", t:"Motocykl z wózkiem", src:"img/Paryz-4368.jpg"},
-  {s:"Paryż", t:"Na moście", src:"img/Paryz-4453.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7295.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7379.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7435.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7500.jpg"},
-  {s:"Grecja", t:"Na moście", src:"img/Grecja-7511.jpg"},
-  {s:"Londyn", t:"Przechodzień", src:"img/WB_IMG_5135.jpg"},
-  {s:"Londyn", t:"Czerwony autobus", src:"img/WB_IMG_5176.jpg"},
-  {s:"Londyn", t:"Ogrodzenie nad rzeką", src:"img/WB_IMG_5027.jpg"},
-  {s:"Londyn", t:"Shard między budynkami", src:"img/WB_IMG_5011.jpg"},
-  {s:"Londyn", t:"Karmienie ptaków", src:"img/WB_IMG_5233.jpg"},
-  {s:"Etna", t:"Wędrowiec na zboczu", src:"img/WB_IMG_3879.jpg"},
-  {s:"Etna", t:"Na krawędzi krateru", src:"img/WB_IMG_3889%20(1).jpg"},
-  {s:"Etna", t:"We mgle", src:"img/WB_IMG_3961.jpg"},
-  {s:"Etna", t:"Droga pod chmurą", src:"img/WB_IMG_3975.jpg"},
-  {s:"Etna", t:"Stary wyciąg", src:"img/WB_IMG_4010.jpg"},
+  {s:"Catania",  t:"Under the red umbrellas", src:"img/IMG_3718.jpg"},
+  {s:"Catania",  t:"Fishmonger and swordfish", src:"img/IMG_3719.jpg"},
+  {s:"Catania",  t:"Market rooftops", src:"img/WB_MG_37211.jpg"},
+  {s:"Catania", t:"By the gate", src:"img/sycylia-4468.jpg"},
+  {s:"Catania",  t:"Cat behind bars", src:"img/WB_IMG_3691.jpg"},
+  {s:"Sicily", t:"Looking over the bay", src:"img/sycylia-4956.jpg"},
+  {s:"Sicily", t:"City above the water", src:"img/sycylia-4786.jpg"},
+  {s:"Sicily", t:"View through an arch", src:"img/sycylia-4802.jpg"},
+  {s:"Sicily", t:"Among the trees", src:"img/sycylia-4878.jpg"},
+  {s:"Sicily", t:"Smoke over the coast", src:"img/sycylia-4361.jpg"},
+  {s:"Sardinia and Genoa", t:"Alley in Genoa", src:"img/SardyniaGenova-0217.jpg"},
+  {s:"Sardinia and Genoa", t:"Father and son on the quay", src:"img/SardyniaGenova-0287.jpg"},
+  {s:"Sardinia and Genoa", t:"On the ferry stern", src:"img/SardyniaGenova-1972.jpg"},
+  {s:"Sardinia and Genoa", t:"Romanesque portal", src:"img/SardyniaGenova-1980.jpg"},
+  {s:"Sardinia and Genoa", t:"Girl on the beach", src:"img/SardyniaGenova-2048.jpg"},
+  {s:"Lisbon", t:"Inside the tram", src:"img/IMGG_0980.jpg"},
+  {s:"Lisbon", t:"Queue at the stop", src:"img/IMG_1017.jpg"},
+  {s:"Lisbon", t:"Dog in the window", src:"img/IMG_1040.jpg"},
+  {s:"Lisbon", t:"Escalator", src:"img/IMG_1048.jpg"},
+  {s:"Lisbon", t:"Tuk-tuk", src:"img/IMG_1169.jpg"},
+  {s:"Paris", t:"Priests in the Tuileries", src:"img/Paryz-4228.jpg"},
+  {s:"Paris", t:"Painter on Montmartre", src:"img/Paryz-4071.jpg"},
+  {s:"Paris", t:"Before the tower", src:"img/Paryz-4253.jpg"},
+  {s:"Paris", t:"Motorcycle with sidecar", src:"img/Paryz-4368.jpg"},
+  {s:"Paris", t:"On the bridge", src:"img/Paryz-4453.jpg"},
+  {s:"Greece", t:"Horse", src:"img/Grecja-7295.jpg"},
+  {s:"Greece", t:"Laundry over the bay", src:"img/Grecja-7379.jpg"},
+  {s:"Greece", t:"Boat", src:"img/Grecja-7435.jpg"},
+  {s:"Greece", t:"Wreck", src:"img/Grecja-7500.jpg"},
+  {s:"Greece", t:"Sailboat", src:"img/Grecja-7511.jpg"},
+  {s:"London", t:"Passer-by", src:"img/WB_IMG_5135.jpg"},
+  {s:"London", t:"Red bus", src:"img/WB_IMG_5176.jpg"},
+  {s:"London", t:"Railing by the river", src:"img/WB_IMG_5027.jpg"},
+  {s:"London", t:"The Shard between buildings", src:"img/WB_IMG_5011.jpg"},
+  {s:"London", t:"Feeding the birds", src:"img/WB_IMG_5233.jpg"},
+  {s:"Etna", t:"Walker on the slope", src:"img/WB_IMG_3879.jpg"},
+  {s:"Etna", t:"On the crater rim", src:"img/WB_IMG_3889%20(1).jpg"},
+  {s:"Etna", t:"In the fog", src:"img/WB_IMG_3961.jpg"},
+  {s:"Etna", t:"Road under a cloud", src:"img/WB_IMG_3975.jpg"},
+  {s:"Etna", t:"Old lift", src:"img/WB_IMG_4010.jpg"},
 
 ];
 
@@ -349,11 +374,24 @@ var BW = [
   {src:"img/IMG_3149.jpg"},
   {src:"img/IMG_3190.jpg"},
   {src:"img/IMG_3228.jpg"},
-  {src:"img/IMG_3291.jpg"},
-  {src:"img/IMG_3879.jpg"},
   {src:"img/IMG_3889.jpg"},
   {src:"img/IMG_3961.jpg"},
   // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
+];
+/* Trzy sekcje na Starcie, pod 4 zdjęciami po przekątnej, każda z parą zdjęć obok siebie */
+var BW_SECTIONS = [
+  {title:"Portraits", desc:"I love the old black-and-white portrait: hard light, deep shadow, and no smoothing away of character. A face should look lived-in, not filtered. Grain, contrast and a moment of honesty — that is the portrait I am after.", photos:[
+    {src:"img/IMG_2320.jpg"},
+    {src:"img/IMG_2786.jpg"}
+  ]},
+  {title:"Street", desc:"The city unposed: people in transit, caught between one step and the next. I wait for the moment the crowd thins and a single figure remains.", photos:[
+    {src:"img/IMG_3721.jpg"},
+    {src:"img/IMG_5135.jpg"}
+  ]},
+  {title:"Mountains", desc:"Altitude and silence. Small figures against stone and fog — the same solitude I look for in the city, only on a larger scale.", photos:[
+    {src:"img/IMG_3291.jpg"},
+    {src:"img/IMG_3879.jpg", crop:"pion"} /* poziome przycięte do pionu w siatce */
+  ]}
 ];
 /* Film w B&W: pas na całą szerokość, rusza sam (bez dźwięku, w pętli) gdy użytkownik do niego dojedzie.
    after = po którym zdjęciu ma się pojawić (5 = po pierwszym rzędzie). Ustaw VIDEO_BW = null, żeby go wyłączyć. */
@@ -409,7 +447,7 @@ var homeList=seq.map(function(i){return PHOTOS[i]});
 
 /* preloader strip */
 var pre=$("pre");
-seq.forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*90)+"ms";pre.appendChild(s)});
+seq.slice(0,5).forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*60)+"ms";pre.appendChild(s)});
 
 /* build grid */
 order.forEach(function(name,si){
@@ -418,7 +456,7 @@ order.forEach(function(name,si){
   info.innerHTML='<p class="sm"></p><p class="up"></p><p></p><p class="desc balance"></p>';
   var ps=info.children;
   ps[0].textContent=items.length>1?(si+1)+".1—"+(si+1)+"."+items.length:(si+1)+".1";
-  ps[1].textContent=name;ps[2].textContent=meta.kind||"Fotografia";ps[3].textContent=meta.desc||"";
+  ps[1].textContent=name;ps[2].textContent=meta.kind||"Photography";ps[3].textContent=meta.desc||"";
   info.addEventListener("click",function(e){e.preventDefault();open(homeList,homeList.indexOf(items[0]))});
   grid.appendChild(info);
   items.forEach(function(p){
@@ -445,7 +483,7 @@ grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 var hero=$("hero"),heroImg=$("heroImg");
 heroImg.alt="Max.Sikorski";
 var started=Date.now();
-function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,1300-(Date.now()-started)))}
+function reveal(){setTimeout(function(){pre.classList.add("done");hero.classList.add("ready")},Math.max(0,450-(Date.now()-started)))}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
 setTimeout(reveal,4000);
 
@@ -455,20 +493,21 @@ function tone(){mast.classList.toggle("dark",curView!=="home"||hero.getBoundingC
 addEventListener("scroll",tone,{passive:true});tone();
 
 /* podstrony budowane z jednej listy (bez podziału na serie) */
-function buildFlat(el,items,label,ar,fit,bg,scatter){
+function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissing){
   el.style.setProperty("--fit",fit);el.style.setProperty("--bg",bg);
-  var arr=items.map(function(p,k){return {t:p.t||"",src:encodeURI(p.src),alt:p.alt||p.t||label,s:label,num:"1."+(k+1)}});
-  if(!arr.length){el.innerHTML='<p class="flat-empty">Zdjęcia wkrótce.</p>';return}
+  var arr=items.map(function(p,k){return {t:p.t||"",src:encodeURI(p.src),alt:p.alt||p.t||label,s:label,crop:p.crop||"",num:(numPrefix||"1")+"."+((startAt||0)+k+1)}});
+  if(!arr.length){el.innerHTML='<p class="flat-empty">Photos coming soon.</p>';return}
   arr.forEach(function(p,k){
     var fig=document.createElement("figure");fig.className="cell";
     var b=document.createElement("button");b.className="item";b.setAttribute("aria-label",label+" "+p.num+" z "+arr.length);
     var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
     im.onload=function(){
-      /* poziome zdjęcie zajmuje szerokość dwóch pionowych, wysokość rzędu bez zmian */
-      if(im.naturalWidth>im.naturalHeight*1.05)fig.classList.add("wide");
+      /* poziome zdjęcie zajmuje szerokość dwóch pionowych, chyba że ma crop:"pion" */
+      if(p.crop==="pion"){im.style.objectPosition="50% 50%"}
+      else if(im.naturalWidth>im.naturalHeight*1.05)fig.classList.add("wide");
       im.classList.add("ok");
     };
-    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);if(SHOW_MISSING){im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"}else fig.remove()};
+    im.onerror=function(){p.bad=true;console.warn("Missing file: "+p.src);if(SHOW_MISSING||keepMissing){im.remove();var m=document.createElement("span");m.className="miss";m.textContent="not found: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"}else fig.remove()};
     im.src=p.src;b.appendChild(im);
     b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
     var cap=document.createElement("figcaption");cap.className="sm";cap.textContent=p.num;
@@ -476,19 +515,30 @@ function buildFlat(el,items,label,ar,fit,bg,scatter){
   });
 }
 buildFlat($("flatBw"),BW,"B&W","3/4","cover","rgba(0,0,0,.07)",false);
+(function(){
+  var box=$("startSections");
+  BW_SECTIONS.forEach(function(sec,si){
+    var grid=document.createElement("div");
+    grid.className="start-photos"+(si%2?" diag-alt":"");
+    var note=document.createElement("p");
+    note.className="start-note note-1";note.innerHTML="<span class=\"up\"></span><span class=\"note-desc\"></span>";note.children[0].textContent=sec.title;note.children[1].textContent=sec.desc||"";
+    grid.appendChild(note);box.appendChild(grid);
+    buildFlat(grid,sec.photos,sec.title,"3/4","cover","rgba(0,0,0,.07)",false,0,String(si+1),true);
+  });
+})();
 function addClip(el,cfg){
   if(!cfg)return;
   var f=document.createElement("figure");f.className="clip";
   var v=document.createElement("video");
   v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload="auto";
-  v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.setAttribute("aria-label","Nagranie wideo");
+  v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.setAttribute("aria-label","Video");
   v.poster=encodeURI(cfg.poster);v.src=encodeURI(cfg.src);
   v.addEventListener("loadedmetadata",function(){if(v.videoWidth&&v.videoHeight)f.style.aspectRatio=v.videoWidth+"/"+v.videoHeight});
   var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(calm)v.controls=true; /* przy wyłączonych animacjach: bez autoodtwarzania, z przyciskiem play */
   f.appendChild(v);
   /* diagnostyka: brak pliku wideo -> napis ze ścieżką; zablokowane autoodtwarzanie -> pokaż przycisk play */
-  v.addEventListener("error",function(){if(SHOW_MISSING){var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono wideo: "+decodeURI(v.getAttribute("src"));f.appendChild(m)}console.warn("Brak wideo: "+cfg.src)});
+  v.addEventListener("error",function(){if(SHOW_MISSING){var m=document.createElement("span");m.className="miss";m.textContent="video not found: "+decodeURI(v.getAttribute("src"));f.appendChild(m)}console.warn("Missing video: "+cfg.src)});
   function go(){var p=v.play&&v.play();if(p&&p.catch)p.catch(function(err){if(err&&err.name==="NotAllowedError")v.controls=true})}
   v.addEventListener("playing",function(){if(!calm)v.controls=false});
   var kids=el.querySelectorAll(".item");
@@ -504,31 +554,15 @@ function addClip(el,cfg){
 }
 addClip($("flatBw"),VIDEO_BW);
 addClip($("startClip"),VIDEO_START);
-(function(){
-  var box=$("startPhotos");
-  if(!START_PHOTOS.length){box.hidden=true;return} /* puste START_PHOTOS = Start tylko z filmem i tekstem */
-  var arr=START_PHOTOS.map(function(p,k){return {t:"",src:encodeURI(p.src),alt:p.alt||"Fotografia czarno-biała",s:"B&W",num:String(k+1)}});
-  arr.forEach(function(p,k){
-    var fig=document.createElement("figure");
-    var b=document.createElement("button");b.setAttribute("aria-label","Zdjęcie 1."+(k+1));
-    var im=document.createElement("img");im.alt=p.alt;im.loading="lazy";im.decoding="async";
-    im.onload=function(){if(im.naturalWidth&&im.naturalHeight)fig.style.setProperty("--r",(im.naturalWidth/im.naturalHeight).toFixed(4));im.classList.add("ok")};
-    im.onerror=function(){p.bad=true;console.warn("Brak pliku: "+p.src);fig.style.setProperty("--r","0.75");im.remove();var m=document.createElement("span");m.className="miss";m.textContent="nie znaleziono: "+decodeURI(p.src);b.appendChild(m);b.style.cursor="default"};
-    im.src=p.src;b.appendChild(im);
-    b.addEventListener("click",function(){if(!p.bad)open(arr,arr.indexOf(p))});
-    var cap=document.createElement("figcaption");cap.className="sm";cap.textContent="1."+(k+1);
-    fig.appendChild(b);fig.appendChild(cap);box.appendChild(fig);
-  });
-})();
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
-buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Plakat",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",false); */
+buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Poster",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",false); */
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
 function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")===href;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})}
 function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
-watch("view-start","#start");watch("view-bw","#bw");watch("color","#color");watch("o-mnie","#o-mnie");watch("kontakt","#kontakt");
+watch("view-start","#start");watch("view-bw","#bw");watch("color","#color");watch("about","#about");watch("contact","#contact");
 
 var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")]};
 var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski"};
@@ -536,7 +570,7 @@ function route(){
   var h=location.hash.slice(1),v;
   if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
-  else if((h==="o-mnie"||h==="kontakt")&&curView)v=curView;
+  else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView)v=curView;
   else v="start"; /* w tym dawne #plakaty: sekcja wyłączona, wraca na Start */
   var same=(v===curView);
   var first=curView===null;
@@ -545,7 +579,7 @@ function route(){
   curView=v;document.title=titles[v];tone();
   setOn(v==="home"?"#color":"#"+v);
   if(!first&&!same){
-    if(h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
+    if(h!=="about"&&h!=="contact"&&h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
     views[v][0].focus({preventScroll:true});
   }else if(!first&&same&&(h==="start"||h==="bw"||h==="color")){
     window.scrollTo({top:0,behavior:"smooth"});
