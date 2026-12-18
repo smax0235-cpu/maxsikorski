@@ -122,7 +122,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 /* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
 .flat-wrap{width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:70px 0 0}
 .bw-hero{margin:0}.bw-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(0,0,0,.07)}
-.bw-hero-cap{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.bw-hero-cap{margin-top:18px;display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none}.bw-hero-cap:hover .plus{transform:rotate(180deg)}
 .bw-index{grid-template-columns:repeat(2,1fr);width:100%;margin:0;padding:60px 0}
 .flat-title{margin-bottom:20px}
 /* Siatka w równych liniach: pionowe zdjęcie = 1 jednostka, poziome = 2 jednostki.
@@ -297,7 +297,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
 
   <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
     <figure class="bw-hero"><img src="img/IMG_5074.jpg" alt="Child in a crowd"></figure>
-    <div class="bw-hero-cap"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></div>
+    <a class="bw-hero-cap" href="#bw" onclick="event.preventDefault();document.getElementById('bwGrid').scrollIntoView({behavior:'smooth'})"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></a>
     <div class="grid index-grid bw-index" id="bwGrid"></div>
   </section>
 
