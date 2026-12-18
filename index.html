@@ -261,6 +261,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 @media (max-width:760px){
   .intro-strip{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:24px;box-sizing:border-box;align-content:center;justify-content:center}
   .intro-strip img{width:min(42vw,180px);height:auto;aspect-ratio:3/4;object-fit:cover;transform:scale(.92) rotate(-1deg)}
+  .intro-strip img:first-child{grid-column:1/-1;width:min(88vw,380px);aspect-ratio:auto;object-fit:contain;justify-self:center}
 }
 </style>
 </head>
@@ -736,7 +737,7 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
-  var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
+  var srcs=innerWidth<=760?["img/IMG_5074.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg"]:["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*90)+"ms";strip.appendChild(im)});
   function hide(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
   setTimeout(hide,1500);
