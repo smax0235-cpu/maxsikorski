@@ -742,7 +742,7 @@ addClip($("startClip"),VIDEO_START);
 (function(){
   var strip=$("loadStrip");if(!strip)return;
   var srcs=["img/IMG_9768-Edit.jpg","img/IMG_5074.jpg","img/5.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_0965.jpg","img/IMG_1048.jpg","img/IMG_2320.jpg","img/IMG_3291.jpg","img/IMG_5135.jpg","img/1.jpg","img/IMG_8675.jpg"];
-  srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,240);im.alt="";im.style.animationDelay=(i*70)+"ms";strip.appendChild(im)});
+  srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,240)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*70)+"ms";strip.appendChild(im)});
   function hide(){strip.classList.add("done");setTimeout(function(){strip.remove()},450)}
   if(document.readyState==="complete")setTimeout(hide,600);
   else{addEventListener("load",function(){setTimeout(hide,350)});setTimeout(hide,2800)}
