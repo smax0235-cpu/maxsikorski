@@ -121,7 +121,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 /* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
 .flat-wrap{width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:70px 0 0}
-.bw-hero{margin:0}.bw-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(0,0,0,.07)}
+.bw-hero{margin:0;position:relative;aspect-ratio:16/9;background:rgba(0,0,0,.07);overflow:hidden}.bw-hero img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.bw-hero img.on{opacity:1}
 .bw-hero-cap{margin-top:18px;display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none}.bw-hero-cap:hover .plus{transform:rotate(180deg)}
 .bw-index{grid-template-columns:repeat(3,1fr);width:100%;margin:0;padding:36px 0 60px;gap:56px 24px}
 .flat-title{margin-bottom:20px}
@@ -296,7 +296,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
   </section>
 
   <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
-    <figure class="bw-hero"><img src="img/IMG_5074.jpg" alt="Child in a crowd"></figure>
+    <figure class="bw-hero" id="bwHero"><img class="on" src="img/IMG_5074.jpg" alt="Child in a crowd"></figure>
     <a class="bw-hero-cap" href="#bw" onclick="event.preventDefault();document.getElementById('bwGrid').scrollIntoView({behavior:'smooth'})"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></a>
     <div class="grid index-grid bw-index" id="bwGrid"></div>
   </section>
@@ -826,6 +826,14 @@ $("yr").textContent=new Date().getFullYear();
 var bar=document.getElementById("cookieBar");bar.hidden=false;
 document.getElementById("cookieYes").onclick=function(){try{localStorage.setItem("ga-consent","yes")}catch(e){}bar.remove();loadGA()};
 document.getElementById("cookieNo").onclick=function(){try{localStorage.setItem("ga-consent","no")}catch(e){}bar.remove()};
+})();
+</script>
+<script>
+(function(){var hero=document.getElementById("bwHero");if(!hero)return;
+var srcs=["img/IMG_5074.jpg","img/IMG_9768-Edit.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_3721.jpg"];
+srcs.slice(1).forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="";hero.appendChild(im)});
+var imgs=hero.querySelectorAll("img"),i=0;
+setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on")},4000);
 })();
 </script>
 </body>
