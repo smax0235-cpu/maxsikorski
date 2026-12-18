@@ -291,6 +291,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
 <main id="top">
   <section class="start-wrap" id="view-start" tabindex="-1" aria-label="Start" hidden>
     <div id="startClip"></div>
+    <p class="start-name">Max Sikorski — Street, Portrait and Travel Photography</p>
     <div id="startSections"></div>
   </section>
 
@@ -705,7 +706,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     var grid=document.createElement("div");
     grid.className="start-photos"+(si%2?" diag-alt":"");
     var note=document.createElement("p");
-    note.className="start-note note-1";note.innerHTML="<span class=\"up\"></span><span class=\"note-desc\"></span>";note.children[0].textContent=sec.title;note.children[1].textContent=sec.desc||"";
+    note.className="start-note note-1";note.innerHTML="<a class=\"up\" href=\"#bw/"+sec.title.toLowerCase()+"\"></a><span class=\"note-desc\"></span>";note.children[0].textContent=sec.title;note.children[1].textContent=sec.desc||"";
     grid.appendChild(note);box.appendChild(grid);
     buildFlat(grid,sec.photos,sec.title,"3/4","cover","rgba(0,0,0,.07)",false,0,String(si+1),true);
   });
