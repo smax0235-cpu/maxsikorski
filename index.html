@@ -30,11 +30,6 @@ img{display:block;max-width:100%}
 .dim{opacity:.5}
 .balance{text-wrap:balance}
 
-/* ---------- preloader ---------- */
-.pre{display:none;position:fixed;inset:0;z-index:120;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:1px;transition:opacity .35s var(--ease),visibility .7s}
-.pre span{width:min(16vw,140px);aspect-ratio:3/4;background:center/cover no-repeat rgba(0,0,0,.08);opacity:0;transform:translateY(8px);animation:rise .6s var(--ease) forwards}
-.pre.done{opacity:0;visibility:hidden}
-@keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- masthead ---------- */
 .mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:var(--ink);background:var(--paper);pointer-events:none}
@@ -263,12 +258,15 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .intro-strip img{height:42vh;width:auto;flex:0 0 auto;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
 .intro-strip.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes introIn{to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .intro-strip{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr;gap:3px;padding:3px;box-sizing:border-box}
+  .intro-strip img{width:100%;height:100%;object-fit:cover;transform:scale(.92) rotate(-1deg)}
+}
 </style>
 </head>
 <body>
 <div class="intro-strip" id="introStrip" aria-hidden="true"></div>
 
-<div class="pre" id="pre" aria-hidden="true"></div>
 
 <header class="mast" id="mast">
   <a href="#top">Max</a>
@@ -561,9 +559,6 @@ var homeList=seq.map(function(i){return PHOTOS[i]});
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var seriesBySlug={};order.forEach(function(name){seriesBySlug[slug(name)]=name});
 
-/* preloader strip */
-var pre=$("pre");
-seq.slice(0,5).forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*60)+"ms";pre.appendChild(s)});
 
 /* Color: indeks serii — jedna okładka na miasto/kraj, klik otwiera widok serii */
 order.forEach(function(name,si){
@@ -656,7 +651,7 @@ grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 var hero=$("hero"),heroImg=$("heroImg");
 heroImg.alt="Max.Sikorski";
 var started=Date.now();
-function reveal(){pre.classList.add("done");hero.classList.add("ready")}
+function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
 setTimeout(reveal,4000);
 
