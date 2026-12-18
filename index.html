@@ -125,6 +125,9 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 /* ---------- podstrony: B&W i Plakaty (wszystko w jednej siatce, bez podziału na serie) ---------- */
 .flat-wrap{width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:0 auto;padding:70px 0 0}
+.bw-hero{margin:0}.bw-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:rgba(0,0,0,.07)}
+.bw-hero-cap{margin-top:18px;font-size:clamp(15px,1.4vw,19px)}
+.bw-index{grid-template-columns:repeat(2,1fr)}
 .flat-title{margin-bottom:20px}
 /* Siatka w równych liniach: pionowe zdjęcie = 1 jednostka, poziome = 2 jednostki.
    Każde zdjęcie w rzędzie zaczyna się na tej samej górnej linii i kończy na tej samej dolnej. */
@@ -251,8 +254,9 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   </section>
 
   <section class="flat-wrap" id="view-bw" tabindex="-1" aria-label="B&amp;W" hidden>
-    <p class="flat-title sm up">B&amp;W</p>
-    <div class="flat" id="flatBw"></div>
+    <figure class="bw-hero"><img src="img/IMG_5074.jpg" alt="Child in a crowd"></figure>
+    <p class="bw-hero-cap">More than meets the eye.</p>
+    <div class="grid index-grid bw-index" id="bwGrid"></div>
   </section>
 
   <div id="view-home" tabindex="-1" hidden>
@@ -417,7 +421,6 @@ var BW = [
   {src:"img/1.jpg"},
   {src:"img/2.jpg"},
   {src:"img/3.jpg"},
-  {src:"img/4.jpg"},
   {src:"img/5.jpg"},
   {src:"img/6.jpg"},
   {src:"img/7.jpg"},
@@ -428,7 +431,27 @@ var BW = [
   {src:"img/IMG_9424.jpg"},
   {src:"img/IMG_9603.jpg"},
   {src:"img/IMG_9770.jpg"},
+  {src:"img/14.jpg"},
+  {src:"img/15.jpg"},
+  {src:"img/16.jpg"},
+  {src:"img/IMG_1830.PNG"},
+  {src:"img/IMG_3338.jpg"},
+  {src:"img/IMG_4468.jpg"},
+  {src:"img/IMG_4500.jpg"},
+  {src:"img/IMG_4554.JPEG"},
+  {src:"img/IMG_4802.jpg"},
+  {src:"img/IMG_6201.JPG"},
+  {src:"img/IMG_6241.JPG"},
+  {src:"img/IMG_6765.JPG"},
   // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
+];
+
+/* B&W: indeks kategorii jak w Color — Street Photography, Portraits, Nature, Architecture */
+var BW_CATS=[
+ {name:"Street Photography",slug:"street",cover:"img/IMG_5074.jpg",desc:"The city unposed: crowds, trams and single figures caught between one step and the next.",photos:["img/IMG_5074.jpg","img/IMG_5078.jpg","img/_MG_0980.jpg","img/_MG_3714.jpg","img/IMG_0965.jpg","img/IMG_1017.jpg","img/IMG_1048.jpg","img/IMG_1086.jpg","img/IMG_1094.jpg","img/IMG_1121.jpg","img/IMG_1169.jpg","img/IMG_1194.jpg","img/IMG_1232.jpg","img/1.jpg","img/2.jpg","img/3.jpg","img/7.jpg","img/14.jpg","img/15.jpg","img/16.jpg","img/IMG_4468.jpg","img/IMG_4500.jpg","img/IMG_6590.JPG","img/IMG_6765.JPG","img/IMG_8675.jpg","img/IMG_8856.jpg","img/IMG_9770.jpg"]},
+ {name:"Portraits",slug:"portraits",cover:"img/5.jpg",desc:"Hard light, deep shadow, no smoothing away of character. A face should look lived-in, not filtered.",photos:["img/5.jpg","img/6.jpg","img/IMG_2320.jpg","img/IMG_2786.jpg"]},
+ {name:"Nature",slug:"nature",cover:"img/IMG_3961.jpg",desc:"Altitude and silence. Small figures against stone, fog and open land.",photos:["img/IMG_3961.jpg","img/IMG_3149.jpg","img/IMG_3190.jpg","img/IMG_3228.jpg","img/IMG_3291.jpg","img/IMG_3879.jpg","img/IMG_3889.jpg","img/IMG_6201.JPG","img/IMG_6241.JPG"]},
+ {name:"Architecture",slug:"architecture",cover:"img/IMG_9603.jpg",desc:"Geometry of the built world: arches, windows, walls and the light that cuts across them.",photos:["img/IMG_9603.jpg","img/IMG_1830.PNG","img/IMG_3338.jpg","img/IMG_4554.JPEG","img/IMG_4802.jpg","img/IMG_6585.JPG","img/IMG_9424.jpg"]}
 ];
 /* Trzy sekcje na Starcie, pod 4 zdjęciami po przekątnej, każda z parą zdjęć obok siebie */
 var BW_SECTIONS = [
@@ -523,9 +546,36 @@ order.forEach(function(name,si){
   grid.appendChild(a);
 });
 
+/* B&W: indeks kategorii */
+BW_CATS.forEach(function(cat,ci){
+  var a=document.createElement("a");
+  a.className="series-card";a.href="#bw/"+cat.slug;
+  a.setAttribute("aria-label",cat.name+" — "+cat.photos.length+" photos");
+  a.innerHTML='<span class="img"><img alt="" loading="lazy" decoding="async"></span>'
+    +'<span class="meta"><span class="sm"></span><span class="up"></span><span></span><span class="desc"></span></span>';
+  var im=a.querySelector("img");
+  im.onload=function(){im.classList.add("ok")};im.src=cat.cover;im.alt=cat.name;
+  var m=a.querySelectorAll(".meta > span");
+  m[0].textContent=(ci+1)+".1—"+(ci+1)+"."+cat.photos.length;
+  m[1].textContent=cat.name;
+  m[2].textContent="Black & white · "+cat.photos.length+" photos";
+  m[3].textContent=cat.desc;
+  $("bwGrid").appendChild(a);
+});
+
 /* widok jednej serii: nagłówek + wszystkie zdjęcia, lightbox tylko w obrębie serii */
 function buildSeries(name){
-  var items=PHOTOS.filter(function(p){return p.s===name}), meta=SERIES[name]||{};
+  var cat=BW_CATS.filter(function(c){return c.name===name})[0];
+  var items,meta;
+  if(cat){
+    var ci=BW_CATS.indexOf(cat);
+    items=cat.photos.map(function(src,k){return {s:name,t:"",src:src,num:(ci+1)+"."+(k+1)}});
+    meta={kind:"Black & white",desc:cat.desc};
+    var back=document.querySelector(".series-head .back");back.href="#bw";back.textContent="← B&W";
+  }else{
+    items=PHOTOS.filter(function(p){return p.s===name});meta=SERIES[name]||{};
+    var back2=document.querySelector(".series-head .back");back2.href="#color";back2.textContent="← Color";
+  }
   $("seriesTitle").textContent=name;
   $("seriesKind").textContent=meta.kind||"Photography";
   $("seriesDesc").textContent=meta.desc||"";
@@ -602,7 +652,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     fig.appendChild(b);fig.appendChild(cap);el.appendChild(fig);
   });
 }
-buildFlat($("flatBw"),BW,"B&W","3/4","cover","rgba(0,0,0,.07)",false);
+/* B&W ma teraz indeks kategorii, płaska siatka wyłączona */
 (function(){
   var box=$("startSections");
   BW_SECTIONS.forEach(function(sec,si){
@@ -640,7 +690,7 @@ function addClip(el,cfg){
     },{threshold:.35}).observe(f);
   }
 }
-addClip($("flatBw"),VIDEO_BW);
+/* film B&W wyłączony wraz z płaską siatką */
 addClip($("startClip"),VIDEO_START);
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
@@ -657,6 +707,7 @@ var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.S
 function route(){
   var h=location.hash.slice(1),v,seriesName=null;
   if(h.indexOf("color/")===0&&seriesBySlug[h.slice(6)]){v="series";seriesName=seriesBySlug[h.slice(6)]}
+  else if(h.indexOf("bw/")===0&&BW_CATS.some(function(c){return c.slug===h.slice(3)})){v="series";seriesName=BW_CATS.filter(function(c){return c.slug===h.slice(3)})[0].name}
   else if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
   else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView&&curView!=="series")v=curView;
@@ -667,8 +718,8 @@ function route(){
   [$("view-start"),$("view-bw"),$("view-home"),$("view-series")].forEach(function(el){el.hidden=true});
   views[v].forEach(function(el){el.hidden=false});
   $("about").hidden=(v==="series");$("contact").hidden=(v==="series");
-  curView=v;document.title=(v==="series"?seriesName+" – Color – Max.Sikorski":titles[v]);tone();
-  setOn(v==="home"||v==="series"?"#color":"#"+v);
+  curView=v;document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":"Color")+" – Max.Sikorski":titles[v]);tone();
+  setOn(v==="home"?"#color":v==="series"?(h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
   if(!first&&!same){
     if(h!=="about"&&h!=="contact"&&h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
     views[v][0].focus({preventScroll:true});
