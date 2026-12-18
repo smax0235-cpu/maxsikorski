@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smax0235-cpu.github.io/maxsikorski/sitemap.xml
