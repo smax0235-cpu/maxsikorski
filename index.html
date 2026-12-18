@@ -226,6 +226,33 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
 }
+
+/* telefon: krótsze odstępy, czytelność, cele dotykowe */
+@media (max-width:760px){
+  body{font-size:13.5px}
+  #startClip .clip{height:56svh;min-height:320px}
+  .start-name{margin-top:20px}.start-text{margin-top:12px}
+  .start-photos{margin-top:32px;row-gap:22px}
+  #startSections .start-photos{margin-top:36px}
+  #startSections{padding-bottom:8px}
+  .start-note.note-1,.start-photos .start-note.note-1{grid-row:1}
+  .start-photos figure:nth-of-type(1){grid-row:2}
+  .start-photos figure:nth-of-type(2){grid-row:3}
+  .start-note.note-2{grid-row:1}
+  .start-photos figure:nth-of-type(3){grid-row:2}
+  .start-photos figure:nth-of-type(4){grid-row:3}
+  .index-grid{grid-template-columns:repeat(2,1fr);gap:36px 12px;padding:28px 0 36px}
+  .bw-index{width:100%;padding:28px 0 36px;gap:36px 12px}
+  .series-head{padding-top:64px}
+  #seriesGrid{padding:20px 0 40px;row-gap:22px}
+  .block{padding-top:44px}
+  footer{padding-top:44px}
+  .mast{padding:8px var(--pad)}
+  .mast a,.mast button,.menu-btn{min-height:44px;display:inline-flex;align-items:center}
+  .lb .ctrl button{min-height:44px;padding:0 8px}
+  .overlay nav{display:flex;flex-direction:column;gap:6px}
+  .overlay nav a{font-size:28px;padding:10px 0}
+}
 </style>
 </head>
 <body>
