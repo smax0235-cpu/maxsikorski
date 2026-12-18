@@ -30,11 +30,6 @@ img{display:block;max-width:100%}
 .dim{opacity:.5}
 .balance{text-wrap:balance}
 
-/* ---------- preloader ---------- */
-.pre{display:none;position:fixed;inset:0;z-index:120;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:1px;transition:opacity .35s var(--ease),visibility .7s}
-.pre span{width:min(16vw,140px);aspect-ratio:3/4;background:center/cover no-repeat rgba(0,0,0,.08);opacity:0;transform:translateY(8px);animation:rise .6s var(--ease) forwards}
-.pre.done{opacity:0;visibility:hidden}
-@keyframes rise{to{opacity:1;transform:none}}
 
 /* ---------- masthead ---------- */
 .mast{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:var(--pad);color:var(--ink);background:var(--paper);pointer-events:none}
@@ -260,7 +255,6 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 </head>
 <body>
 
-<div class="pre" id="pre" aria-hidden="true"></div>
 
 <header class="mast" id="mast">
   <a href="#top">Max</a>
@@ -317,10 +311,6 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
     </section>
   </div>
 
-  <section class="flat-wrap" id="view-plakaty" tabindex="-1" aria-label="Plakaty" hidden aria-hidden="true">
-    <p class="flat-title sm up">Plakaty</p>
-    <div class="flat" id="flatPlakaty"></div>
-  </section>
 
   <section class="block about" id="about">
     <p class="label up">About</p>
@@ -426,55 +416,6 @@ var PHOTOS = [
 
 ];
 
-/* ---------- PODSTRONY: B&W i PLAKATY ----------
-   Wpisuj zwykłe nazwy plików (ze spacjami i polskimi znakami) – kod sam je zakoduje.
-   B&W: wrzuć zdjęcia do folderu img/ i dopisz je poniżej, np. {t:"Tytuł", src:"img/nazwa.jpg"}
-   Plakaty: pliki WB_*.jpg wrzucaj prosto do img/ (nazwy muszą być identyczne, wielkość liter też).
-   Zdjęcia na obu podstronach są pokazywane w pełnych proporcjach pliku, bez przycinania. */
-var BW = [
-  {src:"img/_MG_0980.jpg"},
-  {src:"img/_MG_3714.jpg"},
-  {src:"img/IMG_0965.jpg"},
-  {src:"img/IMG_1017.jpg"},
-  {src:"img/IMG_1048.jpg"},
-  {src:"img/IMG_1086.jpg"},
-  {src:"img/IMG_1094.jpg"},
-  {src:"img/IMG_1121.jpg"},
-  {src:"img/IMG_1169.jpg"},
-  {src:"img/IMG_1194.jpg"},
-  {src:"img/IMG_1232.jpg"},
-  {src:"img/IMG_3149.jpg"},
-  {src:"img/IMG_3190.jpg"},
-  {src:"img/IMG_3228.jpg"},
-  {src:"img/IMG_3889.jpg"},
-  {src:"img/IMG_3961.jpg"},
-  {src:"img/1.jpg"},
-  {src:"img/2.jpg"},
-  {src:"img/3.jpg"},
-  {src:"img/5.jpg"},
-  {src:"img/6.jpg"},
-  {src:"img/7.jpg"},
-  {src:"img/IMG_6585.JPG"},
-  {src:"img/IMG_6590.JPG"},
-  {src:"img/IMG_8675.jpg"},
-  {src:"img/IMG_8856.jpg"},
-  {src:"img/IMG_9424.jpg"},
-  {src:"img/IMG_9603.jpg"},
-  {src:"img/IMG_9770.jpg"},
-  {src:"img/14.jpg"},
-  {src:"img/15.jpg"},
-  {src:"img/16.jpg"},
-  {src:"img/IMG_1830.PNG"},
-  {src:"img/IMG_3338.jpg"},
-  {src:"img/IMG_4468.jpg"},
-  {src:"img/IMG_4500.jpg"},
-  {src:"img/IMG_4554.JPEG"},
-  {src:"img/IMG_4802.jpg"},
-  {src:"img/IMG_6201.JPG"},
-  {src:"img/IMG_6241.JPG"},
-  {src:"img/IMG_6765.JPG"},
-  // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
-];
 
 /* B&W: indeks kategorii jak w Color — Street Photography, Portraits, Nature, Architecture */
 var BW_CATS=[
@@ -498,44 +439,7 @@ var BW_SECTIONS = [
     {src:"img/IMG_3879.jpg", crop:"pion"} /* poziome przycięte do pionu w siatce */
   ]}
 ];
-/* Film w B&W: pas na całą szerokość, rusza sam (bez dźwięku, w pętli) gdy użytkownik do niego dojedzie.
-   after = po którym zdjęciu ma się pojawić (5 = po pierwszym rzędzie). Ustaw VIDEO_BW = null, żeby go wyłączyć. */
-var VIDEO_BW = null; // film przeniesiony na stronę Start; wpisz tu {src:..., poster:..., after:5}, żeby wrócił do B&W
 var VIDEO_START = {src:"img/StronaWideo.mp4", poster:"img/StronaWideo.jpg"};
-/* Zdjęcia pod filmem na stronie Start (pełne proporcje, bez przycinania).
-   Chcesz wersję minimalistyczną (tylko film i tekst)? Zostaw tu pustą tablicę: var START_PHOTOS = []; */
-var START_PHOTOS = [
-  {src:"img/IMG_0965.jpg"},
-  {src:"img/IMG_1048.jpg"},
-  {src:"img/IMG_1017.jpg"},
-  {src:"img/IMG_1169.jpg"}
-];
-var POSTERS_DIR = "img/";
-var POSTERS = [
-  "WB_1 najlepszy.jpg",
-  "WB_2 najlepszy.jpg",
-  "WB_5.jpg",
-  "WB_CHŁODNA GŁOWA A3.jpg",
-  "WB_cząstki kobiety v3.jpg",
-  "WB_konik v2 22.jpg",
-  "WB_madonna metalowa v2 na ig.jpg",
-  "WB_motyl druk A3.jpg",
-  "WB_na ig 2 plakat.jpg",
-  "WB_na ig the bear.jpg",
-  "WB_na ig twarz i dziecko.jpg",
-  "WB_no words.jpg",
-  "WB_pleasure A3.jpg",
-  "WB_pokot finał na ig.jpg",
-  "WB_polish jazz cmyk.jpg",
-  "WB_ROWERZYSTA.jpg",
-  "WB_saltburn edycja 2.jpg",
-  "WB_solitude.jpg",
-  "WB_SPORTewewewewe.jpg",
-  "WB_wersja 1.jpg",
-  "WB_wersja do sprzedazy.jpg",
-  "WB_zaopiekuj się mna A3.jpg",
-  "WB_ziemia obiecana tekstura.jpg"
-];
 
 var $ = function(id){return document.getElementById(id)};
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -553,9 +457,6 @@ var homeList=seq.map(function(i){return PHOTOS[i]});
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 var seriesBySlug={};order.forEach(function(name){seriesBySlug[slug(name)]=name});
 
-/* preloader strip */
-var pre=$("pre");
-seq.slice(0,5).forEach(function(i,k){var s=document.createElement("span");s.style.backgroundImage='url("'+PHOTOS[i].src+'")';s.style.animationDelay=(k*60)+"ms";pre.appendChild(s)});
 
 /* Color: indeks serii — jedna okładka na miasto/kraj, klik otwiera widok serii */
 order.forEach(function(name,si){
@@ -648,7 +549,7 @@ grid.addEventListener("mouseleave",function(){grid.classList.remove("hov")});
 var hero=$("hero"),heroImg=$("heroImg");
 heroImg.alt="Max.Sikorski";
 var started=Date.now();
-function reveal(){pre.classList.add("done");hero.classList.add("ready")}
+function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
 setTimeout(reveal,4000);
 
@@ -690,7 +591,6 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     fig.appendChild(b);fig.appendChild(cap);el.appendChild(fig);
   });
 }
-/* B&W ma teraz indeks kategorii, płaska siatka wyłączona */
 (function(){
   var box=$("startSections");
   BW_SECTIONS.forEach(function(sec,si){
@@ -728,11 +628,7 @@ function addClip(el,cfg){
     },{threshold:.35}).observe(f);
   }
 }
-/* film B&W wyłączony wraz z płaską siatką */
 addClip($("startClip"),VIDEO_START);
-/* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
-   Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
-buildFlat($("flatPlakaty"),POSTERS.map(function(n){return {t:"",alt:"Poster",src:POSTERS_DIR+n}}),"Plakaty","5/7","contain","rgba(0,0,0,.07)",false); */
 
 /* nawigacja: Prace / B&W / Plakaty to osobne widoki, O mnie i Kontakt są na każdym */
 var navLinks=mast.querySelectorAll("nav a");
