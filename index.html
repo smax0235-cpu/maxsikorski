@@ -46,7 +46,7 @@ img{display:block;max-width:100%}
 .overlay nav{font-size:22px;line-height:1.3}
 
 /* ---------- hero ---------- */
-.hero{position:relative;padding:70px var(--pad) 0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center}
+.hero{background:#000;position:relative;padding:70px var(--pad) 0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center}
 .hero img{position:relative;width:min(100%,calc(86vh*16/9));aspect-ratio:16/9;height:auto;object-fit:cover;object-position:50% 50%;background:rgba(0,0,0,.07);opacity:0;transition:opacity .2s var(--ease)}
 .hero.ready img{opacity:1}
 .hero.ready img{opacity:.92;transform:none}
@@ -676,8 +676,7 @@ heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
 (function(){var srcs=[HERO_SRC,"img/spain-1.svg","img/spain-2.svg","img/spain-6.svg"],i=0;
 srcs.slice(1).forEach(function(src){var im=new Image();im.src=src});
 heroImg.style.transition="opacity .6s ease";
-(function(){var w=document.createElement("div");w.style.background="#000";w.style.lineHeight="0";heroImg.parentNode.insertBefore(w,heroImg);w.appendChild(heroImg)})();
-setInterval(function(){i=(i+1)%srcs.length;heroImg.style.opacity=0;setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},300)},4000)})();
+setInterval(function(){i=(i+1)%srcs.length;heroImg.style.opacity=0;setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},300)},6000)})();
 setTimeout(reveal,4000);
 
 /* masthead colour: white over hero, dark on paper */
@@ -853,7 +852,7 @@ document.getElementById("cookieNo").onclick=function(){try{localStorage.setItem(
 var srcs=["img/IMG_5074.jpg","img/IMG_5078.jpg","img/IMG_3879.jpg","img/IMG_1830.PNG","img/portrait-2.svg"];
 srcs.slice(1).forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="";hero.appendChild(im)});
 var imgs=hero.querySelectorAll("img"),i=0;
-setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on")},4000);
+setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on")},6000);
 })();
 </script>
 <script>
