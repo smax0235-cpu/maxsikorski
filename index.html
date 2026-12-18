@@ -96,6 +96,9 @@ img{display:block;max-width:100%}
 #seriesGrid .thumb .sm{opacity:1}
 #seriesGrid .thumb .img{aspect-ratio:3/4;transform:none}
 #seriesGrid .thumb img{object-fit:cover;transform:none}
+#seriesGrid .thumb.wide{grid-column:span 4}
+#seriesGrid .thumb.wide .img{aspect-ratio:auto}
+#seriesGrid .thumb.wide img{object-fit:contain;height:auto}
 @media (max-width:1100px){.index-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.index-grid{grid-template-columns:1fr;gap:40px}}
 
@@ -848,6 +851,13 @@ var srcs=["img/IMG_5074.jpg","img/IMG_5078.jpg","img/IMG_3879.jpg","img/IMG_1830
 srcs.slice(1).forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="";hero.appendChild(im)});
 var imgs=hero.querySelectorAll("img"),i=0;
 setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on")},4000);
+})();
+</script>
+<script>
+(function(){function mark(img){if(img.naturalWidth>img.naturalHeight){var t=img.closest(".thumb");if(t)t.classList.add("wide")}}
+function scan(){document.querySelectorAll("#seriesGrid .thumb img").forEach(function(img){
+if(img.complete&&img.naturalWidth)mark(img);else img.addEventListener("load",function(){mark(img)})})}
+new MutationObserver(scan).observe(document.getElementById("seriesGrid"),{childList:true,subtree:true});scan();
 })();
 </script>
 </body>
