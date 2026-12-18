@@ -260,7 +260,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 /* animacja wejścia: pionowe czarno-białe zdjęcia na całą stronę */
 .intro-strip{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:2px;transition:opacity .5s ease,visibility .5s}
-.intro-strip img{height:42vh;width:auto;max-width:26vw;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
+.intro-strip img{height:42vh;width:auto;flex:0 0 auto;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
 .intro-strip.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes introIn{to{opacity:1;transform:none}}
 </style>
@@ -487,7 +487,7 @@ var BW = [
 /* B&W: indeks kategorii jak w Color — Street Photography, Portraits, Nature, Architecture */
 var BW_CATS=[
  {name:"Street Photography",slug:"street",cover:"img/IMG_9768-Edit.jpg",desc:"The city unposed: crowds, trams and single figures caught between one step and the next.",photos:["img/IMG_9768-Edit.jpg","img/IMG_5074.jpg","img/IMG_5078.jpg","img/IMG_0965.jpg","img/IMG_1017.jpg","img/IMG_1048.jpg","img/IMG_1086.jpg","img/IMG_1094.jpg","img/IMG_1169.jpg","img/1.jpg","img/3.jpg","img/7.jpg","img/14.jpg","img/15.jpg","img/16.jpg","img/IMG_4468.jpg","img/IMG_4500.jpg","img/IMG_6590.JPG","img/IMG_6765.JPG","img/IMG_8675.jpg","img/IMG_8856.jpg","img/IMG_9770.jpg"]},
- {name:"Portraits",slug:"portraits",cover:"img/5.jpg",desc:"Hard light, deep shadow, no smoothing away of character. A face should look lived-in, not filtered.",photos:["img/5.jpg","img/6.jpg","img/IMG_2320.jpg","img/IMG_2786.jpg"]},
+ {name:"Portraits",slug:"portraits",cover:"img/5.jpg",desc:"Hard light, deep shadow, no smoothing away of character. A face should look lived-in, not filtered.",photos:["img/5.jpg","img/6.jpg","img/IMG_0965.jpg","img/IMG_2786.jpg"]},
  {name:"Nature",slug:"nature",cover:"img/IMG_3961.jpg",desc:"Altitude and silence. Small figures against stone, fog and open land.",photos:["img/IMG_3961.jpg","img/IMG_3149.jpg","img/IMG_3190.jpg","img/IMG_3228.jpg","img/IMG_3291.jpg","img/IMG_3879.jpg","img/IMG_3889.jpg","img/IMG_6201.JPG","img/IMG_6241.JPG"]},
  {name:"Architecture",slug:"architecture",cover:"img/IMG_9603.jpg",desc:"Geometry of the built world: arches, windows, walls and the light that cuts across them.",photos:["img/IMG_9603.jpg","img/IMG_1830.PNG","img/IMG_3338.jpg","img/IMG_4554.JPEG","img/IMG_4802.jpg","img/IMG_6585.JPG","img/IMG_9424.jpg"]}
 ];
