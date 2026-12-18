@@ -262,6 +262,12 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
   .intro-strip img{height:24vh}
 }
 </style>
+<script>
+/* Google Analytics z zgodą na cookies */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+function loadGA(){var sc=document.createElement("script");sc.async=true;sc.src="https://www.googletagmanager.com/gtag/js?id=G-3SPQE15CNF";document.head.appendChild(sc);gtag("js",new Date());gtag("config","G-3SPQE15CNF")}
+try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
+</script>
 </head>
 <body>
 <div class="intro-strip" id="introStrip" aria-hidden="true"></div>
@@ -809,6 +815,18 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
 });
 $("yr").textContent=new Date().getFullYear();
+</script>
+<div id="cookieBar" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:300;background:#fffdf8;border:1px solid rgba(0,0,0,.15);padding:14px 16px;font:12.5px/1.5 'IBM Plex Mono',monospace;color:#1a1815;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+<span>This site uses Google Analytics cookies to see where visitors come from.</span>
+<span><button id="cookieYes" style="font:inherit;background:#1a1815;color:#fffdf8;border:0;padding:8px 14px;cursor:pointer">Accept</button>
+<button id="cookieNo" style="font:inherit;background:none;border:1px solid rgba(0,0,0,.3);padding:8px 14px;cursor:pointer">Decline</button></span>
+</div>
+<script>
+(function(){try{if(localStorage.getItem("ga-consent"))return}catch(e){}
+var bar=document.getElementById("cookieBar");bar.hidden=false;
+document.getElementById("cookieYes").onclick=function(){try{localStorage.setItem("ga-consent","yes")}catch(e){}bar.remove();loadGA()};
+document.getElementById("cookieNo").onclick=function(){try{localStorage.setItem("ga-consent","no")}catch(e){}bar.remove()};
+})();
 </script>
 </body>
 </html>
