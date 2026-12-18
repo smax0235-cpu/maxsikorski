@@ -392,6 +392,7 @@ var SERIES = {
   "London": {cover:"img/WB_IMG_5135.jpg", coverPos:"50% 50%", kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
   "Etna": {cover:"img/WB_IMG_3961.jpg", coverPos:"50% 60%", kind:"Travel photography", desc:"Black volcanic ground, fog and smoke over the crater. People who almost disappear at this scale."},
   "Greece": {cover:"img/Grecja-7295.jpg", kind:"Travel photography", desc:"Horses, boats and wrecks by the water. The Greek coast in bright southern light, without the postcard rush."},
+  "Spain": {cover:"img/spain-1.svg", kind:"Travel photography", desc:"Menorca, Malaga and Alicante. Fishing boats, white towns, crowded beaches and castles over the sea."},
 
 };
 var PHOTOS = [
@@ -435,6 +436,16 @@ var PHOTOS = [
   {s:"Etna", t:"In the fog", src:"img/WB_IMG_3961.jpg"},
   {s:"Etna", t:"Road under a cloud", src:"img/WB_IMG_3975.jpg"},
   {s:"Etna", t:"Old lift", src:"img/WB_IMG_4010.jpg"},
+  {s:"Spain", t:"Spain 1", src:"img/spain-1.svg"},
+  {s:"Spain", t:"Spain 2", src:"img/spain-2.svg"},
+  {s:"Spain", t:"Spain 3", src:"img/spain-3.svg"},
+  {s:"Spain", t:"Spain 4", src:"img/spain-4.svg"},
+  {s:"Spain", t:"Spain 5", src:"img/spain-5.svg"},
+  {s:"Spain", t:"Spain 6", src:"img/spain-6.svg"},
+  {s:"Spain", t:"Spain 7", src:"img/spain-7.svg"},
+  {s:"Spain", t:"Spain 8", src:"img/spain-8.svg"},
+  {s:"Spain", t:"Spain 9", src:"img/spain-9.svg"},
+  {s:"Spain", t:"Spain 10", src:"img/spain-10.svg"},
 
 ];
 
@@ -658,6 +669,10 @@ heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
+(function(){var srcs=[HERO_SRC,"img/spain-1.svg","img/spain-2.svg","img/spain-6.svg"],i=0;
+srcs.slice(1).forEach(function(src){var im=new Image();im.src=src});
+setInterval(function(){i=(i+1)%srcs.length;heroImg.style.transition="opacity 1.2s ease";heroImg.style.opacity=0;
+setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},600)},4000)})();
 setTimeout(reveal,4000);
 
 /* masthead colour: white over hero, dark on paper */
