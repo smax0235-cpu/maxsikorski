@@ -235,13 +235,13 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 <header class="mast" id="mast">
   <a href="#top">Max</a>
   <nav aria-label="Main navigation">
-    <a href="#start">Start</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#about">About</a><span>,</span>&nbsp;<a href="#contact">Contact</a>
+    <a href="#start">Home</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#about">About</a><span>,</span>&nbsp;<a href="#contact">Contact</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#start">Start</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#about">About</a>, <a href="#contact">Contact</a></nav>
+  <nav aria-label="Menu"><a href="#start">Home</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#about">About</a>, <a href="#contact">Contact</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
@@ -720,8 +720,11 @@ function route(){
   $("about").hidden=(v==="series");$("contact").hidden=(v==="series");
   curView=v;document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":"Color")+" – Max.Sikorski":titles[v]);tone();
   setOn(v==="home"?"#color":v==="series"?(h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
-  if(!first&&!same){
-    if(h!=="about"&&h!=="contact"&&h!=="o-mnie"&&h!=="kontakt")window.scrollTo({top:0,behavior:"instant"});
+  if(h==="about"||h==="o-mnie"||h==="contact"||h==="kontakt"){
+    var target=$(h==="about"||h==="o-mnie"?"about":"contact");
+    requestAnimationFrame(function(){target.scrollIntoView({behavior:"instant",block:"start"})});
+  }else if(!first&&!same){
+    window.scrollTo({top:0,behavior:"instant"});
     views[v][0].focus({preventScroll:true});
   }else if(!first&&same&&(h==="start"||h==="bw"||h==="color"||h.indexOf("color/")===0)){
     window.scrollTo({top:0,behavior:"smooth"});
