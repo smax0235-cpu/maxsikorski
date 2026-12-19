@@ -282,13 +282,13 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
 <header class="mast" id="mast">
   <a href="#top">Max</a>
   <nav aria-label="Main navigation">
-    <a href="#start">Home</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#about">About</a><span>,</span>&nbsp;<a href="#contact">Contact</a>
+    <a href="#start">Home</a><span>,</span>&nbsp;<a href="#bw">B&amp;W</a><span>,</span>&nbsp;<a href="#color">Color</a><span>,</span>&nbsp;<a href="#posters">Posters</a><span>,</span>&nbsp;<a href="#about">About</a><span>,</span>&nbsp;<a href="#contact">Contact</a>
   </nav>
   <button class="menu-btn" id="menuOpen" aria-expanded="false" aria-controls="overlay">= Menu</button>
 </header>
 
 <div class="overlay" id="overlay" aria-hidden="true">
-  <nav aria-label="Menu"><a href="#start">Home</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#about">About</a>, <a href="#contact">Contact</a></nav>
+  <nav aria-label="Menu"><a href="#start">Home</a>, <a href="#bw">B&amp;W</a>, <a href="#color">Color</a>, <a href="#posters">Posters</a>, <a href="#about">About</a>, <a href="#contact">Contact</a></nav>
   <button id="menuClose">- Menu</button>
 </div>
 
@@ -634,6 +634,12 @@ if("requestIdleCallback" in window)requestIdleCallback(function(){
 function buildSeries(name){
   var cat=BW_CATS.filter(function(c){return c.name===name})[0];
   var items,meta;
+  if(name==="Posters"){
+    var titles=["Saltburn","Przybieżeli","Ziemia obiecana","Pokot"];
+    items=titles.map(function(t,k){return {s:"Posters",t:t,src:"img/poster-"+(k+1)+".svg",num:"1."+(k+1)}});
+    meta={kind:"Poster design",desc:"Film posters — grain, hard light and bold typography."};
+    var bp=document.querySelector(".series-head .back");bp.href="#start";bp.textContent="← Home";
+  }else
   if(cat){
     var ci=BW_CATS.indexOf(cat);
     items=cat.photos.map(function(src,k){return {s:name,t:"",src:src,num:(ci+1)+"."+(k+1)}});
@@ -781,6 +787,7 @@ function route(){
   var h=location.hash.slice(1),v,seriesName=null;
   if(h.indexOf("color/")===0&&seriesBySlug[h.slice(6)]){v="series";seriesName=seriesBySlug[h.slice(6)]}
   else if(h.indexOf("bw/")===0&&BW_CATS.some(function(c){return c.slug===h.slice(3)})){v="series";seriesName=BW_CATS.filter(function(c){return c.slug===h.slice(3)})[0].name}
+  else if(h==="posters"){v="series";seriesName="Posters"}
   else if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
   else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView&&curView!=="series")v=curView;
@@ -792,7 +799,7 @@ function route(){
   views[v].forEach(function(el){el.hidden=false});
   $("about").hidden=(v==="series");$("contact").hidden=(v==="series");
   curView=v;document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":"Color")+" – Max.Sikorski":titles[v]);tone();
-  setOn(v==="home"?"#color":v==="series"?(h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
+  setOn(v==="home"?"#color":v==="series"?(h==="posters"?"#posters":h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
   if(h==="about"||h==="o-mnie"||h==="contact"||h==="kontakt"){
     var target=$(h==="about"||h==="o-mnie"?"about":"contact");
     requestAnimationFrame(function(){target.scrollIntoView({behavior:"instant",block:"start"})});
