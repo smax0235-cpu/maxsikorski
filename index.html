@@ -608,7 +608,7 @@ BW_CATS.forEach(function(cat,ci){
   a.innerHTML='<span class="img"><img alt="" loading="eager" decoding="async" fetchpriority="low"></span>'
     +'<span class="meta"><span class="sm"></span><span class="up"></span><span></span><span class="desc"></span></span>';
   var im=a.querySelector("img");
-  im.onload=function(){im.classList.add("ok")};im.src=thumbSrc(cat.cover,1200);im.alt=cat.name;if(cat.slug==="portraits"){im.style.transform="scale(1.9)";im.style.objectPosition="50% 28%"}
+  im.onload=function(){im.classList.add("ok")};im.src=thumbSrc(cat.cover,1200);im.alt=cat.name;if(cat.slug==="portraits"){im.style.transform="scale(1.35)";im.style.objectPosition="50% 28%"}
   var m=a.querySelectorAll(".meta > span");
   m[0].textContent=(ci+1)+".1—"+(ci+1)+"."+cat.photos.length;
   m[1].textContent=cat.name;
