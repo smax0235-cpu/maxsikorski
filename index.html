@@ -789,12 +789,12 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     a.querySelector(".tri-label").textContent=it[0]+" "+it[1];
     a.addEventListener("mouseenter",function(){setActive(i);pause()});
     a.addEventListener("mouseleave",resume);
-    a.addEventListener("touchstart",function(){setActive(i);pause();tiles.forEach(function(t){t.classList.remove("touched")});a.classList.add("touched")},{passive:true});
+    a.addEventListener("touchstart",function(){tiles.forEach(function(t){t.classList.remove("touched")});a.classList.add("touched")},{passive:true});
     a.addEventListener("click",function(ev){
       if(!hoverCapable&&!a.classList.contains("touched")){
-        ev.preventDefault();setActive(i);pause();
+        ev.preventDefault();
         tiles.forEach(function(t){t.classList.remove("touched")});a.classList.add("touched");
-        setTimeout(function(){a.classList.remove("touched");resume()},6000);
+        setTimeout(function(){a.classList.remove("touched")},6000);
         return;
       }
       if(calm)return;
