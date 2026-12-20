@@ -223,7 +223,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .lb .ctrl button{opacity:.5;transition:opacity .3s}
 .lb .ctrl button:hover{opacity:1}
 .lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 var(--pad) var(--pad);position:relative}
-.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.lb .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:0;transition:opacity .45s ease}.lb .stage img.ok{opacity:1}
 .lb .zone{position:absolute;top:0;bottom:0;width:50%}
 .lb .zone.l{left:0;cursor:w-resize}.lb .zone.r{right:0;cursor:e-resize}
 .lb .foot{display:flex;justify-content:space-between;padding:0 var(--pad) var(--pad)}
@@ -947,7 +947,10 @@ ov.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function
 /* lightbox */
 function show(){
   var p=list[cur],i=document.createElement("img");
-  i.src=p.src;i.alt=p.alt||(p.t+" – "+p.s);
+  i.alt=p.alt||(p.t+" – "+p.s);
+  i.onload=function(){i.classList.add("ok")};
+  i.src=p.src;if(i.complete)i.classList.add("ok");
+  [cur-1,cur+1].forEach(function(k){var n=list[(k+list.length)%list.length];if(n){var pre=new Image();pre.src=n.src}});
   var l=document.createElement("span"),r=document.createElement("span");l.className="zone l";r.className="zone r";
   l.onclick=function(){step(-1)};r.onclick=function(){step(1)};
   stage.replaceChildren(i,l,r);
