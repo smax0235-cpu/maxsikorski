@@ -369,8 +369,9 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
       <p class="big">I shoot street and travel photography, mostly in black and white, with a cinematic, character-driven feel. I'm fascinated by solitary figures dwarfed by monumental spaces and by the quiet drama of everyday scenes. From Lisbon and Gibraltar to Berlin, Sicily and London, I look for light, geometry and human presence that turn a passing moment into something lasting. I also create portrait sessions with a strong sense of character and atmosphere, from retro-inspired themes to raw, gritty series. Alongside photography, I design posters for films and events, and I've sold my work to customers across Europe.</p>
       <dl class="gear">
         <dt>Camera</dt><dd>Canon EOS 6D</dd>
-        <dt>Lenses</dt><dd>RF 50 mm f/1.8, EF 17–40 mm f/4L</dd>
+        <dt>Lenses</dt><dd>EF 50 mm f/1.4, EF 17–40 mm f/4L</dd>
         <dt>Editing</dt><dd>Adobe Lightroom</dd>
+        <dt>Located</dt><dd>Poland</dd>
       </dl>
     </div>
   </section>
@@ -859,6 +860,7 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
+  try{if(localStorage.getItem("introSeen")){strip.remove();return}localStorage.setItem("introSeen","1")}catch(e){}
   var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*90)+"ms";strip.appendChild(im)});
   function hide(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
