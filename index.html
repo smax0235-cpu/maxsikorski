@@ -170,7 +170,9 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .triptych a{flex:1 1 0;position:relative;overflow:hidden;background:#ddd;display:block;transition:flex 2.2s cubic-bezier(.25,.1,.25,1)}
 .triptych a.active{flex:2.2 1 0}
 .triptych img{width:100%;height:100%;object-fit:cover;display:block;transition:filter 2.2s ease;filter:grayscale(1) brightness(.85)}
-.triptych a.active img{filter:grayscale(0) brightness(1)}
+.triptych a.active img{filter:grayscale(1) brightness(1)}
+@media (hover:hover) and (pointer:fine){.triptych a:hover img{filter:grayscale(0) brightness(1)}}
+@media (hover:none){.triptych a.active img{filter:grayscale(0) brightness(1)}}
 .triptych .tri-label{position:absolute;left:14px;bottom:14px;color:#fff;font-size:18px;text-shadow:0 1px 8px rgba(0,0,0,.65);opacity:.75;transition:opacity .6s ease,transform .6s ease;transform:translateY(4px)}
 .triptych a.active .tri-label{opacity:1;transform:none;font-size:22px}
 @media (max-width:760px){.triptych{flex-direction:column;height:78svh;min-height:480px;margin-top:36px;width:100%}.triptych a{min-height:0}}
@@ -786,7 +788,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     var im=a.querySelector("img");im.src=thumbSrc(it[3],1000);im.alt=it[1];
     a.querySelector(".tri-label").textContent=it[0]+" "+it[1];
     a.addEventListener("mouseenter",function(){setActive(i);pause()});
-    a.addEventListener("mouseleave",function(){if(hoverCapable){tiles.forEach(function(t){t.classList.remove("active")})}else resume()});
+    a.addEventListener("mouseleave",resume);
     a.addEventListener("touchstart",function(){setActive(i);pause()},{passive:true});
     a.addEventListener("click",function(ev){
       if(calm)return;
@@ -806,9 +808,9 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
   var cur=0,timer=null,hoverCapable=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
   function setActive(i){cur=i;tiles.forEach(function(t,j){t.classList.toggle("active",j===i)})}
   function tick(){setActive((cur+1)%tiles.length)}
-  function resume(){if(calm||timer||hoverCapable)return;timer=setInterval(tick,5200)}
+  function resume(){if(calm||timer)return;timer=setInterval(tick,5200)}
   function pause(){if(timer){clearInterval(timer);timer=null}}
-  if(!hoverCapable){setActive(0);resume()}
+  setActive(0);resume();
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(en){en.forEach(function(e){e.isIntersecting?resume():pause()})},{threshold:.25}).observe(tri);
   }
