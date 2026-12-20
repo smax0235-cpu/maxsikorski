@@ -792,7 +792,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     a.addEventListener("touchstart",function(){
       if(a.classList.contains("touched")){a.dataset.enter="1";return}
       tiles.forEach(function(t){t.classList.remove("touched");clearTimeout(t._ct)});
-      a.classList.add("touched");
+      a.classList.add("touched");setActive(i);
       a._ct=setTimeout(function(){a.classList.remove("touched")},4000);
     },{passive:true});
     a.addEventListener("click",function(ev){
