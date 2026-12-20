@@ -333,7 +333,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
   </section>
 
   <section class="flat-wrap" id="view-posters" tabindex="-1" aria-label="Posters" hidden>
-    <figure class="bw-hero"><video id="postersHero" autoplay muted loop playsinline style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000"></video></figure>
+    <figure class="bw-hero"><video id="postersHero" autoplay muted loop playsinline style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000" poster="img/posters-hero-poster.svg"></video></figure>
     <a class="bw-hero-cap" href="#posters" onclick="event.preventDefault();document.getElementById('postersGrid').scrollIntoView({behavior:'smooth'})"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></a>
     <div class="grid index-grid bw-index" id="postersGrid"></div>
   </section>
@@ -687,7 +687,7 @@ var POSTER_CATS={
   var loaded=false;
   window.loadPostersHero=function(){
     var v=$("postersHero");if(!v)return;
-    function start(){v.muted=true;v.defaultMuted=true;v.playsInline=true;if(!v.src)v.src=window.POSTERS_HERO;v.playbackRate=0.6;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}
+    function start(){v.muted=true;v.defaultMuted=true;v.playsInline=true;if(!v.src)v.src=window.POSTERS_HERO;v.playbackRate=0.45;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}
     if(window.POSTERS_HERO){start();return}
     if(loaded)return;loaded=true;
     var sc=document.createElement("script");sc.src="posters-hero.js?v=2";sc.onload=start;
