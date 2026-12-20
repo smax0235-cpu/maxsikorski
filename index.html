@@ -324,7 +324,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
   </section>
 
   <section class="flat-wrap" id="view-posters" tabindex="-1" aria-label="Posters" hidden>
-    <figure class="bw-hero"><video id="postersHero" autoplay muted loop playsinline style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000"></video></figure>
+    <figure class="home-graphics" id="postersGraphics" style="width:100%"></figure>
     <a class="bw-hero-cap" href="#posters" onclick="event.preventDefault();document.getElementById('postersGrid').scrollIntoView({behavior:'smooth'})"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></a>
     <div class="grid index-grid bw-index" id="postersGrid"></div>
   </section>
@@ -853,14 +853,13 @@ function addClip(el,cfg){
   }
 }
 /* film B&W wyłączony wraz z płaską siatką */
-/* test: grafiki zamiast filmu na Home */
+addClip($("startClip"),VIDEO_START);
+/* grafiki zamiast filmu w nagłówku Posters */
 (function(){
-  var box=$("startClip");
-  var f=document.createElement("figure");f.className="home-graphics";
+  var f=$("postersGraphics");if(!f)return;
   ["img/home-graphic-1.svg","img/home-graphic-2.svg"].forEach(function(src,i){
     var im=document.createElement("img");im.src=src;im.alt=i?"Silence of the Lambs":"Femme";if(i===0)im.className="on";f.appendChild(im);
   });
-  box.appendChild(f);
   var imgs=f.querySelectorAll("img"),cur=0;
   setInterval(function(){imgs[cur].classList.remove("on");cur=(cur+1)%imgs.length;imgs[cur].classList.add("on")},5200);
 })();
