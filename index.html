@@ -285,7 +285,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 
 /* animacja wejścia: pionowe czarno-białe zdjęcia na całą stronę */
 .intro-strip{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:2px;transition:opacity .5s ease,visibility .5s}
-.intro-strip img{height:42vh;width:auto;flex:0 1 auto;min-width:0;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
+.intro-strip img{height:42vh;width:auto;flex:0 1 auto;min-width:0;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .9s ease forwards}
 .intro-strip.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes introIn{to{opacity:1;transform:none}}
 @media (max-width:760px){
@@ -870,13 +870,13 @@ addClip($("startClip"),VIDEO_START);
 (function(){
   var strip=$("introStrip");if(!strip)return;
   var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
-  srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*90)+"ms";strip.appendChild(im)});
+  srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*480)+"ms";strip.appendChild(im)});
   var hidden=false;
   function hide(){if(hidden)return;hidden=true;strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
   var started=Date.now();
-  function hideSlow(){var wait=Math.max(0,2300-(Date.now()-started));setTimeout(hide,wait)}
+  function hideSlow(){var wait=Math.max(0,3900-(Date.now()-started));setTimeout(hide,wait)}
   if(document.readyState==="complete")hideSlow();else addEventListener("load",hideSlow);
-  setTimeout(hide,4200);
+  setTimeout(hide,6000);
   /* w tle dociągnij okładki działów, żeby foldery otwierały się z gotowymi zdjęciami */
   setTimeout(function(){["img/IMG_9768-Edit.jpg","img/portrait-5.svg","img/IMG_4802.jpg","img/sycylia-4468.jpg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
 })();
