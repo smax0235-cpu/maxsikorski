@@ -874,7 +874,7 @@ addClip($("startClip"),VIDEO_START);
   var hidden=false;
   function hide(){if(hidden)return;hidden=true;strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
   var started=Date.now();
-  function hideSlow(){var wait=Math.max(0,3900-(Date.now()-started));setTimeout(hide,wait)}
+  function hideSlow(){var wait=Math.max(0,3300-(Date.now()-started));setTimeout(hide,wait)}
   if(document.readyState==="complete")hideSlow();else addEventListener("load",hideSlow);
   setTimeout(hide,6000);
   /* w tle dociągnij okładki działów, żeby foldery otwierały się z gotowymi zdjęciami */
