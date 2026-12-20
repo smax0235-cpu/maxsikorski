@@ -287,6 +287,8 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .intro-strip{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:2px;transition:opacity .5s ease,visibility .5s}
 .intro-strip img{height:42vh;width:auto;flex:0 1 auto;min-width:0;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
 .intro-strip.done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-bar{position:absolute;left:50%;bottom:18vh;transform:translateX(-50%);width:min(420px,70vw);height:2px;background:rgba(43,39,40,.15);overflow:hidden}
+.intro-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s ease}
 @keyframes introIn{to{opacity:1;transform:none}}
 @media (max-width:760px){
   .intro-strip img{height:24vh}
@@ -869,11 +871,15 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
-  try{if(sessionStorage.getItem("introSeen")){strip.remove();return}sessionStorage.setItem("introSeen","1")}catch(e){}
   var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*90)+"ms";strip.appendChild(im)});
-  function hide(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
-  setTimeout(hide,1500);
+  var bar=document.createElement("div");bar.className="intro-bar";bar.innerHTML="<i></i>";strip.appendChild(bar);
+  var fill=bar.firstChild,loaded=0;
+  strip.querySelectorAll("img").forEach(function(im){function step(){loaded++;fill.style.width=Math.round(loaded/srcs.length*100)+"%"}if(im.complete)step();else{im.addEventListener("load",step);im.addEventListener("error",step)}});
+  var hidden=false;
+  function hide(){if(hidden)return;hidden=true;fill.style.width="100%";setTimeout(function(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)},180)}
+  if(document.readyState==="complete")setTimeout(hide,1200);else addEventListener("load",function(){setTimeout(hide,500)});
+  setTimeout(hide,2600);
 })();
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
