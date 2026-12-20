@@ -789,14 +789,15 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     a.querySelector(".tri-label").textContent=it[0]+" "+it[1];
     a.addEventListener("mouseenter",function(){setActive(i);pause()});
     a.addEventListener("mouseleave",resume);
-    a.addEventListener("touchstart",function(){tiles.forEach(function(t){t.classList.remove("touched")});a.classList.add("touched")},{passive:true});
+    a.addEventListener("touchstart",function(){
+      if(a.classList.contains("touched")){a.dataset.enter="1";return}
+      tiles.forEach(function(t){t.classList.remove("touched");clearTimeout(t._ct)});
+      a.classList.add("touched");
+      a._ct=setTimeout(function(){a.classList.remove("touched")},4000);
+    },{passive:true});
     a.addEventListener("click",function(ev){
-      if(!hoverCapable&&!a.classList.contains("touched")){
-        ev.preventDefault();
-        tiles.forEach(function(t){t.classList.remove("touched")});a.classList.add("touched");
-        setTimeout(function(){a.classList.remove("touched")},6000);
-        return;
-      }
+      if(!hoverCapable&&a.dataset.enter!=="1"){ev.preventDefault();return}
+      delete a.dataset.enter;
       if(calm)return;
       ev.preventDefault();pause();
       var fade=document.createElement("div");fade.className="tri-fade";document.body.appendChild(fade);
