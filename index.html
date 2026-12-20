@@ -167,10 +167,10 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .flat-empty{opacity:.5;grid-column:1 / -1}
 .bw-section{margin-top:80px}
 .triptych{display:flex;gap:4px;height:72vh;min-height:420px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:48px auto 0}
-.triptych a{flex:1 1 0;position:relative;overflow:hidden;background:#ddd;display:block;transition:flex 1.2s cubic-bezier(.22,1,.36,1)}
+.triptych a{flex:1 1 0;position:relative;overflow:hidden;background:#ddd;display:block;transition:flex 2.2s cubic-bezier(.25,.1,.25,1)}
 .triptych a.active{flex:2.2 1 0}
-.triptych img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12);transition:transform 3.2s ease,filter 1.2s ease;filter:grayscale(1) brightness(.85)}
-.triptych a.active img{transform:scale(1.02);filter:grayscale(0) brightness(1)}
+.triptych img{width:100%;height:100%;object-fit:cover;display:block;transition:filter 2.2s ease;filter:grayscale(1) brightness(.85)}
+.triptych a.active img{filter:grayscale(0) brightness(1)}
 .triptych .tri-label{position:absolute;left:14px;bottom:14px;color:#fff;font-size:18px;text-shadow:0 1px 8px rgba(0,0,0,.65);opacity:.75;transition:opacity .6s ease,transform .6s ease;transform:translateY(4px)}
 .triptych a.active .tri-label{opacity:1;transform:none;font-size:22px}
 @media (max-width:760px){.triptych{flex-direction:column;height:78svh;min-height:480px;margin-top:36px;width:100%}.triptych a{min-height:0}}
@@ -790,7 +790,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
   var cur=0,timer=null,calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   function setActive(i){cur=i;tiles.forEach(function(t,j){t.classList.toggle("active",j===i)})}
   function tick(){setActive((cur+1)%tiles.length)}
-  function resume(){if(calm||timer)return;timer=setInterval(tick,3000)}
+  function resume(){if(calm||timer)return;timer=setInterval(tick,5200)}
   function pause(){if(timer){clearInterval(timer);timer=null}}
   setActive(0);resume();
   if("IntersectionObserver" in window){
