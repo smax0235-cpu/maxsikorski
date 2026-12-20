@@ -305,6 +305,12 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
     <div class="grid index-grid bw-index" id="bwGrid"></div>
   </section>
 
+  <section class="flat-wrap" id="view-posters" tabindex="-1" aria-label="Posters" hidden>
+    <figure class="bw-hero"><video id="postersHero" autoplay muted loop playsinline style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000"></video></figure>
+    <a class="bw-hero-cap" href="#posters" onclick="event.preventDefault();document.getElementById('postersGrid').scrollIntoView({behavior:'smooth'})"><p class="balance">More than meets the eye.</p><span class="plus" aria-hidden="true"></span></a>
+    <div class="grid index-grid bw-index" id="postersGrid"></div>
+  </section>
+
   <div id="view-home" tabindex="-1" hidden>
   <section class="hero" id="hero">
     <img id="heroImg" alt="Yellow ship in a harbour">
@@ -630,15 +636,44 @@ if("requestIdleCallback" in window)requestIdleCallback(function(){
   BW_CATS.forEach(function(c){preloadThumbs(c.photos)});
 },{timeout:4000});
 
+
+var POSTER_TITLES=["Saltburn","Przybieżeli","Ziemia obiecana","Pokot","Polish Jazz","Fest 2023","Cząstki kobiety","Chłodna głowa","All Saints Dance in Heaven","Zaopiekuj się mną","Tour de France","Chciałbym umrzeć z miłości","No Words","Wojna żeńsko-męska","1984","Dune","High Heels","Solitude Means Nothing","Self Pleasure","Metal Madonna","The Bear","War","Polish Jazz II","Astanza","New Hope","The Shining","BMW E30","I Have No Idea","Live Your Life","Moon Machine","Punk","Rat Things","Two Faces","David Bowie","Black Adam","Trójkąt miłości","Porn Society","Solidarność","Warsaw","Bacteria","Okay","Faces","Usefulness of Inanimate Things","Disco City","Nice Cock"];
+var POSTER_CATS={
+ "Vintage":{num:1,slug:"vintage",cover:5,desc:"Polish school spirit — grain, hard light and bold typography.",list:[1,2,3,4,5,6,7,8,9,10,11,14,15,23,34,36,38,39]},
+ "Modern":{num:2,slug:"modern",cover:16,desc:"Contemporary film and pop posters.",list:[12,13,16,17,18,19,20,21,25,26,27,28,29,30,32,33,35,45]},
+ "Experimental":{num:3,slug:"experimental",cover:42,desc:"Abstraction, glitch and pure form.",list:[22,24,31,37,40,41,42,43,44]}
+};
+/* karty kategorii Posters */
+(function(){
+  var g=$("postersGrid");if(!g)return;
+  Object.keys(POSTER_CATS).forEach(function(name){
+    var pc=POSTER_CATS[name];
+    var a=document.createElement("a");a.className="series-card";a.href="#posters/"+pc.slug;
+    a.innerHTML='<span class="img"><img alt="" loading="eager" decoding="async"></span><span class="meta"><span class="t"></span><span class="d"></span></span>';
+    a.querySelector(".t").textContent=name;
+    a.querySelector(".d").textContent="Poster design · "+pc.list.length+" posters";
+    var im=a.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=thumbSrc("img/poster-"+pc.cover+".svg",1200);im.alt=name;
+    g.appendChild(a);
+  });
+  /* film nagłówkowy ładowany dopiero przy wejściu w Posters */
+  var loaded=false;
+  window.loadPostersHero=function(){
+    if(loaded)return;loaded=true;
+    var sc=document.createElement("script");sc.src="posters-hero.js";
+    sc.onload=function(){var v=$("postersHero");v.src=window.POSTERS_HERO;v.play&&v.play().catch(function(){})};
+    document.head.appendChild(sc);
+  };
+})();
+
 /* widok jednej serii: nagłówek + wszystkie zdjęcia, lightbox tylko w obrębie serii */
 function buildSeries(name){
   var cat=BW_CATS.filter(function(c){return c.name===name})[0];
   var items,meta;
-  if(name==="Posters"){
-    var titles=["Saltburn","Przybieżeli","Ziemia obiecana","Pokot","Polish Jazz","Fest 2023","Cząstki kobiety","Chłodna głowa","All Saints Dance in Heaven","Zaopiekuj się mną","Tour de France","Chciałbym umrzeć z miłości","No Words","Wojna żeńsko-męska","1984","Dune","High Heels","Solitude Means Nothing","Self Pleasure","Metal Madonna","The Bear","War","Polish Jazz II","Astanza","New Hope","The Shining","BMW E30","I Have No Idea","Live Your Life","Moon Machine","Punk","Rat Things","Two Faces","David Bowie","Black Adam","Trójkąt miłości","Porn Society","Solidarność","Warsaw","Bacteria","Okay","Faces","Usefulness of Inanimate Things","Disco City","Nice Cock"];
-    items=titles.map(function(t,k){return {s:"Posters",t:t,src:"img/poster-"+(k+1)+".svg",num:"1."+(k+1)}});
-    meta={kind:"Poster design",desc:"Film posters — grain, hard light and bold typography."};
-    var bp=document.querySelector(".series-head .back");bp.href="#start";bp.textContent="← Home";
+  if(POSTER_CATS[name]){
+    var pc=POSTER_CATS[name];
+    items=pc.list.map(function(n,k){return {s:name,t:POSTER_TITLES[n-1],src:"img/poster-"+n+".svg",num:(pc.num)+"."+(k+1)}});
+    meta={kind:"Poster design",desc:pc.desc};
+    var bp=document.querySelector(".series-head .back");bp.href="#posters";bp.textContent="← Posters";
   }else
   if(cat){
     var ci=BW_CATS.indexOf(cat);
@@ -781,13 +816,14 @@ function setOn(href){navLinks.forEach(function(a){var on=a.getAttribute("href")=
 function watch(id,href){new IntersectionObserver(function(en){if(en[0].isIntersecting)setOn(href)},{rootMargin:"-45% 0px -50% 0px"}).observe($(id))}
 watch("view-start","#start");watch("view-bw","#bw");watch("color","#color");watch("about","#about");watch("contact","#contact");
 
-var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")],series:[$("view-series")]};
-var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski",series:"Color – Max.Sikorski"};
+var views={start:[$("view-start")],bw:[$("view-bw")],home:[$("view-home")],series:[$("view-series")],posters:[$("view-posters")]};
+var titles={start:"Max.Sikorski",bw:"B&W – Max.Sikorski",home:"Color – Max.Sikorski",series:"Color – Max.Sikorski",posters:"Posters – Max.Sikorski"};
 function route(){
   var h=location.hash.slice(1),v,seriesName=null;
   if(h.indexOf("color/")===0&&seriesBySlug[h.slice(6)]){v="series";seriesName=seriesBySlug[h.slice(6)]}
   else if(h.indexOf("bw/")===0&&BW_CATS.some(function(c){return c.slug===h.slice(3)})){v="series";seriesName=BW_CATS.filter(function(c){return c.slug===h.slice(3)})[0].name}
-  else if(h==="posters"){v="series";seriesName="Posters"}
+  else if(h.indexOf("posters/")===0){var pc2=Object.keys(POSTER_CATS).filter(function(k){return POSTER_CATS[k].slug===h.slice(8)})[0];if(pc2){v="series";seriesName=pc2}else v="posters"}
+  else if(h==="posters")v="posters";
   else if(h==="bw")v="bw";
   else if(h==="color"||h==="prace")v="home"; /* #prace = stary link, działa dalej */
   else if((h==="about"||h==="contact"||h==="o-mnie"||h==="kontakt")&&curView&&curView!=="series")v=curView;
@@ -795,11 +831,11 @@ function route(){
   var same=(v===curView);
   var first=curView===null;
   if(v==="series")buildSeries(seriesName);
-  [$("view-start"),$("view-bw"),$("view-home"),$("view-series")].forEach(function(el){el.hidden=true});
+  [$("view-start"),$("view-bw"),$("view-home"),$("view-series"),$("view-posters")].forEach(function(el){el.hidden=true});
   views[v].forEach(function(el){el.hidden=false});
   $("about").hidden=(v==="series");$("contact").hidden=(v==="series");
-  curView=v;document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":"Color")+" – Max.Sikorski":titles[v]);tone();
-  setOn(v==="home"?"#color":v==="series"?(h==="posters"?"#posters":h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
+  curView=v;if(v==="posters"&&window.loadPostersHero)loadPostersHero();document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":"Color")+" – Max.Sikorski":titles[v]);tone();
+  setOn(v==="home"?"#color":v==="series"?(h.indexOf("posters/")===0?"#posters":h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
   if(h==="about"||h==="o-mnie"||h==="contact"||h==="kontakt"){
     var target=$(h==="about"||h==="o-mnie"?"about":"contact");
     requestAnimationFrame(function(){target.scrollIntoView({behavior:"instant",block:"start"})});
