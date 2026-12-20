@@ -287,8 +287,8 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .intro-strip{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;align-items:center;justify-content:center;gap:2px;transition:opacity .5s ease,visibility .5s}
 .intro-strip img{height:42vh;width:auto;flex:0 1 auto;min-width:0;object-fit:contain;filter:grayscale(1);opacity:0;transform:translateY(24px);animation:introIn .55s ease forwards}
 .intro-strip.done{opacity:0;visibility:hidden;pointer-events:none}
-.intro-bar{position:absolute;left:50%;bottom:18vh;transform:translateX(-50%);width:min(420px,70vw);height:2px;background:rgba(43,39,40,.15);overflow:hidden}
-.intro-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s ease}
+.intro-bar{position:absolute;left:50%;top:calc(50% + 24vh);transform:translateX(-50%);width:min(300px,56vw);height:2px;background:rgba(43,39,40,.15);overflow:hidden}
+.intro-bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .9s ease}
 @keyframes introIn{to{opacity:1;transform:none}}
 @media (max-width:760px){
   .intro-strip img{height:24vh}
@@ -878,8 +878,12 @@ addClip($("startClip"),VIDEO_START);
   strip.querySelectorAll("img").forEach(function(im){function step(){loaded++;fill.style.width=Math.round(loaded/srcs.length*100)+"%"}if(im.complete)step();else{im.addEventListener("load",step);im.addEventListener("error",step)}});
   var hidden=false;
   function hide(){if(hidden)return;hidden=true;fill.style.width="100%";setTimeout(function(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)},180)}
-  if(document.readyState==="complete")setTimeout(hide,1200);else addEventListener("load",function(){setTimeout(hide,500)});
-  setTimeout(hide,2600);
+  var started=Date.now();
+  function hideSlow(){var wait=Math.max(0,2300-(Date.now()-started));setTimeout(hide,wait)}
+  if(document.readyState==="complete")hideSlow();else addEventListener("load",hideSlow);
+  setTimeout(hide,4200);
+  /* w tle dociągnij okładki działów, żeby foldery otwierały się z gotowymi zdjęciami */
+  setTimeout(function(){["img/IMG_9768-Edit.jpg","img/portrait-5.svg","img/IMG_4802.jpg","img/sycylia-4468.jpg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
 })();
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
