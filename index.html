@@ -868,7 +868,7 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
-  try{if(localStorage.getItem("introSeen")){strip.remove();return}localStorage.setItem("introSeen","1")}catch(e){}
+  try{if(sessionStorage.getItem("introSeen")){strip.remove();return}sessionStorage.setItem("introSeen","1")}catch(e){}
   var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*90)+"ms";strip.appendChild(im)});
   function hide(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
