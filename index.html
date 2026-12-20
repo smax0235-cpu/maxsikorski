@@ -992,7 +992,7 @@ setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i
 var timer=null;
 function cancel(){if(timer){clearTimeout(timer);timer=null}}
 addEventListener("wheel",cancel,{passive:true});addEventListener("touchmove",cancel,{passive:true});
-function arm(){cancel();if(location.hash==="#bw"&&matchMedia("(min-width:761px)").matches){timer=setTimeout(function(){document.getElementById("bwGrid").scrollIntoView({behavior:"smooth"})},2500)}}
+function arm(){cancel();if(!matchMedia("(min-width:761px)").matches)return;var map={"#bw":"bwGrid","#color":"grid","#posters":"postersGrid"};var id=map[location.hash];if(id){timer=setTimeout(function(){var g=document.getElementById(id);var cap=g.previousElementSibling;window.scrollTo({top:(cap?cap.offsetTop:g.offsetTop)-70,behavior:"smooth"})},2500)}}
 addEventListener("hashchange",arm);arm();
 })();
 </script>
