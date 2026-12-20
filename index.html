@@ -660,7 +660,7 @@ var POSTER_CATS={
   window.loadPostersHero=function(){
     if(loaded)return;loaded=true;
     var sc=document.createElement("script");sc.src="posters-hero.js";
-    sc.onload=function(){var v=$("postersHero");v.src=window.POSTERS_HERO;v.play&&v.play().catch(function(){})};
+    sc.onload=function(){var v=$("postersHero");v.src=window.POSTERS_HERO;v.playbackRate=0.6;v.play&&v.play().catch(function(){})};
     document.head.appendChild(sc);
   };
 })();
