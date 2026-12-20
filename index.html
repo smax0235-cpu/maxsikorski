@@ -899,6 +899,21 @@ function route(){
   }
 }
 addEventListener("hashchange",route);route();
+/* białe przenikanie przy kliknięciu każdego kafelka */
+document.addEventListener("click",function(ev){
+  var a=ev.target.closest&&ev.target.closest(".series-card");
+  if(!a)return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  ev.preventDefault();
+  var href=a.getAttribute("href");
+  var fade=document.createElement("div");fade.className="tri-fade";document.body.appendChild(fade);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){fade.style.opacity="1"})});
+  setTimeout(function(){
+    location.hash=href;window.scrollTo(0,0);
+    fade.style.opacity="0";
+    setTimeout(function(){fade.remove()},750);
+  },720);
+});
 $("toTop").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})});
 
 /* mobile menu */
