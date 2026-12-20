@@ -676,9 +676,11 @@ var POSTER_CATS={
   /* film nagłówkowy ładowany dopiero przy wejściu w Posters */
   var loaded=false;
   window.loadPostersHero=function(){
+    var v=$("postersHero");if(!v)return;
+    function start(){v.muted=true;v.defaultMuted=true;v.playsInline=true;if(!v.src)v.src=window.POSTERS_HERO;v.playbackRate=0.6;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}
+    if(window.POSTERS_HERO){start();return}
     if(loaded)return;loaded=true;
-    var sc=document.createElement("script");sc.src="posters-hero.js";
-    sc.onload=function(){var v=$("postersHero");v.src=window.POSTERS_HERO;v.playbackRate=0.6;v.play&&v.play().catch(function(){})};
+    var sc=document.createElement("script");sc.src="posters-hero.js?v=2";sc.onload=start;
     document.head.appendChild(sc);
   };
 })();
