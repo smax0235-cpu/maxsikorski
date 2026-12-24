@@ -511,8 +511,6 @@ var PHOTOS = [
    Plakaty: pliki WB_*.jpg wrzucaj prosto do img/ (nazwy muszą być identyczne, wielkość liter też).
    Zdjęcia na obu podstronach są pokazywane w pełnych proporcjach pliku, bez przycinania. */
 var BW = [
-  {src:"img/_MG_0980.jpg"},
-  {src:"img/_MG_3714.jpg"},
   {src:"img/IMG_0965.jpg"},
   {src:"img/lisbon-color-queue.svg"},
   {src:"img/lisbon-color-escalator.svg"},
@@ -742,7 +740,7 @@ function buildSeries(name){
     b.setAttribute("aria-label",p.t+" – "+p.s);
     b.innerHTML='<span class="sm"></span><span class="img"><img alt="" loading="eager" decoding="async" fetchpriority="low"></span>';
     b.firstChild.textContent=p.num;
-    var im=b.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=thumbSrc(p.src,520);im.alt=p.t;
+    var im=b.querySelector("img");im.onload=function(){im.classList.add("ok")};im.src=thumbSrc(p.src,520);im.alt=p.t;if(POSTER_CATS[name])im.style.objectPosition="50% 0%";
     b.addEventListener("click",function(){open(items,items.indexOf(p))});
     g.appendChild(b);
   });
@@ -927,14 +925,16 @@ function route(){
   views[v].forEach(function(el){el.hidden=false});
   $("about").hidden=(v==="series");$("contact").hidden=(v==="series");
   curView=v;if(v==="posters"&&window.loadPostersHero)loadPostersHero();document.title=(v==="series"?seriesName+" – "+(h.indexOf("bw/")===0?"B&W":h.indexOf("posters/")===0?"Posters":"Color")+" – Max.Sikorski":titles[v]);tone();
-  setOn(v==="home"?"#color":v==="series"?(h.indexOf("posters/")===0?"#posters":h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
+  setOn(h==="about"||h==="o-mnie"?"#about":h==="contact"||h==="kontakt"?"#contact":v==="home"?"#color":v==="series"?(h.indexOf("posters/")===0?"#posters":h.indexOf("bw/")===0?"#bw":"#color"):"#"+v);
   if(h==="about"||h==="o-mnie"||h==="contact"||h==="kontakt"){
     var target=$(h==="about"||h==="o-mnie"?"about":"contact");
     requestAnimationFrame(function(){target.scrollIntoView({behavior:"instant",block:"start"})});
   }else if(!first&&!same){
     window.scrollTo({top:0,behavior:"instant"});
     views[v][0].focus({preventScroll:true});
-  }else if(!first&&same&&(h==="start"||h==="bw"||h==="color"||h.indexOf("color/")===0)){
+  }else if(!first&&same&&h.indexOf("/")>-1){
+    window.scrollTo({top:0,behavior:"instant"});
+  }else if(!first&&same&&(h==="start"||h==="bw"||h==="color")){
     window.scrollTo({top:0,behavior:"smooth"});
   }
 }
