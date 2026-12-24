@@ -683,9 +683,9 @@ if("requestIdleCallback" in window)requestIdleCallback(function(){
 },{timeout:4000});
 
 
-var POSTER_TITLES=["Saltburn","Przybieżeli","Ziemia obiecana","Pokot","Polish Jazz","Fest 2023","Cząstki kobiety","Chłodna głowa","All Saints Dance in Heaven","Zaopiekuj się mną","Tour de France","Chciałbym umrzeć z miłości","No Words","Wojna żeńsko-męska","1984","Dune","High Heels","Solitude Means Nothing","Self Pleasure","Metal Madonna","The Bear","War","Polish Jazz II","Astanza","New Hope","The Shining","BMW E30","I Have No Idea","Live Your Life","Moon Machine","Punk","Rat Things","Two Faces","David Bowie","Black Adam","Trójkąt miłości","Porn Society","Solidarność","Warsaw","Bacteria","Okay","Faces","Usefulness of Inanimate Things","Disco City","Nice Cock","Femme","Silence of the Lambs","New Hope II","Polski Design Jest Okej","Polski Design Jest Okej II","Polski Design Jest Okej III","Polski Design Jest Okej IV","Woman with Rays","Nie pozwolę odejść","Otwórz się na życie","Path to Nowhere","Imba z Pazurem","OFF Fest","OFF Fest II","OFF Fest III","Efekt Motyla","Chwile Ulotne","Recital Dyplomowy","Suspiria","Love Triangle","Wspomnienia palą mnie jak słońce","Stars of Europe","Baśka","Astanza II","Santa Maria","Misiaczek","Kendrick Lamar","Post Malone","Mac Miller","Lil Uzi Vert"];
+var POSTER_TITLES=["Saltburn","Przybieżeli","Ziemia obiecana","Pokot","Polish Jazz","Fest 2023","Cząstki kobiety","Chłodna głowa","All Saints Dance in Heaven","Zaopiekuj się mną","Tour de France","Chciałbym umrzeć z miłości","No Words","Wojna żeńsko-męska","1984","Dune","High Heels","Solitude Means Nothing","Self Pleasure","Metal Madonna","The Bear","War","Polish Jazz II","Astanza","New Hope","The Shining","BMW E30","I Have No Idea","Live Your Life","Moon Machine","Punk","Rat Things","Two Faces","David Bowie","Black Adam","Trójkąt miłości","Porn Society","Solidarność","Warsaw","Bacteria","Okay","Faces","Usefulness of Inanimate Things","Disco City","Nice Cock","Femme","Silence of the Lambs","New Hope II","Polski Design Jest Okej","Polski Design Jest Okej II","Polski Design Jest Okej III","Polski Design Jest Okej IV","Woman with Rays","Nie pozwolę odejść","Otwórz się na życie","Path to Nowhere","Imba z Pazurem","OFF Fest","OFF Fest II","OFF Fest III","Efekt Motyla","Chwile Ulotne","Recital Dyplomowy","Suspiria","Love Triangle","Wspomnienia palą mnie jak słońce","Stars of Europe","Baśka","Astanza II","Santa Maria","Misiaczek","Kendrick Lamar","Post Malone","Mac Miller","Lil Uzi Vert","Polish Jazz Animated"];
 var POSTER_CATS={
- "Vintage":{num:1,slug:"vintage",cover:6,desc:"Polish school spirit — grain, hard light and bold typography.",list:[1,2,3,4,5,6,7,8,9,10,11,14,15,23,26,38,39,61,62,63,64]},
+ "Vintage":{num:1,slug:"vintage",cover:6,desc:"Polish school spirit — grain, hard light and bold typography.",list:[1,2,3,4,5,6,7,8,9,10,11,14,15,23,26,38,39,61,62,63,64,76]},
  "Modern":{num:2,slug:"modern",cover:17,desc:"Contemporary film and pop posters.",list:[12,13,16,17,18,19,20,21,25,27,28,29,30,32,33,34,35,36,45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,65,66,67,68,71,72,73,74,75]},
  "Experimental":{num:3,slug:"experimental",cover:44,desc:"Abstraction, glitch and pure form.",list:[22,24,31,37,40,41,42,43,44,46,69,70]}
 };
@@ -719,7 +719,7 @@ function buildSeries(name){
   var items,meta;
   if(POSTER_CATS[name]){
     var pc=POSTER_CATS[name];
-    items=pc.list.map(function(n,k){return {s:name,t:POSTER_TITLES[n-1],src:"img/poster-"+n+".svg",num:(pc.num)+"."+(k+1)}});
+    items=pc.list.map(function(n,k){return {s:name,t:POSTER_TITLES[n-1],src:"img/poster-"+n+".svg",video:n===76,num:(pc.num)+"."+(k+1)}});
     meta={kind:"Poster design",desc:pc.desc};
     var bp=document.querySelector(".series-head .back");bp.href="#posters";bp.textContent="← Posters";
   }else
@@ -964,7 +964,19 @@ ov.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function
 
 /* lightbox */
 function show(){
-  var p=list[cur],i=document.createElement("img");
+  var p=list[cur];
+  if(p.video){
+    var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.poster=p.src;v.setAttribute("aria-label",p.t+" – "+p.s);
+    v.style.maxWidth="100%";v.style.maxHeight="100%";v.style.objectFit="contain";
+    function startV(){if(window.POLISH_JAZZ_VIDEO){v.src=window.POLISH_JAZZ_VIDEO;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}else{var sc=document.createElement("script");sc.src="polish-jazz-video.js?v=1";sc.onload=startV;document.head.appendChild(sc)}}
+    startV();
+    var l=document.createElement("span"),r=document.createElement("span");l.className="zone l";r.className="zone r";
+    l.onclick=function(){step(-1)};r.onclick=function(){step(1)};
+    stage.replaceChildren(v,l,r);
+    $("lbNum").textContent=p.num;$("lbTitle").textContent=p.t||"";$("lbSeries").textContent=p.s;
+    return;
+  }
+  var i=document.createElement("img");
   i.alt=p.alt||(p.t+" – "+p.s);
   i.onload=function(){i.classList.add("ok")};
   i.src=p.src;if(i.complete)i.classList.add("ok");
