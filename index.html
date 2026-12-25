@@ -422,7 +422,7 @@ var HERO_SRC = "img/sicily-tattoo.svg"; // zdjęcie tylko w tle na górze strony
 var SEED = 2026, JITTER = 1;
 var SHOW_MISSING = false; // false = wersja publiczna: brakujące pliki są ukrywane przed odwiedzającymi; true = tryb sprawdzania, pokazuje ścieżki brakujących plików
 var SERIES = {
-  "Catania":  {cover:"img/sycylia-4468.jpg", coverPos:"50% 50%", kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
+  "Catania":  {cover:"img/catania-scooter.svg", coverPos:"50% 50%", kind:"Street photography", desc:"Fish market, umbrellas and rooftops. A Sicilian city in sharp southern light."},
   "Sicily": {cover:"img/sycylia-4956.jpg", coverPos:"50% 55%", kind:"Travel photography", desc:"Streets, coastline and everyday moments on the island."},
   "Sardinia and Genoa": {cover:"img/SardyniaGenova-2048.jpg", coverPos:"50% 60%", kind:"Street photography", desc:"Genoese alleys, a ferry at sea and Sardinian beaches. Hard sun, strong colour and people on the move."},
   "Spain": {cover:"img/spain-3.svg", kind:"Travel photography", desc:"Menorca, Malaga and Alicante. Fishing boats, white towns, crowded beaches and castles over the sea."},
@@ -436,9 +436,9 @@ var SERIES = {
 var PHOTOS = [
   {s:"Catania",  t:"Under the red umbrellas", src:"img/IMG_3718.jpg"},
   {s:"Catania",  t:"Fishmonger and swordfish", src:"img/IMG_3719.jpg"},
-  {s:"Catania",  t:"Market rooftops", src:"img/WB_MG_37211.jpg"},
-  {s:"Catania", t:"By the gate", src:"img/sycylia-4468.jpg"},
-  {s:"Catania",  t:"Cat behind bars", src:"img/WB_IMG_3691.jpg"},
+  {s:"Catania",  t:"Market rooftops", src:"img/catania-tents.svg"},
+  {s:"Catania", t:"By the gate", src:"img/catania-scooter.svg"},
+  {s:"Catania",  t:"Cat behind bars", src:"img/catania-cat.svg"},
   {s:"Sicily", t:"Looking over the bay", src:"img/sicily-tattoo.svg"},
   {s:"Sicily", t:"City above the water", src:"img/sicily-beach.svg"},
   {s:"Sicily", t:"View through an arch", src:"img/sicily-arch.svg"},
@@ -907,7 +907,7 @@ addClip($("startClip"),VIDEO_START);
   if(document.readyState==="complete")hideSlow();else addEventListener("load",hideSlow);
   setTimeout(hide,6000);
   /* w tle dociągnij okładki działów, żeby foldery otwierały się z gotowymi zdjęciami */
-  setTimeout(function(){["img/IMG_9768-Edit.jpg","img/portrait-5.svg","img/IMG_9603.jpg","img/sycylia-4468.jpg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
+  setTimeout(function(){["img/IMG_9768-Edit.jpg","img/portrait-5.svg","img/IMG_9603.jpg","img/catania-scooter.svg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
 })();
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
