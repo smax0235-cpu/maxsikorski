@@ -429,7 +429,7 @@ var SERIES = {
   "Lisbon": {cover:"img/IMG_1040.jpg", kind:"Street photography", desc:"Tram 28, the steep stairs of Alfama and pink walls. Warm light and everyday scenes of the city."},
   "Paris": {cover:"img/Paryz-4368.jpg", coverPos:"50% 55%", kind:"Street photography", desc:"Montmartre, the Tuileries gardens and bridges over the Seine. Summer light, film grain and people in motion."},
   "Greece": {cover:"img/Grecja-7295.jpg", kind:"Travel photography", desc:"Horses, boats and wrecks by the water. The Greek coast in bright southern light, without the postcard rush."},
-  "London": {cover:"img/WB_IMG_5135.jpg", coverPos:"50% 50%", kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
+  "London": {cover:"img/london-fish.svg", coverPos:"50% 50%", kind:"Street photography", desc:"Tower Bridge, red buses and crowds on the streets. London in colour, from the river to the Underground."},
   "Etna": {cover:"img/etna-fog.svg", coverPos:"50% 60%", kind:"Travel photography", desc:"Black volcanic ground, fog and smoke over the crater. People who almost disappear at this scale."},
 
 };
@@ -474,11 +474,11 @@ var PHOTOS = [
   {s:"Greece", t:"Boat", src:"img/Grecja-7435.jpg"},
   {s:"Greece", t:"Wreck", src:"img/Grecja-7500.jpg"},
   {s:"Greece", t:"Sailboat", src:"img/Grecja-7511.jpg"},
-  {s:"London", t:"Passer-by", src:"img/WB_IMG_5135.jpg"},
-  {s:"London", t:"Red bus", src:"img/WB_IMG_5176.jpg"},
-  {s:"London", t:"Railing by the river", src:"img/WB_IMG_5027.jpg"},
-  {s:"London", t:"The Shard between buildings", src:"img/WB_IMG_5011.jpg"},
-  {s:"London", t:"Feeding the birds", src:"img/WB_IMG_5233.jpg"},
+  {s:"London", t:"Passer-by", src:"img/london-fish.svg"},
+  {s:"London", t:"Red bus", src:"img/london-bus.svg"},
+  {s:"London", t:"Railing by the river", src:"img/london-railing.svg"},
+  {s:"London", t:"The Shard between buildings", src:"img/london-shard.svg"},
+  {s:"London", t:"Feeding the birds", src:"img/london-birds.svg"},
   {s:"London", t:"Flower stand", src:"img/london-new-3.svg"},
   {s:"London", t:"Gull on a statue", src:"img/london-new-1.svg"},
   {s:"London", t:"Patta coat", src:"img/london-new-2.svg"},
@@ -822,7 +822,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
   var box=$("startSections");
   var items=[
     ["01","B&W","#bw","img/IMG_5074.jpg"],
-    ["02","Color","#color","img/WB_IMG_5135.jpg"],
+    ["02","Color","#color","img/london-fish.svg"],
     ["03","Posters","#posters","img/poster-6.svg"]];
   var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tri=document.createElement("div");tri.className="triptych";
