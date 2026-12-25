@@ -839,11 +839,11 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
     var im=a.querySelector("img");im.src=thumbSrc(it[3],1000);im.alt=it[1];
     a.querySelector(".tri-label").textContent=it[0]+" "+it[1];
     a.addEventListener("mouseenter",function(){setActive(i);pause()});
-    a.addEventListener("mouseleave",resume);
+    a.addEventListener("mouseleave",function(){hold(4000)});
     a.addEventListener("touchstart",function(){
       if(a.classList.contains("touched")){a.dataset.enter="1";return}
       tiles.forEach(function(t){t.classList.remove("touched");clearTimeout(t._ct)});
-      a.classList.add("touched");setActive(i);
+      a.classList.add("touched");setActive(i);pause();hold(9000);
       a._ct=setTimeout(function(){a.classList.remove("touched")},4000);
     },{passive:true});
     a.addEventListener("click",function(ev){
@@ -868,6 +868,7 @@ function buildFlat(el,items,label,ar,fit,bg,scatter,startAt,numPrefix,keepMissin
   function tick(){setActive((cur+1)%tiles.length)}
   function resume(){if(calm||timer)return;timer=setInterval(tick,5200)}
   function pause(){if(timer){clearInterval(timer);timer=null}}
+  var holdT=null;function hold(ms){pause();clearTimeout(holdT);holdT=setTimeout(resume,ms)}
   setActive(0);resume();
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(en){en.forEach(function(e){e.isIntersecting?resume():pause()})},{threshold:.25}).observe(tri);
