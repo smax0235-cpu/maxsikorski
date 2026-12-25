@@ -10,9 +10,9 @@
 <meta property="og:title" content="Max Sikorski — Photography & Poster Design">
 <meta property="og:description" content="Street photography, portraits, travel series and poster design by Maksymilian Sikorski, Poland.">
 <meta property="og:url" content="https://maxsikorski.pl/">
-<meta property="og:image" content="https://maxsikorski.pl/img/IMG_3266.jpg">
+<meta property="og:image" content="https://maxsikorski.pl/img/opt-img-3266.svg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Maksymilian Sikorski","alternateName":"Max Sikorski","url":"https://maxsikorski.pl/","image":"https://maxsikorski.pl/img/IMG_3266.jpg","jobTitle":"Street photographer and poster designer","address":{"@type":"PostalAddress","addressCountry":"PL"},"sameAs":["https://www.instagram.com/max_sikorski/","https://www.instagram.com/ast.anza/"]}
+{"@context":"https://schema.org","@type":"Person","name":"Maksymilian Sikorski","alternateName":"Max Sikorski","url":"https://maxsikorski.pl/","image":"https://maxsikorski.pl/img/opt-img-3266.svg","jobTitle":"Street photographer and poster designer","address":{"@type":"PostalAddress","addressCountry":"PL"},"sameAs":["https://www.instagram.com/max_sikorski/","https://www.instagram.com/ast.anza/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://images.weserv.nl">
@@ -373,7 +373,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
 
   <section class="block about" id="about">
     <p class="label up">About</p>
-    <figure class="portrait"><span><img src="img/IMG_3266.jpg" alt="Max Sikorski" loading="eager" decoding="async" fetchpriority="low" onload="this.parentNode.style.setProperty('--ar',this.naturalWidth+'/'+this.naturalHeight)"></span></figure>
+    <figure class="portrait"><span><img src="img/opt-img-3266.svg" alt="Max Sikorski" loading="eager" decoding="async" fetchpriority="low" onload="this.parentNode.style.setProperty('--ar',this.naturalWidth+'/'+this.naturalHeight)"></span></figure>
     <div class="body">
       <p class="big">I shoot street and travel photography, mostly in black and white, with a cinematic, character-driven feel. I'm fascinated by solitary figures dwarfed by monumental spaces and by the quiet drama of everyday scenes. I look for light, geometry and human presence that turn a passing moment into something lasting. I'm also trying my hand at portrait photography, drawn to sessions with a strong sense of character and atmosphere, from retro-inspired themes to raw, gritty series. Alongside photography, I design posters for films and events, and I've sold my work to customers across Europe.</p>
       <dl class="gear">
@@ -414,7 +414,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
    2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
-var HERO_SRC = "img/IMG_1605.jpg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
+var HERO_SRC = "img/opt-img-1605.svg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
 /* LOSOWOŚĆ UKŁADU na podstronach B&W i Plakaty (strona główna "Prace" jest równo w rzędach):
    SEED = liczba   -> układ jest za każdym razem taki sam (zmień liczbę, żeby dostać inny układ)
    SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
@@ -436,7 +436,7 @@ var SERIES = {
 };
 var PHOTOS = [
   {s:"Catania",  t:"Under the red umbrellas", src:"img/IMG_3718.jpg"},
-  {s:"Catania",  t:"Fishmonger and swordfish", src:"img/IMG_3719.jpg"},
+  {s:"Catania",  t:"Fishmonger and swordfish", src:"img/opt-img-3719.svg"},
   {s:"Catania",  t:"Market rooftops", src:"img/catania-tents.svg"},
   {s:"Catania", t:"By the gate", src:"img/catania-scooter.svg"},
   {s:"Catania",  t:"Cat behind bars", src:"img/catania-cat.svg"},
@@ -448,12 +448,12 @@ var PHOTOS = [
   {s:"Sicily", t:"Woman on the rocks", src:"img/sicily-rock.svg"},
   {s:"Sicily", t:"Coast from above", src:"img/sicily-coast.svg"},
   {s:"Sicily", t:"Runner under the pine", src:"img/sicily-runner.svg"},
-  {s:"Sardinia and Genoa", t:"Alley in Genoa", src:"img/SardyniaGenova-0217.jpg"},
+  {s:"Sardinia and Genoa", t:"Alley in Genoa", src:"img/opt-sardyniagenova-0217.svg"},
   {s:"Sardinia and Genoa", t:"Father and son on the quay", src:"img/SardyniaGenova-0287.jpg"},
-  {s:"Sardinia and Genoa", t:"On the ferry stern", src:"img/SardyniaGenova-1972.jpg"},
+  {s:"Sardinia and Genoa", t:"On the ferry stern", src:"img/opt-sardyniagenova-1972.svg"},
   {s:"Sardinia and Genoa", t:"Romanesque portal", src:"img/SardyniaGenova-1980.jpg"},
   {s:"Sardinia and Genoa", t:"Girl on the beach", src:"img/SardyniaGenova-2048.jpg"},
-  {s:"Lisbon", t:"Inside the tram", src:"img/IMGG_0980.jpg"},
+  {s:"Lisbon", t:"Inside the tram", src:"img/opt-imgg-0980.svg"},
   {s:"Lisbon", t:"Queue at the stop", src:"img/lisbon-color-queue.svg"},
   {s:"Lisbon", t:"Dog in the window", src:"img/IMG_1040.jpg"},
   {s:"Lisbon", t:"Escalator", src:"img/lisbon-color-escalator.svg"},
@@ -530,66 +530,66 @@ var PHOTOS = [
    Plakaty: pliki WB_*.jpg wrzucaj prosto do img/ (nazwy muszą być identyczne, wielkość liter też).
    Zdjęcia na obu podstronach są pokazywane w pełnych proporcjach pliku, bez przycinania. */
 var BW = [
-  {src:"img/IMG_0965.jpg"},
+  {src:"img/opt-img-0965.svg"},
   {src:"img/lisbon-color-queue.svg"},
   {src:"img/lisbon-color-escalator.svg"},
-  {src:"img/IMG_1086.jpg"},
-  {src:"img/IMG_1094.jpg"},
-  {src:"img/IMG_1121.jpg"},
+  {src:"img/opt-img-1086.svg"},
+  {src:"img/opt-img-1094.svg"},
+  {src:"img/opt-img-1121.svg"},
   {src:"img/lisbon-color-tuktuk.svg"},
-  {src:"img/IMG_1194.jpg"},
-  {src:"img/IMG_1232.jpg"},
-  {src:"img/IMG_3149.jpg"},
-  {src:"img/IMG_3190.jpg"},
-  {src:"img/IMG_3228.jpg"},
-  {src:"img/IMG_3889.jpg"},
-  {src:"img/IMG_3961.jpg"},
+  {src:"img/opt-img-1194.svg"},
+  {src:"img/opt-img-1232.svg"},
+  {src:"img/opt-img-3149.svg"},
+  {src:"img/opt-img-3190.svg"},
+  {src:"img/opt-img-3228.svg"},
+  {src:"img/opt-img-3889.svg"},
+  {src:"img/opt-img-3961.svg"},
   {src:"img/1.jpg"},
-  {src:"img/2.jpg"},
-  {src:"img/3.jpg"},
-  {src:"img/5.jpg"},
-  {src:"img/6.jpg"},
-  {src:"img/7.jpg"},
-  {src:"img/IMG_6585.JPG"},
-  {src:"img/IMG_6590.JPG"},
-  {src:"img/IMG_8675.jpg"},
-  {src:"img/IMG_8856.jpg"},
-  {src:"img/IMG_9424.jpg"},
-  {src:"img/IMG_9603.jpg"},
-  {src:"img/IMG_9770.jpg"},
+  {src:"img/opt-2.svg"},
+  {src:"img/opt-3.svg"},
+  {src:"img/opt-5.svg"},
+  {src:"img/opt-6.svg"},
+  {src:"img/opt-7.svg"},
+  {src:"img/opt-img-6585.svg"},
+  {src:"img/opt-img-6590.svg"},
+  {src:"img/opt-img-8675.svg"},
+  {src:"img/opt-img-8856.svg"},
+  {src:"img/opt-img-9424.svg"},
+  {src:"img/opt-img-9603.svg"},
+  {src:"img/opt-img-9770.svg"},
   {src:"img/14.jpg"},
   {src:"img/15.jpg"},
   {src:"img/16.jpg"},
-  {src:"img/IMG_1830.PNG"},
-  {src:"img/IMG_3338.jpg"},
-  {src:"img/IMG_4468.jpg"},
-  {src:"img/IMG_4500.jpg"},
+  {src:"img/opt-img-1830.svg"},
+  {src:"img/opt-img-3338.svg"},
+  {src:"img/opt-img-4468.svg"},
+  {src:"img/opt-img-4500.svg"},
   {src:"img/IMG_4554.JPEG"},
-  {src:"img/IMG_4802.jpg"},
-  {src:"img/IMG_6201.JPG"},
-  {src:"img/IMG_6241.JPG"},
-  {src:"img/IMG_6765.JPG"},
+  {src:"img/opt-img-4802.svg"},
+  {src:"img/opt-img-6201.svg"},
+  {src:"img/opt-img-6241.svg"},
+  {src:"img/opt-img-6765.svg"},
   // kolejne: {t:"Tytuł", src:"img/nazwa.jpg"},
 ];
 
 /* B&W: indeks kategorii jak w Color — Street Photography, Portraits, Nature, Architecture */
 var BW_CATS=[
- {name:"Street Photography",slug:"street",cover:"img/IMG_9768-Edit.jpg",desc:"The city unposed: crowds, trams and single figures caught between one step and the next.",photos:["img/IMG_9768-Edit.jpg","img/14.jpg","img/IMG_1017.jpg","img/IMG_4554.JPEG","img/IMG_1169.jpg","img/16.jpg","img/IMG_5078.jpg","img/street-run.svg","img/3.jpg","img/IMG_6765.JPG","img/IMG_1086.jpg","img/street-memorial.svg","img/IMG_4468.jpg","img/IMG_8856.jpg","img/IMG_5074.jpg","img/IMG_6585.JPG","img/7.jpg","img/travel-notredame.svg","img/street-cyclist.svg","img/IMG_0965.jpg","img/IMG_4500.jpg","img/IMG_4802.jpg","img/IMG_1094.jpg","img/street-night-2.svg","img/15.jpg","img/IMG_1048.jpg","img/street-asian.svg","img/1.jpg","img/IMG_6590.JPG","img/IMG_9770.jpg","img/street-pyramid.svg","img/IMG_8675.jpg","img/street-hiker.svg","img/street-night-1.svg","img/street-night-3.svg"]},
- {name:"Portraits",slug:"portraits",cover:"img/portrait-5.svg",desc:"Hard light, deep shadow, no smoothing away of character. A face should look lived-in, not filtered.",photos:["img/portrait-1.svg","img/portrait-2.svg","img/portrait-3.svg","img/portrait-4.svg","img/portrait-5.svg","img/portrait-6.svg","img/6.jpg","img/portrait-7.svg","img/portrait-8.svg"]},
- {name:"Travel Photography",slug:"travel",cover:"img/IMG_9603.jpg",desc:"Altitude, silence and the geometry of the built world — small figures against stone, fog, arches and open land.",photos:["img/IMG_3961.jpg","img/IMG_3149.jpg","img/IMG_3190.jpg","img/IMG_3228.jpg","img/IMG_3291.jpg","img/IMG_3879.jpg","img/IMG_3889.jpg","img/IMG_6201.JPG","img/IMG_6241.JPG","img/IMG_9603.jpg","img/IMG_1830.PNG","img/IMG_3338.jpg","img/IMG_9424.jpg","img/travel-new-1.svg","img/travel-new-2.svg","img/travel-new-3.svg","img/travel-new-4.svg","img/travel-new-5.svg","img/travel-tower.svg","img/travel-lizard.svg","img/travel-louvre.svg","img/travel-gibraltar.svg","img/travel-ship.svg","img/travel-balloon.svg"]}
+ {name:"Street Photography",slug:"street",cover:"img/opt-img-9768-edit.svg",desc:"The city unposed: crowds, trams and single figures caught between one step and the next.",photos:["img/opt-img-9768-edit.svg","img/14.jpg","img/opt-img-1017.svg","img/IMG_4554.JPEG","img/opt-img-1169.svg","img/16.jpg","img/opt-img-5078.svg","img/street-run.svg","img/opt-3.svg","img/opt-img-6765.svg","img/opt-img-1086.svg","img/street-memorial.svg","img/opt-img-4468.svg","img/opt-img-8856.svg","img/IMG_5074.jpg","img/opt-img-6585.svg","img/opt-7.svg","img/travel-notredame.svg","img/street-cyclist.svg","img/opt-img-0965.svg","img/opt-img-4500.svg","img/opt-img-4802.svg","img/opt-img-1094.svg","img/street-night-2.svg","img/15.jpg","img/opt-img-1048.svg","img/street-asian.svg","img/1.jpg","img/opt-img-6590.svg","img/opt-img-9770.svg","img/street-pyramid.svg","img/opt-img-8675.svg","img/street-hiker.svg","img/street-night-1.svg","img/street-night-3.svg"]},
+ {name:"Portraits",slug:"portraits",cover:"img/portrait-5.svg",desc:"Hard light, deep shadow, no smoothing away of character. A face should look lived-in, not filtered.",photos:["img/portrait-1.svg","img/portrait-2.svg","img/portrait-3.svg","img/portrait-4.svg","img/portrait-5.svg","img/portrait-6.svg","img/opt-6.svg","img/portrait-7.svg","img/portrait-8.svg"]},
+ {name:"Travel Photography",slug:"travel",cover:"img/opt-img-9603.svg",desc:"Altitude, silence and the geometry of the built world — small figures against stone, fog, arches and open land.",photos:["img/opt-img-3961.svg","img/opt-img-3149.svg","img/opt-img-3190.svg","img/opt-img-3228.svg","img/opt-img-3291.svg","img/opt-img-3879.svg","img/opt-img-3889.svg","img/opt-img-6201.svg","img/opt-img-6241.svg","img/opt-img-9603.svg","img/opt-img-1830.svg","img/opt-img-3338.svg","img/opt-img-9424.svg","img/travel-new-1.svg","img/travel-new-2.svg","img/travel-new-3.svg","img/travel-new-4.svg","img/travel-new-5.svg","img/travel-tower.svg","img/travel-lizard.svg","img/travel-louvre.svg","img/travel-gibraltar.svg","img/travel-ship.svg","img/travel-balloon.svg"]}
 ];
 /* Trzy sekcje na Starcie, pod 4 zdjęciami po przekątnej, każda z parą zdjęć obok siebie */
 var BW_SECTIONS = [
   {title:"Portraits", desc:"", photos:[
-    {src:"img/IMG_2320.jpg"},
-    {src:"img/IMG_2786.jpg"}
+    {src:"img/opt-img-2320.svg"},
+    {src:"img/opt-img-2786.svg"}
   ]},
   {title:"Street", desc:"", photos:[
     {src:"img/IMG_3721.jpg"},
-    {src:"img/IMG_5135.jpg"}
+    {src:"img/opt-img-5135.svg"}
   ]},
   {title:"Nature", desc:"", photos:[
-    {src:"img/IMG_3291.jpg"},
+    {src:"img/opt-img-3291.svg"},
     {src:"img/IMG_0898.jpg"} /* poziome przycięte do pionu w siatce */
   ]}
 ];
@@ -600,7 +600,7 @@ var VIDEO_START = {src:"img/StronaWideo.mp4", poster:"img/StronaWideo.jpg"};
 /* Zdjęcia pod filmem na stronie Start (pełne proporcje, bez przycinania).
    Chcesz wersję minimalistyczną (tylko film i tekst)? Zostaw tu pustą tablicę: var START_PHOTOS = []; */
 var START_PHOTOS = [
-  {src:"img/IMG_0965.jpg"},
+  {src:"img/opt-img-0965.svg"},
   {src:"img/lisbon-color-escalator.svg"},
   {src:"img/lisbon-color-queue.svg"},
   {src:"img/lisbon-color-tuktuk.svg"}
@@ -779,7 +779,7 @@ heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
-(function(){var srcs=[HERO_SRC,"img/spain-2.svg","img/spain-4.svg"],i=0;
+(function(){var srcs=[HERO_SRC,"img/spain-2.svg","img/spain-new-10.svg"],i=0;
 srcs.slice(1).forEach(function(src){var im=new Image();im.src=src});
 heroImg.style.transition="opacity .6s ease";
 setInterval(function(){i=(i+1)%srcs.length;heroImg.style.opacity=0;setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},300)},6000)})();
@@ -904,7 +904,7 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
-  var srcs=["img/IMG_5074.jpg","img/IMG_1048.jpg","img/IMG_3961.jpg","img/IMG_9603.jpg","img/IMG_9768-Edit.jpg","img/IMG_5135.jpg"];
+  var srcs=["img/IMG_5074.jpg","img/opt-img-1048.svg","img/opt-img-3961.svg","img/opt-img-9603.svg","img/opt-img-9768-edit.svg","img/opt-img-5135.svg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*480)+"ms";strip.appendChild(im)});
   var hidden=false;
   function hide(){if(hidden)return;hidden=true;strip.classList.add("done");setTimeout(function(){strip.remove()},550)}
@@ -913,7 +913,7 @@ addClip($("startClip"),VIDEO_START);
   if(document.readyState==="complete")hideSlow();else addEventListener("load",hideSlow);
   setTimeout(hide,6000);
   /* w tle dociągnij okładki działów, żeby foldery otwierały się z gotowymi zdjęciami */
-  setTimeout(function(){["img/IMG_9768-Edit.jpg","img/portrait-5.svg","img/IMG_9603.jpg","img/catania-scooter.svg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
+  setTimeout(function(){["img/opt-img-9768-edit.svg","img/portrait-5.svg","img/opt-img-9603.svg","img/catania-scooter.svg","img/spain-3.svg","img/poster-6.svg","img/poster-17.svg","img/poster-44.svg"].forEach(function(src){var im=new Image();im.src=thumbSrc(src,900)})},400);
 })();
 /* Plakaty wyłączone z widoku: dane POSTERS zostają w kodzie, sekcja nie jest budowana.
    Żeby przywrócić: odkomentuj linię poniżej, dodaj link w menu i wpis w routingu.
@@ -1033,7 +1033,7 @@ document.getElementById("cookieNo").onclick=function(){try{localStorage.setItem(
 </script>
 <script>
 (function(){var hero=document.getElementById("bwHero");if(!hero)return;
-var srcs=["img/portrait-2.svg","img/IMG_5074.jpg","img/IMG_3879.jpg"];
+var srcs=["img/portrait-2.svg","img/IMG_5074.jpg","img/opt-img-3879.svg"];
 srcs.slice(1).forEach(function(src){var im=document.createElement("img");im.src=src;im.alt="";hero.appendChild(im)});
 var imgs=hero.querySelectorAll("img"),i=0;
 setInterval(function(){imgs[i].classList.remove("on");i=(i+1)%imgs.length;imgs[i].classList.add("on")},6000);
