@@ -178,7 +178,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 .home-graphics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.4s ease}
 .home-graphics img.on{opacity:1}
 @media (max-width:760px){.home-graphics{width:calc(100% + 2*var(--pad));margin:0 calc(var(--pad)*-1);aspect-ratio:4/3}}
-.triptych{display:flex;gap:4px;height:72vh;min-height:420px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:48px auto 0}
+.triptych{display:flex;gap:4px;height:72vh;min-height:420px;width:min(calc(100% - 2*var(--pad)),calc(86vh*16/9));margin:36px auto 0}
 .triptych a{flex:1 1 0;position:relative;overflow:hidden;background:#ddd;display:block;transition:flex 2.2s cubic-bezier(.25,.1,.25,1)}
 .triptych a.active{flex:2.2 1 0}
 .triptych img{width:100%;height:100%;object-fit:cover;display:block;transition:filter 2.2s ease;filter:grayscale(1) brightness(.85)}
@@ -194,7 +194,7 @@ footer{display:flex;justify-content:space-between;padding:120px var(--pad) var(-
 @media (prefers-reduced-motion:reduce){.triptych a,.triptych img{transition:none}}
 #startSections{padding-bottom:40px}
 #startSections .start-photos{margin-top:56px}
-.start-name{width:min(100%,calc(86vh*16/9));margin:28px auto 0;font-size:clamp(15px,1.4vw,19px);font-weight:400;letter-spacing:.02em}
+.start-name{width:min(100%,calc(86vh*16/9));margin:36px auto 0;font-size:clamp(15px,1.4vw,19px);font-weight:400;letter-spacing:.02em}
 .start-text{width:min(100%,calc(86vh*16/9));margin:18px auto 0;font-size:clamp(14px,1.2vw,17px);line-height:1.55}
 .start-photos.diag-alt figure:nth-of-type(1){grid-column:5 / span 4}
 .start-photos.diag-alt figure:nth-of-type(2){grid-column:9 / span 4}
