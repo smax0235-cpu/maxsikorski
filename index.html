@@ -904,6 +904,8 @@ addClip($("startClip"),VIDEO_START);
 /* pionowy pasek B&W na całą stronę przy wejściu */
 (function(){
   var strip=$("introStrip");if(!strip)return;
+  if(location.hash&&location.hash!=="#"){strip.remove();return}
+  strip.addEventListener("click",function(){strip.classList.add("done");setTimeout(function(){strip.remove()},550)});
   var srcs=["img/IMG_5074.jpg","img/opt-img-1048.svg","img/opt-img-3961.svg","img/opt-img-9603.svg","img/opt-img-9768-edit.svg","img/opt-img-5135.svg"];
   srcs.forEach(function(src,i){var im=document.createElement("img");im.src=thumbSrc(src,480)+"&filt=greyscale";im.alt="";im.style.animationDelay=(i*480)+"ms";strip.appendChild(im)});
   var hidden=false;
