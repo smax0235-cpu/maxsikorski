@@ -414,7 +414,7 @@ try{if(localStorage.getItem("ga-consent")==="yes")loadGA()}catch(e){}
    2. Dopisz zdjęcie do tablicy PHOTOS (s = seria, t = tytuł, src = ścieżka).
    3. Nowa seria? Dodaj jej opis w obiekcie SERIES.
    ============================================================ */
-var HERO_SRC = "img/sicily-tattoo.svg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
+var HERO_SRC = "img/spain-1.svg"; // zdjęcie tylko w tle na górze strony (nie należy do żadnej serii)
 /* LOSOWOŚĆ UKŁADU na podstronach B&W i Plakaty (strona główna "Prace" jest równo w rzędach):
    SEED = liczba   -> układ jest za każdym razem taki sam (zmień liczbę, żeby dostać inny układ)
    SEED = null     -> nowy, losowy układ przy każdym wejściu na stronę
@@ -773,7 +773,7 @@ heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
-(function(){var srcs=[HERO_SRC,"img/spain-1.svg","img/spain-2.svg","img/spain-6.svg"],i=0;
+(function(){var srcs=[HERO_SRC,"img/spain-6.svg"],i=0;
 srcs.slice(1).forEach(function(src){var im=new Image();im.src=src});
 heroImg.style.transition="opacity .6s ease";
 setInterval(function(){i=(i+1)%srcs.length;heroImg.style.opacity=0;setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},300)},6000)})();
