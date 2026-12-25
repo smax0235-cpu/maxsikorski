@@ -779,7 +779,7 @@ heroImg.alt="Max.Sikorski";
 var started=Date.now();
 function reveal(){hero.classList.add("ready")}
 heroImg.onload=reveal;heroImg.onerror=reveal;heroImg.src=HERO_SRC;
-(function(){var srcs=[HERO_SRC,"img/spain-2.svg"],i=0;
+(function(){var srcs=[HERO_SRC,"img/spain-2.svg","img/spain-4.svg"],i=0;
 srcs.slice(1).forEach(function(src){var im=new Image();im.src=src});
 heroImg.style.transition="opacity .6s ease";
 setInterval(function(){i=(i+1)%srcs.length;heroImg.style.opacity=0;setTimeout(function(){heroImg.src=srcs[i];heroImg.onload=function(){heroImg.style.opacity=1}},300)},6000)})();
